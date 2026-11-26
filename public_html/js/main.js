@@ -169,7 +169,15 @@ function addCol4Panels() {
       tile.querySelectorAll(".brand-hover-text, .pixel-grid").forEach((el) => el.remove());
       if (wasActive) tile.classList.remove("pixel-active");
 
-      const labelData = tile.dataset.label ? JSON.parse(tile.dataset.label) : null;
+      let labelData = null;
+      if (tile.dataset.label) {
+        try {
+          labelData = JSON.parse(tile.dataset.label);
+        } catch (e) {
+          console.warn('data-label inválido en el tile:', tile.dataset.label);
+          labelData = null;
+        }
+      }
       const content = (labelData && (labelData[currentLang] || labelData.es)) || {};
       const displayName = labelData?.name || content.name || tile.dataset.name || '';
       const workType = content.workType || tile.dataset.workType || '';
@@ -404,7 +412,7 @@ function createBrandGuide(className) {
 function _safeSrc(src) {
   if (typeof src !== 'string') return '';
   const s = src.trim();
-  return /^[a-zA-Z0-9_\-./]+$/.test(s) ? s : '';
+  return (/^[a-zA-Z0-9_\-.\/]+$|^https?:\/\//.test(s)) ? s : '';
 }
 
 function _safeSize(val) {
@@ -620,15 +628,6 @@ function renderProductDesignGrid(items) {
           });
         }
 
-        // Figma URL click (opens in new tab)
-        if (item.URLFigma) {
-          const safeUrl = _safeSrc(item.URLFigma) || (item.URLFigma?.startsWith('https://') ? item.URLFigma : '');
-          if (safeUrl) {
-            // Add Figma link as a separate element or handle separately
-            // For now, the project click takes precedence
-          }
-        }
-
         const titleRaw = item.title;
         const title = item.secondaryLogo ? "" : (typeof titleRaw === "string" ? titleRaw : (titleRaw?.[currentLang] || titleRaw?.es || ""));
         const subtitleRaw = item.subtitle;
@@ -636,7 +635,7 @@ function renderProductDesignGrid(items) {
         const metaText = [subtitle, item.tool].filter(Boolean).join(" / ");
         const logos = [{ src: item.src, loading: "lazy", alt: item.src, logoSize: item.logoSize }];
         const bottomLogos = item.secondaryLogo ? [{ src: item.secondaryLogo, className: "mb-3", loading: "lazy", alt: "", logoSize: item.secondaryLogoSize }] : null;
-        tile.appendChild(createDevInner(logos, title, metaText, "↗", bottomLogos, true));
+        tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, true));
         if (item.year) {
           const yearEl = document.createElement("span");
           yearEl.className = "pd-tile-year";
