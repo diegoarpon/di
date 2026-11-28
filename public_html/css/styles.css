@@ -2110,6 +2110,7 @@ footer>div {
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.4;
+  transition: color 0.2s ease;
 }
 
 .cs-snapshot-link:hover {
@@ -2292,6 +2293,7 @@ footer>div {
   display: inline-block;
   color: var(--main-color);
   min-width: 3rem;
+
 }
 
 @media (max-width: 640px) {
