@@ -2277,6 +2277,8 @@ footer>div {
 }
 
 .cs-vl-bullet {
+  display: flex;
+  align-items: center;
   margin: 0;
   font-family: var(--default-font);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
