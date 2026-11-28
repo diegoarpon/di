@@ -1596,13 +1596,13 @@ body {
   border-radius: 0;
 }
 
+.gallery-item-add,
 .gallery-bullet-add {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 4px 8px;
-  min-height: 0;
   font-size: 0.95rem;
   background: var(--surface-2);
   border: 1px dashed var(--border);
@@ -1613,9 +1613,14 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.gallery-item-add:hover,
 .gallery-bullet-add:hover {
   background: var(--surface-3);
   border-color: var(--accent);
+}
+
+.gallery-bullet-add {
+  min-height: 0;
 }
 
 .project-masonry-color-text {
