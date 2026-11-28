@@ -1415,12 +1415,6 @@ function buildVisualLanguageEditor(item) {
   introWrap.appendChild(createField('Main text (EN)', enInput));
   wrap.appendChild(introWrap);
 
-  // Lista tipo bullet (dentro de Visual Language)
-  const bulletsTitle = document.createElement('div');
-  bulletsTitle.className = 'field-group-title';
-  bulletsTitle.textContent = 'Lista / Bullets';
-  wrap.appendChild(bulletsTitle);
-
   const bulletsList = document.createElement('div');
   bulletsList.className = 'gallery-list gallery-list--2cols';
   wrap.appendChild(bulletsList);
