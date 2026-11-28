@@ -1434,7 +1434,7 @@ function buildVisualLanguageEditor(item) {
       bulletsList.appendChild(renderBullet(b, idx));
     });
     const addCard = document.createElement('div');
-    addCard.className = 'gallery-item-add';
+    addCard.className = 'bullet-item-add';
     addCard.innerHTML = '<span>+</span>';
     addCard.addEventListener('click', () => addBullet());
     bulletsList.appendChild(addCard);

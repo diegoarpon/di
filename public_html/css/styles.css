@@ -1596,6 +1596,27 @@ body {
   border-radius: 0;
 }
 
+.bullet-item-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 0.95rem;
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  margin: 4px 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bullet-item-add:hover {
+  background: var(--surface-3);
+  border-color: var(--accent);
+}
+
 .project-masonry-color-text {
   position: relative;
   z-index: 1;
