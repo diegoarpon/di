@@ -1070,7 +1070,7 @@ function buildPDForm(item, idx) {
       if (typeof item.scope === 'string') item.scope = { es: item.scope, en: item.scope || '' };
       if (!item.scope) item.scope = { es: '', en: '' };
     })(),
-    imgPicker(item, 'src', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
+    imgPicker(item, 'clientLogo', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
     textInput(item, 'team', 'Role / Rol', '', 'Rol en el proyecto.'),
     textInput(item, 'teamMembers', 'Team / Equipo', '', 'Equipo de trabajo.'),
     (() => {

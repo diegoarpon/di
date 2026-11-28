@@ -293,8 +293,8 @@
         document.getElementById("project-name").textContent = projectName;
 
         const clientLogo = document.getElementById("project-client-logo");
-        if (project.src) {
-          clientLogo.src = project.src;
+        if (project.clientLogo) {
+          clientLogo.src = project.clientLogo;
           clientLogo.alt = projectName;
           if (project.logoSize) clientLogo.style.maxHeight = `${project.logoSize}px`;
         } else {
