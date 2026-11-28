@@ -289,6 +289,9 @@ h1 span { color: var(--accent); }
 }
 .field-help:hover .tooltip { display: block; }
 
+.field-bilingual { display: flex; gap: 8px; }
+.field-bilingual input { flex: 1; min-width: 0; padding: 7px 10px; }
+
 .field input[type="text"],
 .field input[type="number"],
 .field input[type="url"],
@@ -354,6 +357,11 @@ h1 span { color: var(--accent); }
 .gallery-item-add span { font-size: 32px; color: var(--text-muted); line-height: 1; transition: color .15s; }
 .gallery-item-add:hover { border-color: var(--accent); background: var(--accent-dim); }
 .gallery-item-add:hover span { color: var(--accent); }
+
+.gallery-bullet-add { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border-2); background: transparent; border-radius: 8px; cursor: pointer; min-height: 0; }
+.gallery-bullet-add span { font-size: 24px; color: var(--text-muted); line-height: 1; transition: color .15s; }
+.gallery-bullet-add:hover { border-color: var(--accent); background: var(--accent-dim); }
+.gallery-bullet-add:hover span { color: var(--accent); }
 
 .gallery-item__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .gallery-drag-handle { cursor: grab; padding: 4px 8px; color: var(--text-muted); font-size: 16px; line-height: 1; flex-shrink: 0; }
