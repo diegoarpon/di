@@ -501,6 +501,44 @@ function textInput(item, key, label, placeholder, hint, changeFn) {
   return field(label, inp, hint);
 }
 
+// Dos campos (es / en) que juntos ocupan el ancho de un solo campo.
+// item es ya el objeto { es, en }; cada input escribe su propia clave.
+function timelineBilingualField(timeline, label, hint) {
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+  const lbl = document.createElement('label');
+  lbl.textContent = label;
+  if (hint) {
+    const help = document.createElement('span');
+    help.className = 'field-help';
+    help.textContent = '?';
+    const tip = document.createElement('span');
+    tip.className = 'tooltip';
+    tip.textContent = hint;
+    help.appendChild(tip);
+    lbl.appendChild(help);
+  }
+  const fields = document.createElement('div');
+  fields.className = 'field-bilingual';
+  const inEs = document.createElement('input');
+  inEs.type = 'text';
+  inEs.value = timeline.es || '';
+  inEs.placeholder = 'Español';
+  inEs.ariaLabel = 'Duración (español)';
+  inEs.addEventListener('input', () => onChange(timeline, 'es', inEs.value));
+  const inEn = document.createElement('input');
+  inEn.type = 'text';
+  inEn.value = timeline.en || '';
+  inEn.placeholder = 'Inglés';
+  inEn.ariaLabel = 'Duration (English)';
+  inEn.addEventListener('input', () => onChange(timeline, 'en', inEn.value));
+  fields.appendChild(inEs);
+  fields.appendChild(inEn);
+  wrap.appendChild(lbl);
+  wrap.appendChild(fields);
+  return wrap;
+}
+
 function numberInput(item, key, label, hint, changeFn) {
   const inp = document.createElement('input');
   inp.type = 'number';
@@ -1035,7 +1073,11 @@ function buildPDForm(item, idx) {
     imgPicker(item, 'src', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
     textInput(item, 'team', 'Role / Rol', '', 'Rol en el proyecto.'),
     textInput(item, 'teamMembers', 'Team / Equipo', '', 'Equipo de trabajo.'),
-    textInput(item, 'timeline', 'Timeline / Duración', '', 'Duración del proyecto.'),
+    (() => {
+      if (typeof item.timeline === 'string') item.timeline = { es: item.timeline, en: item.timeline || '' };
+      if (!item.timeline) item.timeline = { es: '', en: '' };
+    })(),
+    timelineBilingualField(item.timeline, 'Timeline / Duración', 'Duración del proyecto en español e inglés.'),
     textInput(item.scope, 'es', 'Alcance / Scope (ES)', '', 'Descripción del trabajo en español.'),
     textInput(item.scope, 'en', 'Scope / Alcance (EN)', '', 'Work description in English.'),
     textInput(item, 'URLFigma', 'URL Figma', '', 'Enlace al archivo de Figma.'),
@@ -1067,6 +1109,8 @@ function buildPDForm(item, idx) {
   ));
 
   frag.appendChild(buildDecisionsEditor(item));
+
+  frag.appendChild(buildVisualLanguageEditor(item));
 
   frag.appendChild(group('Delivery',
     (() => {
@@ -1325,6 +1369,131 @@ function buildDecisionsEditor(item) {
   }
 
   renderDecisions();
+  return wrap;
+}
+
+// ── Visual Language Editor (Product Design) ───────────────────────────────────
+function buildVisualLanguageEditor(item) {
+  if (!item.visualLanguage) item.visualLanguage = { es: '', en: '', bullets: [] };
+
+  const wrap = document.createElement('div');
+  wrap.className = 'field-group';
+
+  function createField(label, input) {
+    const f = document.createElement('div');
+    f.className = 'field';
+    const lbl = document.createElement('label');
+    lbl.textContent = label;
+    f.appendChild(lbl);
+    f.appendChild(input);
+    return f;
+  }
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'field-group-title';
+  titleRow.textContent = 'Visual Language / Lenguaje Visual';
+  wrap.appendChild(titleRow);
+
+  // Texto principal (es / en)
+  const introWrap = document.createElement('div');
+  introWrap.className = 'field-group__fields--fixed';
+  introWrap.style.marginBottom = '24px';
+
+  const esInput = document.createElement('input');
+  esInput.type = 'text';
+  esInput.value = item.visualLanguage.es || '';
+  esInput.placeholder = 'Español';
+  esInput.addEventListener('input', (e) => { item.visualLanguage.es = e.target.value; markDirty(); });
+
+  const enInput = document.createElement('input');
+  enInput.type = 'text';
+  enInput.value = item.visualLanguage.en || '';
+  enInput.placeholder = 'Inglés';
+  enInput.addEventListener('input', (e) => { item.visualLanguage.en = e.target.value; markDirty(); });
+
+  introWrap.appendChild(createField('Texto principal (ES)', esInput));
+  introWrap.appendChild(createField('Main text (EN)', enInput));
+  wrap.appendChild(introWrap);
+
+  // Lista tipo bullet
+  const bulletsWrap = document.createElement('div');
+  bulletsWrap.className = 'field-group';
+
+  const bulletsTitle = document.createElement('div');
+  bulletsTitle.className = 'field-group-title';
+  bulletsTitle.textContent = 'Lista / Bullets';
+  bulletsWrap.appendChild(bulletsTitle);
+
+  const bulletsList = document.createElement('div');
+  bulletsList.className = 'gallery-list gallery-list--2cols';
+  bulletsWrap.appendChild(bulletsList);
+
+  function renderBullets() {
+    bulletsList.innerHTML = '';
+    item.visualLanguage.bullets.forEach((b, idx) => {
+      bulletsList.appendChild(renderBullet(b, idx));
+    });
+    const addCard = document.createElement('div');
+    addCard.className = 'gallery-item-add';
+    addCard.innerHTML = '<span>+</span>';
+    addCard.addEventListener('click', () => addBullet());
+    bulletsList.appendChild(addCard);
+  }
+
+  function addBullet() {
+    item.visualLanguage.bullets.push({ es: '', en: '' });
+    markDirty();
+    renderBullets();
+  }
+
+  function deleteBullet(idx) {
+    item.visualLanguage.bullets.splice(idx, 1);
+    markDirty();
+    renderBullets();
+  }
+
+  function renderBullet(b, idx) {
+    if (!b.es) b.es = '';
+    if (!b.en) b.en = '';
+
+    const itemEl = document.createElement('div');
+    itemEl.className = 'bullet-item';
+    itemEl.dataset.idx = idx;
+
+    const esIn = document.createElement('input');
+    esIn.type = 'text';
+    esIn.value = b.es;
+    esIn.placeholder = 'Bullet (ES)';
+    esIn.addEventListener('input', (e) => { b.es = e.target.value; markDirty(); });
+
+    const enIn = document.createElement('input');
+    enIn.type = 'text';
+    enIn.value = b.en;
+    enIn.placeholder = 'Bullet (EN)';
+    enIn.addEventListener('input', (e) => { b.en = e.target.value; markDirty(); });
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'gallery-item__delete';
+    deleteBtn.textContent = '×';
+    deleteBtn.title = 'Eliminar';
+    deleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteBullet(idx);
+    });
+
+    const row = document.createElement('div');
+    row.className = 'field';
+    row.style.cssText = 'display:flex; align-items:center; gap:8px;';
+    row.appendChild(esIn);
+    row.appendChild(enIn);
+    row.appendChild(deleteBtn);
+    itemEl.appendChild(row);
+
+    return itemEl;
+  }
+
+  renderBullets();
+  wrap.appendChild(bulletsWrap);
   return wrap;
 }
 

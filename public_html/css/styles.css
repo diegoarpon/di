@@ -1585,6 +1585,17 @@ body {
   flex-direction: column;
 }
 
+.bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
 .project-masonry-color-text {
   position: relative;
   z-index: 1;
@@ -2067,7 +2078,6 @@ footer>div {
 }
 
 .cs-snapshot-link {
-  color: var(--main-color);
   text-decoration: none;
   font-family: var(--default-font);
   font-weight: 400;
@@ -2076,7 +2086,8 @@ footer>div {
 }
 
 .cs-snapshot-link:hover {
-  text-decoration: underline;
+  color: var(--main-color);
+
 }
 
 /* Hide Next Project only within FormStream case study */
