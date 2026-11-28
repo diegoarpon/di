@@ -2,7 +2,16 @@
 <html lang="en">
 
 <head>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    // Only load Vercel analytics on production domains, not on localhost
+    // or other environments where /_vercel/insights/script.js would 404.
+    if (window.location.hostname === 'estudiod.site' || window.location.hostname.endsWith('.vercel.app')) {
+      const analytics = document.createElement('script');
+      analytics.defer = true;
+      analytics.src = '/_vercel/insights/script.js';
+      document.head.appendChild(analytics);
+    }
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>estudio.d | Branding, Visual Identity & Web Design</title>
@@ -254,11 +263,6 @@
 
         if (!project) { window.location.href = "index.html?tab=featured-projects"; return; }
 
-        // Render the product design case study once project data is available
-        if (section === "productDesign" && typeof window.renderFormStreamCaseStudy === "function") {
-          window.renderFormStreamCaseStudy(project);
-        }
-
         // Update sidebar active tab based on project section
         const sidebarTabMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
         const activeTab = sidebarTabMap[section] || 'featured-projects';
@@ -274,7 +278,7 @@
         // Set back link based on section
         const backLinkMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
         const backTab = backLinkMap[section] || 'featured-projects';
-        document.getElementById('project-back-link').onclick = () => {
+        document.getElementById('project-back-link').onclick = (event) => {
           event.preventDefault();
           fadeNavigate(`index.html?tab=${backTab}`);
         };
@@ -462,20 +466,16 @@
         if (section === "productDesign") {
           window.renderFormStreamCaseStudy = function (p) {
             document.querySelectorAll('.case-study').forEach(cs => cs.remove());
-            const get = (key, fallback) => {
-              const v = p[key];
+            const get = (key, fallback, obj = p) => {
+              const v = obj[key];
               if (v && typeof v === "object" && !Array.isArray(v)) {
                 return v[currentLang] || v.es || fallback;
               }
               return v !== undefined && v !== null ? v : fallback;
             };
             const decisionsHtml = (p.decisions || []).map((d) => {
-              const decTitle = (d.title && typeof d.title === "object")
-                ? (d.title[currentLang] || d.title.es || d.title)
-                : (d.title || "");
-              const decDesc = (d.description && typeof d.description === "object")
-                ? (d.description[currentLang] || d.description.es || d.description)
-                : (d.description || "");
+              const decTitle = get("title", "", d);
+              const decDesc = get("description", "", d);
               return `
       <div class="cs-decision-item">
         <div class="cs-section-marker cs-marker--outlined"></div>
@@ -525,12 +525,12 @@
             </div>
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
-                <span class="cs-snapshot-label">${currentLang === 'es' ? 'Equipo' : 'Team'}</span>
-                <span class="cs-snapshot-value">${get("teamMembers", "QA + DEV Team")}</span>
-              </div>
-              <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Cronograma' : 'Timeline'}</span>
                 <span class="cs-snapshot-value">${get("timeline", "3 months")}</span>
+              </div>
+              <div class="cs-snapshot-item">
+                <span class="cs-snapshot-label">${currentLang === 'es' ? 'Equipo' : 'Team'}</span>
+                <span class="cs-snapshot-value">${get("teamMembers", "QA + DEV Team")}</span>
               </div>
             </div>
             <div class="cs-snapshot-col">
@@ -569,13 +569,21 @@
         </div>
 
         <!-- Design Decisions: one section marker, shared grid (text left | screens 02-04 right) -->
-        
+
         <div class="cs-section cs-decision-section ps-3">
           <div class="cs-section-marker cs-marker--filled"></div>
           <h2 class="cs-heading--section">${get("decisionsTitle", "Design Decisions")}</h2>
           <div class="cs-decision-grid">
             ${decisionsHtml}
           </div>
+        </div>
+
+        <!-- Visual Language -->
+        <div class="cs-section ps-2">
+          <div class="cs-section-marker cs-marker--filled"></div>
+          <h2 class="cs-heading--section">${get("visualLanguageTitle", "Visual Language")}</h2>
+          ${get("visualLanguage", "") ? `<p class="cs-body--lead">${get("visualLanguage", "")}</p>` : ''}
+          ${(p.visualLanguage?.bullets || []).map(b => `<p class="cs-vl-bullet">${b[currentLang] || b.es || ''}</p>`).join('')}
         </div>
 
         <!-- Delivery -->
@@ -620,6 +628,7 @@
               window.addEventListener('resize', update);
             })();
           };
+          window.renderFormStreamCaseStudy(project);
         }
 
 
@@ -630,6 +639,12 @@
           loader.addEventListener("transitionend", () => loader.remove(), { once: true });
         }
         document.querySelector(".content-area").classList.remove("fading");
+      }).catch(err => {
+        console.error("Error cargando datos del proyecto:", err);
+        const contentArea = document.querySelector(".content-area");
+        if (contentArea) contentArea.innerHTML = "<p>No se pudieron cargar los datos del proyecto. Intentá nuevamente más tarde.</p>";
+        const loader = document.getElementById("project-loader");
+        if (loader) loader.remove();
       });
     }
   </script>

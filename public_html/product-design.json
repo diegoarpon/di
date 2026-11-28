@@ -58,7 +58,7 @@
             "es": "La navegación por secciones permite saber en qué parte del formulario estás y cuánto falta para completarlo.",
             "en": "Section-based navigation gives staff a clear sense of where they are in a form and what remains."
           },
-          "image": "img/product/formstream/FormStream-screen-1.png",
+          "image": "img/product/formstream/fs-1.png",
           "caption": "Navegación por secciones · Progreso en tiempo real",
           "screenNum": "02"
         },
@@ -71,7 +71,7 @@
             "es": "El modo guiado y los estados dinámicos permiten distinguir qué campos están incompletos, cuáles son obligatorios, cuál está activo y cuáles ya se completaron.",
             "en": "Guidance Mode and dynamic field states clarify which information is incomplete, active, required, or completed."
           },
-          "image": "img/product/formstream/FormStream-screen-1.png",
+          "image": "img/product/formstream/fs-2.png",
           "caption": "Modo guiado · Campos obligatorios / incompletos",
           "screenNum": "03"
         },
@@ -84,7 +84,7 @@
             "es": "El autocompletado reutiliza datos ya registrados. La gestión de paquetes y el seguimiento del avance ayudan a organizar tareas que requieren varios formularios o pasos.",
             "en": "Auto-fill uses previously recorded information. Package management and progress tracking support workflows that involve multiple forms or steps."
           },
-          "image": "img/product/formstream/FormStream-screen-1.png",
+          "image": "img/product/formstream/fs-3.png",
           "caption": "Navegación por secciones · Autocompletado de datos guardados",
           "screenNum": "04"
         }
@@ -105,24 +105,18 @@
         "es": "FormStream llegó a fase beta con un flujo guiado que integra navegación por secciones, orientación en cada campo, autocompletado, gestión de paquetes y seguimiento del avance.",
         "en": "The project delivered a guided form experience combining section navigation, field-level guidance, auto-fill, package management, and progress tracking. The design reached beta."
       },
-      "team": {
-        "es": "Diseñador de producto / Diseñador UX/UI",
-        "en": "Product Designer / UX-UI Designer"
-      },
-      "teamMembers": {
-        "es": "Especialista en QA y desarrollador",
-        "en": "QA specialist and developer"
-      },
+      "team": "Product Designer / UX-UI Designer",
+      "teamMembers": "1 QA + 1 Dev",
       "client": "Quik!",
       "scope": {
         "es": "Definición de producto, flujos de usuario, UX/UI, diseño de interacción, sistema de diseño y desarrollo frontend.",
         "en": "Product definition, user flows, UX, UI, and front-end implementation"
       },
       "timeline": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "8 weeks · MOCK"
+        "es": "2 Meses",
+        "en": "2 Months"
       },
-      "heroImage": "img/product/formstream/FormStream-screen-1.png",
+      "heroImage": "img/product/formstream/fs-hero.png",
       "heroCaption": "FormStream • Enterprise form experience — Screen placeholder",
       "URLFigma": "https://www.figma.com/design/8gpqQroeswlZra2kLw7evO/Quik--FormStream?node-id=0-1&t=4QJ0Xt76ynU5C7SP-1",
       "src": "img/product/logos/qu-logo.svg",
@@ -148,6 +142,15 @@
       "decisionsIntro": {
         "es": "",
         "en": ""
+      },
+      "visualLanguageTitle": {
+        "es": "Lenguaje Visual",
+        "en": "Visual Language"
+      },
+      "visualLanguage": {
+        "es": "",
+        "en": "",
+        "bullets": []
       }
     },
     {
@@ -175,11 +178,11 @@
         "es": "Diseñador de producto / Diseñador UX/UI",
         "en": "Product Designer / UX/UI Designer"
       },
-      "duration": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "8 months"
+      "timeline": {
+        "es": "1 Año",
+        "en": "1 Year"
       },
-      "heroImage": "img/projects/quikforms-app/hero.webp",
+      "heroImage": "img/product/formstream/formstream-01.png",
       "challenge": {
         "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una experiencia unificada que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
         "en": "As the platform grew, onboarding, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a unified experience that could support those needs while staying clear and scalable."
@@ -227,7 +230,7 @@
             "en": "The onboarding flow breaks account creation into steps, including profile information and a completion state."
           },
           "composition": "A",
-          "image": "img/brands/backgrounds/avenue-solutions3.webp",
+          "image": "img/product/formstream/FormStream-2.png",
           "caption": {
             "es": "Editor visual y vista previa sincronizados",
             "en": "Synchronized visual editor and live preview"
@@ -243,7 +246,7 @@
             "en": "A centralized dashboard and consistent navigation bring core client and form workflows into one product experience."
           },
           "composition": "B",
-          "image": "img/projects/quikforms-app/logic-builder.webp",
+          "image": "img/product/formstream/FormStream-2.png",
           "caption": {
             "es": "Constructor de lógica condicional visual",
             "en": "Visual conditional logic builder"
@@ -259,7 +262,7 @@
             "en": "Account administration, subscriptions, integrations, settings, approvals, and publishing are treated as connected modules rather than unrelated tasks."
           },
           "composition": "D",
-          "image": "img/projects/quikforms-app/component-library.webp",
+          "image": "img/product/formstream/FormStream-2.png",
           "caption": {
             "es": "Biblioteca de componentes de formulario",
             "en": "Form component library"
@@ -354,17 +357,10 @@
         "en": "Main product screen"
       },
       "client": "Quik!",
-      "teamMembers": {
-        "es": "Colaboradores de distintas áreas",
-        "en": "Cross-functional collaborators"
-      },
+      "teamMembers": "4 DEVS + 1 QA",
       "scope": {
         "es": "Definición de producto, flujos de usuario, UX, UI e implementación frontend.",
         "en": "Product definition, user flows, UX, UI, and front-end implementation"
-      },
-      "timeline": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "8 weeks · MOCK"
       },
       "challengeTitle": {
         "es": "Desafío",
@@ -437,11 +433,11 @@
         "es": "Diseñador de producto / Diseñador UX/UI",
         "en": "Product Designer / UX/UI Designer"
       },
-      "duration": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "10 months"
+      "timeline": {
+        "es": "9 Meses",
+        "en": "9 Months"
       },
-      "heroImage": "img/projects/quikforms-manager/hero.webp",
+      "heroImage": "img/product/formstream/FormStream-2.png",
       "challenge": {
         "es": "Las bibliotecas de formularios tienen que admitir cambios frecuentes que involucran a varios equipos y etapas de aprobación. Quienes las administran necesitan encontrar el formulario correcto, actualizarlo y saber en qué etapa de revisión está cada uno.",
         "en": "Form libraries need to support frequent changes across teams and approval stages. Administrators need to locate the right form, make updates, and understand where each item stands in the review process."
@@ -489,7 +485,7 @@
             "en": "Add, search, and update flows give administrators a direct path to manage forms within the shared library."
           },
           "composition": "A",
-          "image": "img/projects/quikforms-manager/01-admin-dashboard.webp",
+          "image": "img/product/formstream/FormStream-2.png",
           "caption": {
             "es": "Dashboard de administración modular",
             "en": "Modular admin dashboard"
@@ -505,7 +501,7 @@
             "en": "Bulk selection and editing support updates across multiple forms without repeating the same action item by item."
           },
           "composition": "B",
-          "image": "img/projects/quikforms-manager/02-template-editor.webp",
+          "image": "img/product/formstream/FormStream-2.png",
           "caption": {
             "es": "Editor de plantillas con control de versiones",
             "en": "Version-controlled template editor"
@@ -531,7 +527,7 @@
             "es": "Matriz de permisos",
             "en": "Permission matrix"
           },
-          "image": ""
+          "image": "img/product/formstream/FormStream-2.png"
         }
       ],
       "walkthrough": [
@@ -622,17 +618,10 @@
         "en": "Main product screen"
       },
       "client": "Quik!",
-      "teamMembers": {
-        "es": "Colaboradores de distintas áreas",
-        "en": "Cross-functional collaborators"
-      },
+      "teamMembers": "2 DEVS + 1 QA",
       "scope": {
         "es": "Definición de producto, flujos de usuario, UX, UI e implementación frontend.",
         "en": "Product definition, user flows, UX, UI, and front-end implementation"
-      },
-      "timeline": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "8 weeks · MOCK"
       },
       "challengeTitle": {
         "es": "Desafío",
@@ -705,11 +694,11 @@
         "es": "Diseñador de producto / Diseñador UX/UI",
         "en": "Product Designer / UX/UI Designer"
       },
-      "duration": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "12 months"
+      "timeline": {
+        "es": "6 Meses",
+        "en": "6 Months"
       },
-      "heroImage": "img/projects/trio-rewards/hero.webp",
+      "heroImage": "img/product/trio/trio-hero-3.png",
       "challenge": {
         "es": "Encontrar un comercio local, hacer una compra y consultar las recompensas pueden ser pasos separados. El desafío era conectar esos momentos en una experiencia móvil que permitiera seguir con claridad el estado del pago y la actividad de las recompensas.",
         "en": "People may discover a local business, make a purchase, and check their rewards across separate steps. The challenge was to connect these moments in a mobile experience that made the transaction and reward activity easier to follow."
@@ -757,7 +746,7 @@
             "en": "Explore and map views help users browse nearby businesses and move toward a purchase."
           },
           "composition": "A",
-          "image": "img/projects/trio-rewards/01-map-discovery.webp",
+          "image": "img/product/trio/trio-1.png",
           "caption": {
             "es": "Descubrimiento de restaurantes basado en mapa",
             "en": "Map-based restaurant discovery"
@@ -773,7 +762,7 @@
             "en": "Payment, charge, confirmation, and error states help users follow what is happening during checkout."
           },
           "composition": "B",
-          "image": "img/projects/trio-rewards/02-points-system.webp",
+          "image": "img/product/trio/trio-2-2.png",
           "caption": {
             "es": "Sistema unificado de puntos y recompensas",
             "en": "Unified points and rewards system"
@@ -789,7 +778,7 @@
             "en": "Wallet, reward activity, notifications, referrals, and payment history support continued use after checkout."
           },
           "composition": "D",
-          "image": "img/projects/trio-rewards/03-restaurant-dashboard.webp",
+          "image": "img/product/trio/trio-3.png",
           "caption": {
             "es": "Panel de restaurante con ofertas e insights",
             "en": "Restaurant dashboard with offers and insights"
@@ -884,17 +873,10 @@
         "en": "Main product screen"
       },
       "client": "Quik!",
-      "teamMembers": {
-        "es": "Colaboradores de distintas áreas",
-        "en": "Cross-functional collaborators"
-      },
+      "teamMembers": "3 DEVS + 2 QA",
       "scope": {
         "es": "Definición de producto, flujos de usuario, UX, UI e implementación frontend.",
         "en": "Product definition, user flows, UX, UI, and front-end implementation"
-      },
-      "timeline": {
-        "es": "8 semanas · DATO PROVISORIO",
-        "en": "8 weeks · MOCK"
       },
       "challengeTitle": {
         "es": "Desafío",
