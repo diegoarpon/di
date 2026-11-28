@@ -2278,8 +2278,17 @@ footer>div {
 
 .cs-vl-bullet {
   margin: 0;
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
   font-family: var(--default-font);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 300;
+}
+
+.cs-vl-number {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: 1;
+  font-weight: 600;
+  display: inline-block;
+  margin-right: 0.5rem;
 }
 
 @media (max-width: 640px) {
