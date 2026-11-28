@@ -2268,6 +2268,24 @@ footer>div {
   margin-bottom: 1.5rem;
 }
 
+/* Visual Language bullets: two columns, filled left to right */
+.cs-vl-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cs-vl-bullet {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cs-vl-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cs-body--small {
   font-size: clamp(0.875rem, 1.5vw, 1rem);
   line-height: 1.5;
