@@ -2272,25 +2272,26 @@ footer>div {
 .cs-vl-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 2rem;
   margin-top: 1rem;
 }
 
 .cs-vl-bullet {
   display: flex;
-  align-items: center;
   margin: 0;
   font-family: var(--default-font);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: 300;
+  line-height: 1.3;
 }
 
 .cs-vl-number {
-  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
   line-height: 1;
-  font-weight: 600;
+  font-weight: 300;
   display: inline-block;
-  margin-right: 0.5rem;
+  color: var(--main-color);
+  min-width: 3rem;
 }
 
 @media (max-width: 640px) {
