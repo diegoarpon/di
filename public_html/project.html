@@ -187,7 +187,10 @@
 
         <div class="project-header">
           <div class="d-flex align-items-baseline justify-content-between">
-            <h1 class="tab-heading project-title mb-3" id="project-name"></h1>
+            <div class="project-title-group">
+              <h1 class="tab-heading project-title mb-3" id="project-name"></h1>
+              <img alt="" class="project-client-logo" id="project-client-logo" />
+            </div>
             <a class="project-back" href="#" id="project-back-link">
               <div class="project-back-inner">
                 <div class="project-back-arrow-large">←</div>
@@ -288,6 +291,15 @@
         const projectName = project.projectName || label.name;
         document.title = `${projectName} — estudio.d`;
         document.getElementById("project-name").textContent = projectName;
+
+        const clientLogo = document.getElementById("project-client-logo");
+        if (project.src) {
+          clientLogo.src = project.src;
+          clientLogo.alt = projectName;
+          if (project.logoSize) clientLogo.style.maxHeight = `${project.logoSize}px`;
+        } else {
+          clientLogo.style.display = "none";
+        }
 
         const pageUrl = `https://estudiod.site/project.html?p=${projectId}`;
         const ogImage = project.bgImage ? `https://estudiod.site/${project.bgImage}` : `https://estudiod.site/img/square.webp`;

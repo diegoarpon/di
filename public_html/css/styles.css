@@ -1037,6 +1037,18 @@ body {
   display: none !important;
 }
 
+.project-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-client-logo {
+  max-height: 3rem;
+  width: auto;
+  object-fit: contain;
+}
+
 .project-back {
   display: inline-flex;
   align-items: center;
