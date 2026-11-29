@@ -1140,10 +1140,94 @@ function buildPDForm(item, idx) {
     })(),
     textInput(item.brandExtension, 'es', 'Español', '', 'Extensión de marca en español.'),
     textInput(item.brandExtension, 'en', 'Inglés', '', 'Brand extension in English.'),
+    renderBeImageField(item),
     { twoCols: 'fixed' }
   ));
 
   return frag;
+}
+
+function renderBeImageField(item) {
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+
+  const lbl = document.createElement('label');
+  lbl.textContent = 'Imágenes de extensión de marca';
+  wrap.appendChild(lbl);
+
+  const container = document.createElement('div');
+  container.className = 'img-picker img-picker--multi';
+  wrap.appendChild(container);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-sm';
+  btn.textContent = '+ Añadir imagen';
+  wrap.appendChild(btn);
+
+  const cat = [...imgCatalog.logos].sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
+
+  function render() {
+    container.innerHTML = '';
+    (item.brandExtensionImages || []).forEach((img, idx) => {
+      const row = document.createElement('div');
+      row.className = 'img-picker-row';
+
+      const preview = document.createElement('div');
+      preview.className = 'img-preview';
+      updatePreview(preview, img);
+
+      const sel = document.createElement('select');
+      const emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = '— ninguna —';
+      sel.appendChild(emptyOpt);
+      cat.forEach(path => {
+        const opt = document.createElement('option');
+        opt.value = path;
+        opt.textContent = path.split('/').pop();
+        opt.selected = path === img;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => {
+        item.brandExtensionImages[idx] = sel.value;
+        markDirty();
+        updatePreview(preview, sel.value);
+      });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn-sm';
+      del.textContent = '✕';
+      del.addEventListener('click', () => {
+        item.brandExtensionImages.splice(idx, 1);
+        markDirty();
+        render();
+      });
+
+      const topRow = document.createElement('div');
+      topRow.className = 'img-picker-row';
+      topRow.appendChild(sel);
+      topRow.appendChild(del);
+
+      const itemWrap = document.createElement('div');
+      itemWrap.className = 'img-picker-item';
+      itemWrap.appendChild(topRow);
+      itemWrap.appendChild(preview);
+
+      container.appendChild(itemWrap);
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    if (!item.brandExtensionImages) item.brandExtensionImages = [];
+    item.brandExtensionImages.push('');
+    markDirty();
+    render();
+  });
+
+  render();
+  return wrap;
 }
 
 // ── Design Decisions Editor (Product Design) ───────────────────────────────────

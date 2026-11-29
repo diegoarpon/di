@@ -2847,3 +2847,28 @@ footer>div {
     margin-bottom: 5rem !important;
   }
 }
+/* Brand extension images en formato tile (página de proyecto): cada una ocupa la mitad del ancho, sin borde, con guías */
+.cs-be-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.cs-be-tile {
+  position: relative;
+}
+
+.cs-be-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .cs-be-images {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

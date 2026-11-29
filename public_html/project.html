@@ -549,6 +549,21 @@
         `;
             }
 
+            const beText = (get("brandExtension", "") || '').trim();
+            const beImages = (p.brandExtensionImages || []).filter(Boolean);
+            let beSection = '';
+            if (beText || beImages.length) {
+              beSection = `
+        <!-- Brand extension (EXTRA) -->
+        <div class="cs-section ps-2">
+          <div class="cs-section-marker cs-marker--filled"></div>
+          <h2 class="cs-heading--section">${get("brandExtensionTitle", "Brand extension")}</h2>
+          ${beText ? `<p class="cs-body--lead">${beText}</p>` : ''}
+          ${beImages.length ? `<div class="cs-be-images">${beImages.map(img => `<div class="cs-be-tile"><div class="guide-h-double-100" aria-hidden="true"></div><div class="guide-v-double-100" aria-hidden="true"></div><img src="${img}" alt="Brand extension" class="cs-be-image" /></div>`).join('')}</div>` : ''}
+        </div>
+        `;
+            }
+
             cs.innerHTML = `
       <!-- Hero / Screen 01: narrow reading column, shared left edge, no rail -->
       <div class="cs-section cs-hero-section">
@@ -651,20 +666,14 @@
           <p class="cs-body--lead">${get("outcome", "")}</p>
         </div>
 
-        <!-- Brand extension (EXTRA) -->
-
-        <div class="cs-section ps-2">
-          <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("brandExtensionTitle", "Brand extension")}</h2>
-          <p class="cs-body--lead">${get("brandExtension", "")}</p>
-        </div>
+        ${beSection}
       </div>
     `;
             const gallery = document.getElementById("project-gallery");
             gallery.parentNode.insertBefore(cs, gallery.nextSibling);
 
             // Rail line: one segment between each pair of consecutive section markers.
-            // The last segment (leading into the final Brand extension section) is dashed.
+            // The last segment is dashed only when a Brand extension section exists.
             (function positionRailLine() {
               const railArea = cs.querySelector('.cs-rail-area');
               const markers = cs.querySelectorAll('.cs-section-marker');
@@ -688,10 +697,11 @@
 
                 railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
 
+                const hasBrandExtension = Boolean(beText || beImages.length);
                 for (let i = 0; i < positions.length - 1; i++) {
                   const seg = document.createElement('div');
                   seg.className = 'cs-rail-segment' +
-                    (i === positions.length - 2 ? ' cs-rail-segment--dashed' : '');
+                    (hasBrandExtension && i === positions.length - 2 ? ' cs-rail-segment--dashed' : '');
                   const start = positions[i] - r.top;
                   const end = positions[i + 1] - r.top;
                   seg.style.top = Math.min(start, end) + 'px';

@@ -339,6 +339,28 @@ h1 span { color: var(--accent); }
 .img-preview { width: 100%; min-height: 200px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; overflow: hidden; }
 .img-preview img { width: 100%; max-height: 100%; object-fit: contain; padding: 8px; }
 
+/* Picker de múltiples imágenes (extensión de marca): entradas en fila y envueltas.
+   Se acota con clase propia para no afectar al selector de logo único (.img-picker columna). */
+.img-picker--multi {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.img-picker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Separá la acción "Añadir imagen" de la lista de imágenes previas.
+   El botón es hermano de .img-picker (ambos hijos de .field), no hijo, así que
+   el gap de .img-picker no los separa; este margen lo hace. */
+.field > .img-picker + .btn {
+  margin-top: 8px;
+}
+
 /* Tags */
 .tags-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 28px; }
 .tag-chip { display: flex; align-items: center; gap: 4px; padding: 3px 8px; background: var(--surface-3); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; }
