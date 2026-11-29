@@ -94,6 +94,8 @@
   --bg: #171f25;
   --text: #f6f6e4;
   --manteca-dark: var(--blackest-light);
+  /* Guías de cuadrícula más visibles sobre fondo oscuro */
+  --graphite: rgba(255, 255, 255, 0.1);
 }
 
 [data-theme="dark"] .brand-hover-text {
@@ -1825,13 +1827,22 @@ footer>div {
   position: relative;
 }
 
-.cs-rail-line {
+.cs-rail-segment {
   position: absolute;
   left: 0;
   width: 0.125rem;
   background: var(--main-color);
-  /* Vertical extent is set by JS after render: center of the Project Snapshot
-     marker → center of the Outcome marker (no protrusion, no show-through). */
+  /* Vertical extent is set by JS after render between consecutive section
+     markers (filled markers cover the segment ends). */
+}
+.cs-rail-segment--dashed {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--main-color),
+    var(--main-color) 4px,
+    transparent 4px,
+    transparent 8px
+  );
 }
 
 /* Markers centered on the rail line */
