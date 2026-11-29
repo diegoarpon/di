@@ -187,8 +187,8 @@
 
         <div class="project-header">
           <div class="d-flex align-items-baseline justify-content-between">
-            <div class="project-title-group">
-              <h1 class="tab-heading project-title mb-3" id="project-name"></h1>
+            <div class="project-title-group mb-3">
+              <h1 class="tab-heading project-title" id="project-name"></h1>
               <img alt="" class="project-client-logo" id="project-client-logo" />
             </div>
             <a class="project-back" href="#" id="project-back-link">
@@ -527,6 +527,28 @@
             }).join('');
             const cs = document.createElement("section");
             cs.className = "case-study cs-case-study";
+
+            const vl = p.visualLanguage || {};
+            const vlText = ((vl[currentLang] || vl.es || '') || '').trim();
+            const vlBullets = (vl.bullets || [])
+              .map((b) => (b[currentLang] || b.es || '').trim())
+              .filter((text) => text);
+            let vlSection = '';
+            if (vlText || vlBullets.length) {
+              let n = 0;
+              vlSection = `
+        <!-- Visual Language -->
+        <div class="cs-section ps-2">
+          <div class="cs-section-marker cs-marker--filled"></div>
+          <h2 class="cs-heading--section">${get("visualLanguageTitle", "Visual Language")}</h2>
+          ${vlText ? `<p class="cs-body--lead">${vlText}</p>` : ''}
+          <div class="cs-vl-list">
+            ${vlBullets.map((text) => `<p class="cs-vl-bullet"><span class="cs-vl-number">${++n}</span> ${text}</p>`).join('')}
+          </div>
+        </div>
+        `;
+            }
+
             cs.innerHTML = `
       <!-- Hero / Screen 01: narrow reading column, shared left edge, no rail -->
       <div class="cs-section cs-hero-section">
@@ -612,15 +634,7 @@
           </div>
         </div>
 
-        <!-- Visual Language -->
-        <div class="cs-section ps-2">
-          <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("visualLanguageTitle", "Visual Language")}</h2>
-          ${get("visualLanguage", "") ? `<p class="cs-body--lead">${get("visualLanguage", "")}</p>` : ''}
-          <div class="cs-vl-list">
-            ${(p.visualLanguage?.bullets || []).map((b, i) => `<p class="cs-vl-bullet"><span class="cs-vl-number">${i + 1}</span> ${b[currentLang] || b.es || ''}</p>`).join('')}
-          </div>
-        </div>
+        ${vlSection}
 
         <!-- Delivery -->
         
