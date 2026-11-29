@@ -1071,6 +1071,7 @@ function buildPDForm(item, idx) {
       if (!item.scope) item.scope = { es: '', en: '' };
     })(),
     imgPicker(item, 'clientLogo', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
+    toggle(item, 'clientInvertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo del cliente, convirtiéndolo en negro.'),
     textInput(item, 'team', 'Role / Rol', '', 'Rol en el proyecto.'),
     textInput(item, 'teamMembers', 'Team / Equipo', '', 'Equipo de trabajo.'),
     (() => {

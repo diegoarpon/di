@@ -297,6 +297,7 @@
           clientLogo.src = project.clientLogo;
           clientLogo.alt = projectName;
           if (project.logoSize) clientLogo.style.maxHeight = `${project.logoSize}px`;
+          if (project.clientInvertLogo) clientLogo.style.filter = 'brightness(0)';
         } else {
           clientLogo.style.display = "none";
         }
