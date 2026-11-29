@@ -240,10 +240,29 @@
       switchLanguage(currentLang);
       loadProject();
       updateFooter(_footerCategory);
+
+      // El logo del cliente debe reinvertirse al cambiar el tema (fondo claro/oscuro).
+      const _switchTheme = window.switchTheme;
+      window.switchTheme = function (theme) {
+        _switchTheme(theme);
+        applyClientLogoFilter();
+      };
     });
 
     const colSpanMap = { 1: 3, 2: 6, 3: 4, 4: 12 };
     let _projectData = null;
+
+    // Logo del cliente: se adapta al fondo (tema claro/oscuro) igual que
+    // los .brand-hover-logo de main.js. Fondo oscuro → logo blanco; fondo
+    // claro → logo negro solo si clientInvertLogo está activo.
+    function applyClientLogoFilter() {
+      const clientLogo = document.getElementById("project-client-logo");
+      if (!clientLogo || !clientLogo.src) return;
+      const isDark = (localStorage.getItem('theme') || 'light') === 'dark';
+      clientLogo.style.filter = isDark
+        ? 'brightness(0) invert(1)'
+        : (clientLogo.dataset.invertLogo === '1' ? 'brightness(0)' : '');
+    }
 
     function loadProject() {
       if (!projectId) { window.location.href = "index.html?tab=featured-projects"; return; }
@@ -297,7 +316,9 @@
           clientLogo.src = project.clientLogo;
           clientLogo.alt = projectName;
           if (project.logoSize) clientLogo.style.maxHeight = `${project.logoSize}px`;
-          if (project.clientInvertLogo) clientLogo.style.filter = 'brightness(0)';
+          clientLogo.dataset.invertLogo = project.clientInvertLogo ? '1' : '0';
+          clientLogo.style.display = "";
+          applyClientLogoFilter();
         } else {
           clientLogo.style.display = "none";
         }
