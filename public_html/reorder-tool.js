@@ -119,7 +119,7 @@ async function walkDir(handle, path) {
       if (VID.has(ext)) { imgCatalog.videos.push(full); }
       else if (IMG.has(ext)) {
         if (path.includes('/brands/backgrounds')) imgCatalog.backgrounds.push(full);
-        else if (path.includes('/brands/logos')) imgCatalog.logos.push(full);
+        else if (path.includes('/brands/logos') || path.includes('/product/logos')) imgCatalog.logos.push(full);
         else if (path.includes('/product')) imgCatalog.productDesign.push(full);
         else imgCatalog.visuals.push(full);
       }
