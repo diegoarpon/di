@@ -559,9 +559,8 @@
         </div>
       </div>
 
-      <!-- Vertical rail: Project Snapshot marker center → Outcome marker center -->
+      <!-- Vertical rail: segments between consecutive section markers -->
       <div class="cs-rail-area">
-        <div class="cs-rail-line"></div>
 
         <!-- Project Snapshot: no line, no circle -->
 
@@ -645,35 +644,62 @@
         </div>
 
         <!-- Outcome -->
-        
+
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
           <h2 class="cs-heading--section">${get("outcomeTitle", "Outcome")}</h2>
           <p class="cs-body--lead">${get("outcome", "")}</p>
+        </div>
+
+        <!-- Brand extension (EXTRA) -->
+
+        <div class="cs-section ps-2">
+          <div class="cs-section-marker cs-marker--filled"></div>
+          <h2 class="cs-heading--section">${get("brandExtensionTitle", "Brand extension")}</h2>
+          <p class="cs-body--lead">${get("brandExtension", "")}</p>
         </div>
       </div>
     `;
             const gallery = document.getElementById("project-gallery");
             gallery.parentNode.insertBefore(cs, gallery.nextSibling);
 
-            // Rail line: center of first marker (Project Snapshot) → center of last marker (Outcome).
-            // No protrusion at either end; line sits behind markers (filled cover it, hollow show page bg inside).
+            // Rail line: one segment between each pair of consecutive section markers.
+            // The last segment (leading into the final Brand extension section) is dashed.
             (function positionRailLine() {
               const railArea = cs.querySelector('.cs-rail-area');
-              const railLine = cs.querySelector('.cs-rail-line');
               const markers = cs.querySelectorAll('.cs-section-marker');
-              if (!railArea || !railLine || markers.length < 2) return;
-              const first = markers[0];
-              const last = markers[markers.length - 1];
+              if (!railArea || markers.length < 2) return;
+
+              // Remove any previously drawn segments (e.g. on language switch / re-render).
+              railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
+
+              const positions = Array.from(markers).map(m => {
+                const rect = m.getBoundingClientRect();
+                return rect.top + rect.height / 2;
+              });
+
               const update = () => {
                 const r = railArea.getBoundingClientRect();
-                const f = first.getBoundingClientRect();
-                const l = last.getBoundingClientRect();
-                const start = f.top + f.height / 2 - r.top;
-                const end = l.top + l.height / 2 - r.top;
-                railLine.style.top = start + 'px';
-                railLine.style.bottom = (r.height - end) + 'px';
+                // recompute positions on resize (layout may shift)
+                positions.forEach((_, i) => {
+                  const rect = markers[i].getBoundingClientRect();
+                  positions[i] = rect.top + rect.height / 2;
+                });
+
+                railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
+
+                for (let i = 0; i < positions.length - 1; i++) {
+                  const seg = document.createElement('div');
+                  seg.className = 'cs-rail-segment' +
+                    (i === positions.length - 2 ? ' cs-rail-segment--dashed' : '');
+                  const start = positions[i] - r.top;
+                  const end = positions[i + 1] - r.top;
+                  seg.style.top = Math.min(start, end) + 'px';
+                  seg.style.height = Math.abs(end - start) + 'px';
+                  railArea.appendChild(seg);
+                }
               };
+
               update();
               window.addEventListener('resize', update);
             })();

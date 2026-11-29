@@ -1133,6 +1133,16 @@ function buildPDForm(item, idx) {
     { twoCols: 'fixed' }
   ));
 
+  frag.appendChild(group('Brand extension (EXTRA)',
+    (() => {
+      if (typeof item.brandExtension === 'string') item.brandExtension = { es: item.brandExtension, en: '' };
+      if (!item.brandExtension) item.brandExtension = { es: '', en: '' };
+    })(),
+    textInput(item.brandExtension, 'es', 'Español', '', 'Extensión de marca en español.'),
+    textInput(item.brandExtension, 'en', 'Inglés', '', 'Brand extension in English.'),
+    { twoCols: 'fixed' }
+  ));
+
   return frag;
 }
 
@@ -1810,7 +1820,8 @@ function addNewItem(tab) {
     'product-design': {
       order: newOrder, src: '', span: 6, logoSize: 100, hoverColor: 'var(--mint)',
       title: { es: '', en: '' }, subtitle: { es: '', en: '' }, enabled: true,
-      year: '', URLFigma: '', secondaryLogo: '', secondaryLogoSize: 60
+      year: '', URLFigma: '', secondaryLogo: '', secondaryLogoSize: 60,
+      brandExtension: { es: '', en: '' }
     }
   };
 
