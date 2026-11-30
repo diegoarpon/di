@@ -350,42 +350,64 @@ async function showConversionPopup(images) {
   subtitle.textContent = images.length + ' imagen' + (images.length !== 1 ? 'es' : '') + ' encontrada' + (images.length !== 1 ? 's' : '') + '.';
   subtitle.style.cssText = 'margin:0 0 16px 0;font-size:13px;color:var(--text-muted);';
 
-  const table = document.createElement('table');
-  table.style.cssText = 'width:100%;border-collapse:collapse;margin-bottom:16px;table-layout:fixed;';
-  table.innerHTML = '<thead><tr>' +
-    '<th style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);">Imagen</th>' +
-    '<th style="text-align:center;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="150">Estado</th>' +
-    '<th style="text-align:right;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="100">Tamaño</th>' +
-    '</tr></thead><tbody></tbody>';
+  const mid = Math.ceil(images.length / 2);
+  const colA = images.slice(0, mid);
+  const colB = images.slice(mid);
 
-  const tbody = table.querySelector('tbody');
   const rowEls = {};
 
-  for (const [fileHandle, relPath] of images) {
-    const beforeSize = await fileHandle.getFile().then(f => f.size);
-    const beforeKB = (beforeSize / 1024).toFixed(1);
+  const buildColumn = async (colImages) => {
+    const table = document.createElement('table');
+    table.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;';
+    table.innerHTML = '<thead><tr>' +
+      '<th style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);">Imagen</th>' +
+      '<th style="text-align:center;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="150">Estado</th>' +
+      '<th style="text-align:right;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="100">Tamaño</th>' +
+      '</tr></thead><tbody></tbody>';
+    const tbody = table.querySelector('tbody');
 
-    const tr = document.createElement('tr');
+    for (const [fileHandle, relPath] of colImages) {
+      const beforeSize = await fileHandle.getFile().then(f => f.size);
+      const beforeKB = (beforeSize / 1024).toFixed(1);
 
-    const nameCell = document.createElement('td');
-    nameCell.style.cssText = 'padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-    nameCell.textContent = relPath;
+      const tr = document.createElement('tr');
 
-    const statusCell = document.createElement('td');
-    statusCell.style.cssText = 'text-align:center;padding:8px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
-    statusCell.innerHTML = '<span style="color:var(--text-muted);">⏳ Pendiente</span>';
+      const nameCell = document.createElement('td');
+      nameCell.style.cssText = 'padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      nameCell.textContent = relPath;
 
-    const sizeCell = document.createElement('td');
-    sizeCell.style.cssText = 'text-align:right;padding:8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
-    sizeCell.textContent = beforeKB + ' KB';
+      const statusCell = document.createElement('td');
+      statusCell.style.cssText = 'text-align:center;padding:8px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
+      statusCell.innerHTML = '<span style="color:var(--text-muted);">⏳ Pendiente</span>';
 
-    tr.appendChild(nameCell);
-    tr.appendChild(statusCell);
-    tr.appendChild(sizeCell);
-    tbody.appendChild(tr);
+      const sizeCell = document.createElement('td');
+      sizeCell.style.cssText = 'text-align:right;padding:8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
+      sizeCell.textContent = beforeKB + ' KB';
 
-    rowEls[relPath] = { tr, statusCell };
-  }
+      tr.appendChild(nameCell);
+      tr.appendChild(statusCell);
+      tr.appendChild(sizeCell);
+      tbody.appendChild(tr);
+
+      rowEls[relPath] = { tr, statusCell };
+    }
+
+    return table;
+  };
+
+  const colATable = await buildColumn(colA);
+  const colBTable = await buildColumn(colB);
+
+  const columnsWrap = document.createElement('div');
+  columnsWrap.style.cssText = 'display:flex;gap:16px;margin-bottom:16px;';
+  const colADiv = document.createElement('div');
+  colADiv.style.cssText = 'flex:1;';
+  colADiv.appendChild(colATable);
+  const colBDiv = document.createElement('div');
+  colBDiv.style.cssText = 'flex:1;';
+  colBDiv.appendChild(colBTable);
+  columnsWrap.appendChild(colADiv);
+  columnsWrap.appendChild(colBDiv);
 
   const btnContainer = document.createElement('div');
   btnContainer.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:16px;';
@@ -453,7 +475,7 @@ async function showConversionPopup(images) {
 
   modal.appendChild(title);
   modal.appendChild(subtitle);
-  modal.appendChild(table);
+  modal.appendChild(columnsWrap);
   modal.appendChild(btnContainer);
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
