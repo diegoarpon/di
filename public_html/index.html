@@ -2,7 +2,16 @@
 <html lang="en" id="html-root">
 
 <head>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <script>
+      // Only load Vercel analytics on production domains, not on localhost
+      // or other environments where /_vercel/insights/script.js would 404.
+      if (window.location.hostname === 'estudiod.site' || window.location.hostname.endsWith('.vercel.app')) {
+        const analytics = document.createElement('script');
+        analytics.defer = true;
+        analytics.src = '/_vercel/insights/script.js';
+        document.head.appendChild(analytics);
+      }
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>estudio.d | Branding, Visual Identity & Web Design</title>

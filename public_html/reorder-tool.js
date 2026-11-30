@@ -226,38 +226,15 @@ function updateSaveBtn() {
 
 document.getElementById('btn-convert-webp').addEventListener('click', convertWebP);
 
+let conversionOverlay = null;
+
 async function convertWebP() {
   if (!dirHandle) { toast('Primero abrí la carpeta public_html/', 'error'); return; }
 
   const images = await findImages(dirHandle, 'img');
   if (images.length === 0) { toast('No se encontraron imágenes PNG/JPG', 'error'); return; }
 
-  const results = [];
-  for (const [fileHandle, relPath] of images) {
-    try {
-      const webpBlob = await imageToWebP(fileHandle);
-      const webpPath = relPath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
-
-      const webpHandle = await dirHandle.getFileHandle(webpPath, { create: true });
-      const writable = await webpHandle.createWritable();
-      await writable.write(webpBlob);
-      await writable.close();
-
-      results.push({
-        original: relPath,
-        webp: webpPath,
-        before: (await fileHandle.getFile()).size,
-        after: webpBlob.size
-      });
-    } catch (e) {
-      console.error('Error convirtiendo', relPath, e);
-    }
-  }
-
-  await updateJsonReferences(conversions = results);
-
-  showConversionPopup(results);
-  toast(results.length + ' imágenes convertidas a WebP', 'success');
+  showConversionPopup(images);
 }
 
 async function findImages(dir, subPath) {
@@ -300,8 +277,11 @@ async function imageToWebP(fileHandle) {
 }
 
 async function updateJsonReferences(conversions) {
+  const ok = conversions.filter(c => c.ok);
+  if (ok.length === 0) return;
+
   const pathMap = new Map();
-  for (const c of conversions) {
+  for (const c of ok) {
     pathMap.set(c.original, c.webp);
   }
 
@@ -340,66 +320,129 @@ function replacePathsInObject(obj, pathMap) {
   }
 }
 
-function showConversionPopup(results) {
+function showConversionPopup(images) {
+  if (conversionOverlay) document.body.removeChild(conversionOverlay);
+
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;';
+  conversionOverlay = overlay;
 
   const modal = document.createElement('div');
-  modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:640px;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
+  modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:720px;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
 
   const title = document.createElement('h2');
-  title.textContent = 'Imágenes convertidas a WebP';
-  title.style.cssText = 'margin:0 0 16px 0;font-size:16px;color:var(--text);';
+  title.textContent = 'Convertir imágenes a WebP';
+  title.style.cssText = 'margin:0 0 8px 0;font-size:16px;color:var(--text);';
+
+  const subtitle = document.createElement('p');
+  subtitle.textContent = images.length + ' imagen' + (images.length !== 1 ? 'es' : '') + ' encontrada' + (images.length !== 1 ? 's' : '') + '.';
+  subtitle.style.cssText = 'margin:0 0 16px 0;font-size:13px;color:var(--text-muted);';
 
   const table = document.createElement('table');
-  table.style.cssText = 'width:100%;border-collapse:collapse;margin-top:8px;';
+  table.style.cssText = 'width:100%;border-collapse:collapse;margin-bottom:16px;';
   table.innerHTML = '<thead><tr>' +
-    '<th style="text-align:left;padding:6px;border-bottom:1px solid var(--border);">Original</th>' +
-    '<th style="text-align:left;padding:6px;border-bottom:1px solid var(--border);">WebP</th>' +
-    '<th style="text-align:right;padding:6px;border-bottom:1px solid var(--border);">Antes</th>' +
-    '<th style="text-align:right;padding:6px;border-bottom:1px solid var(--border);">Después</th>' +
-    '<th style="text-align:right;padding:6px;border-bottom:1px solid var(--border);">Ahorro</th>' +
+    '<th style="text-align:left;padding:6px;border-bottom:1px solid var(--border);">Imagen</th>' +
+    '<th style="text-align:center;padding:6px;border-bottom:1px solid var(--border);" width="120">Estado</th>' +
+    '<th style="text-align:right;padding:6px;border-bottom:1px solid var(--border);" width="80">Tamaño</th>' +
     '</tr></thead><tbody></tbody>';
 
   const tbody = table.querySelector('tbody');
-  let totalBefore = 0, totalAfter = 0;
+  const rowEls = {};
 
-  for (const r of results) {
-    const beforeKB = (r.before / 1024).toFixed(1);
-    const afterKB = (r.after / 1024).toFixed(1);
-    const savings = ((1 - r.after / r.before) * 100).toFixed(0);
-    totalBefore += r.before;
-    totalAfter += r.after;
+  for (const [fileHandle, relPath] of images) {
+    const beforeSize = await fileHandle.getFile().then(f => f.size);
+    const beforeKB = (beforeSize / 1024).toFixed(1);
 
     const tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td style="padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);">' + r.original + '</td>' +
-      '<td style="padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);">' + r.webp + '</td>' +
-      '<td style="padding:6px;border-bottom:1px solid var(--border);text-align:right;font-size:12px;color:var(--text-muted);">' + beforeKB + ' KB</td>' +
-      '<td style="padding:6px;border-bottom:1px solid var(--border);text-align:right;font-size:12px;color:var(--text);">' + afterKB + ' KB</td>' +
-      '<td style="padding:6px;border-bottom:1px solid var(--border);text-align:right;font-size:12px;color:var(--green);">-' + savings + '%</td>';
+
+    const nameCell = document.createElement('td');
+    nameCell.style.cssText = 'padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;';
+    nameCell.textContent = relPath;
+
+    const statusCell = document.createElement('td');
+    statusCell.style.cssText = 'text-align:center;padding:6px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
+    statusCell.innerHTML = '<span style="color:var(--text-muted);">⏳ Pendiente</span>';
+
+    const sizeCell = document.createElement('td');
+    sizeCell.style.cssText = 'text-align:right;padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
+    sizeCell.textContent = beforeKB + ' KB';
+
+    tr.appendChild(nameCell);
+    tr.appendChild(statusCell);
+    tr.appendChild(sizeCell);
     tbody.appendChild(tr);
+
+    rowEls[relPath] = { tr, statusCell };
   }
 
-  const savingsPct = totalBefore > 0 ? ((1 - totalAfter / totalBefore) * 100).toFixed(0) : '0';
-  const trTotal = document.createElement('tr');
-  trTotal.innerHTML =
-    '<td style="padding:10px;border-top:2px solid var(--border);font-weight:600;color:var(--text);">Total</td>' +
-    '<td style="padding:10px;border-top:2px solid var(--border);"></td>' +
-    '<td style="padding:10px;border-top:2px solid var(--border);text-align:right;font-size:12px;color:var(--text-muted);">' + (totalBefore / 1024).toFixed(1) + ' KB</td>' +
-    '<td style="padding:10px;border-top:2px solid var(--border);text-align:right;font-size:12px;color:var(--text);">' + (totalAfter / 1024).toFixed(1) + ' KB</td>' +
-    '<td style="padding:10px;border-top:2px solid var(--border);text-align:right;font-size:12px;color:var(--green);">-' + savingsPct + '%</td>';
-  tbody.appendChild(trTotal);
+  const btnContainer = document.createElement('div');
+  btnContainer.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:16px;';
 
-  const closeBtn = document.createElement('button');
-  closeBtn.textContent = 'Cerrar';
-  closeBtn.className = 'btn btn-primary';
-  closeBtn.style.cssText = 'margin-top:16px;';
-  closeBtn.onclick = () => document.body.removeChild(overlay);
+  const btnClose = document.createElement('button');
+  btnClose.textContent = 'Cerrar';
+  btnClose.className = 'btn';
+  btnClose.onclick = () => { document.body.removeChild(overlay); conversionOverlay = null; };
+
+  const btnConvert = document.createElement('button');
+  btnConvert.textContent = 'Convertir';
+  btnConvert.className = 'btn btn-primary';
+  btnConvert.onclick = async () => {
+    btnConvert.disabled = true;
+    btnClose.disabled = true;
+
+    const results = [];
+    let doneCount = 0;
+    let errorCount = 0;
+
+    for (const [fileHandle, relPath] of images) {
+      const row = rowEls[relPath];
+      row.statusCell.innerHTML = '<span style="color:var(--accent);">🔄 Convirtiendo...</span>';
+      row.tr.style.background = 'rgba(255,117,24,.06)';
+
+      try {
+        const webpBlob = await imageToWebP(fileHandle);
+        const webpPath = relPath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+
+        const webpHandle = await dirHandle.getFileHandle(webpPath, { create: true });
+        const writable = await webpHandle.createWritable();
+        await writable.write(webpBlob);
+        await writable.close();
+
+        const beforeSize = (await fileHandle.getFile()).size;
+
+        results.push({ original: relPath, webp: webpPath, before: beforeSize, after: webpBlob.size, ok: true });
+        doneCount++;
+
+        row.statusCell.innerHTML = '<span style="color:var(--green);">✓ Hecho</span>';
+        row.tr.style.background = 'rgba(46,204,113,.12)';
+      } catch (e) {
+        results.push({ original: relPath, error: e.message, ok: false });
+        errorCount++;
+
+        row.statusCell.innerHTML = '<span style="color:var(--red);">⚠ Error</span>';
+        row.tr.style.background = 'rgba(231,76,60,.12)';
+        console.error('Error convirtiendo', relPath, e);
+      }
+    }
+
+    if (results.length > 0) {
+      await updateJsonReferences(results);
+    }
+
+    btnConvert.textContent = errorCount > 0 ? 'Finalizado con errores' : 'Finalizado';
+    btnClose.disabled = false;
+    btnClose.focus();
+
+    toast(`${doneCount} convertida${doneCount !== 1 ? 's' : ''}${errorCount > 0 ? ', ' + errorCount + ' error' + (errorCount !== 1 ? 'es' : '') : ''}`, errorCount > 0 ? 'error' : 'success');
+  };
+
+  btnContainer.appendChild(btnConvert);
+  btnContainer.appendChild(btnClose);
 
   modal.appendChild(title);
+  modal.appendChild(subtitle);
   modal.appendChild(table);
-  modal.appendChild(closeBtn);
+  modal.appendChild(btnContainer);
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
