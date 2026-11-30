@@ -329,8 +329,15 @@ async function showConversionPopup(images) {
   if (conversionOverlay) document.body.removeChild(conversionOverlay);
 
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:pointer;';
   conversionOverlay = overlay;
+
+  overlay.onclick = (e) => {
+    if (e.target === overlay) {
+      document.body.removeChild(overlay);
+      conversionOverlay = null;
+    }
+  };
 
   const modal = document.createElement('div');
   modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:960px;width:92vw;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
