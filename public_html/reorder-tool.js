@@ -333,7 +333,7 @@ async function showConversionPopup(images) {
   conversionOverlay = overlay;
 
   const modal = document.createElement('div');
-  modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:720px;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
+  modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:960px;width:92vw;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
 
   const title = document.createElement('h2');
   title.textContent = 'Convertir imágenes a WebP';
@@ -344,11 +344,11 @@ async function showConversionPopup(images) {
   subtitle.style.cssText = 'margin:0 0 16px 0;font-size:13px;color:var(--text-muted);';
 
   const table = document.createElement('table');
-  table.style.cssText = 'width:100%;border-collapse:collapse;margin-bottom:16px;';
+  table.style.cssText = 'width:100%;border-collapse:collapse;margin-bottom:16px;table-layout:fixed;';
   table.innerHTML = '<thead><tr>' +
-    '<th style="text-align:left;padding:6px;border-bottom:1px solid var(--border);">Imagen</th>' +
-    '<th style="text-align:center;padding:6px;border-bottom:1px solid var(--border);" width="120">Estado</th>' +
-    '<th style="text-align:right;padding:6px;border-bottom:1px solid var(--border);" width="80">Tamaño</th>' +
+    '<th style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);">Imagen</th>' +
+    '<th style="text-align:center;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="150">Estado</th>' +
+    '<th style="text-align:right;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="100">Tamaño</th>' +
     '</tr></thead><tbody></tbody>';
 
   const tbody = table.querySelector('tbody');
@@ -361,15 +361,15 @@ async function showConversionPopup(images) {
     const tr = document.createElement('tr');
 
     const nameCell = document.createElement('td');
-    nameCell.style.cssText = 'padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;';
+    nameCell.style.cssText = 'padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
     nameCell.textContent = relPath;
 
     const statusCell = document.createElement('td');
-    statusCell.style.cssText = 'text-align:center;padding:6px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
+    statusCell.style.cssText = 'text-align:center;padding:8px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
     statusCell.innerHTML = '<span style="color:var(--text-muted);">⏳ Pendiente</span>';
 
     const sizeCell = document.createElement('td');
-    sizeCell.style.cssText = 'text-align:right;padding:6px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
+    sizeCell.style.cssText = 'text-align:right;padding:8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
     sizeCell.textContent = beforeKB + ' KB';
 
     tr.appendChild(nameCell);
