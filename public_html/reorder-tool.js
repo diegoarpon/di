@@ -231,34 +231,32 @@ let conversionOverlay = null;
 async function convertWebP() {
   if (!dirHandle) { toast('Primero abrí la carpeta public_html/', 'error'); return; }
 
-  let images = await findImages(dirHandle, 'img');
+  let images = [];
+  try {
+    images = await findImages(await dirHandle.getDirectoryHandle('img'));
+  } catch(e) { /* img/ no existe bajo dirHandle */ }
   if (images.length === 0) {
-    images = await findImages(dirHandle, 'public_html/img');
+    try {
+      images = await findImages(await dirHandle.getDirectoryHandle('public_html/img'));
+    } catch(e) { /* public_html/img no existe bajo dirHandle */ }
   }
-  if (images.length === 0) {
-    const dirName = dirHandle.name || '(desconocido)';
-    toast('No se encontraron imágenes PNG/JPG en ' + dirName + ' (probá abrir public_html/)', 'error');
-    return;
-  }
+  if (images.length === 0) { toast('No se encontraron imágenes PNG/JPG', 'error'); return; }
 
   showConversionPopup(images);
 }
 
-async function findImages(dir, subPath) {
+async function findImages(dir) {
   const images = [];
-  try {
-    const imgDir = await dir.getDirectoryHandle(subPath);
-    for await (const [name, entry] of imgDir.entries()) {
-      if (entry.kind === 'directory') {
-        images.push(...await findImages(entry, subPath + '/' + name));
-      } else {
-        const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
-        if (['.png', '.jpg', '.jpeg'].includes(ext)) {
-          images.push([entry, subPath + '/' + name]);
-        }
+  for await (const [name, entry] of dir.entries()) {
+    if (entry.kind === 'directory') {
+      images.push(...await findImages(entry));
+    } else {
+      const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
+      if (['.png', '.jpg', '.jpeg'].includes(ext)) {
+        images.push([entry, name]);
       }
     }
-  } catch (e) { /* no img/ directory */ }
+  }
   return images;
 }
 
