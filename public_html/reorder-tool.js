@@ -231,7 +231,10 @@ let conversionOverlay = null;
 async function convertWebP() {
   if (!dirHandle) { toast('Primero abrí la carpeta public_html/', 'error'); return; }
 
-  const images = await findImages(dirHandle, 'img');
+  let images = await findImages(dirHandle, 'img');
+  if (images.length === 0) {
+    images = await findImages(dirHandle, 'public_html/img');
+  }
   if (images.length === 0) { toast('No se encontraron imágenes PNG/JPG', 'error'); return; }
 
   showConversionPopup(images);
