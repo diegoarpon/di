@@ -617,12 +617,6 @@
                 <a href="${get("URLFigma", "")}" class="cs-snapshot-link" target="_blank" rel="noopener">↗ Figma</a>
               </div>
             </div>
-            <div class="cs-snapshot-col">
-              <div class="cs-snapshot-item">
-                <span class="cs-snapshot-label">${currentLang === 'es' ? 'Cliente' : 'Client'}</span>
-                <select class="cs-client-logo-select" id="client-logo-select"></select>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -685,26 +679,6 @@
     `;
             const gallery = document.getElementById("project-gallery");
             gallery.parentNode.insertBefore(cs, gallery.nextSibling);
-
-            // Poblar select de logo de cliente con los logos disponibles en product-design.json
-            const logoSelect = document.getElementById("client-logo-select");
-            if (logoSelect) {
-              const pdData = (_projectData && _projectData.productDesign) || [];
-              const logos = [...new Set(pdData.map(p => p.clientLogo).filter(Boolean))];
-              logos.forEach(logo => {
-                const opt = document.createElement("option");
-                opt.value = logo;
-                opt.textContent = logo.split("/").pop();
-                if (logo === project.clientLogo) opt.selected = true;
-                logoSelect.appendChild(opt);
-              });
-              logoSelect.onchange = (e) => {
-                clientLogo.src = e.target.value;
-                clientLogo.style.display = "";
-                clientLogo.dataset.invertLogo = '0';
-                applyClientLogoFilter();
-              };
-            }
 
             // Rail line: one segment between each pair of consecutive section markers.
             // The last segment is dashed only when a Brand work section exists.
