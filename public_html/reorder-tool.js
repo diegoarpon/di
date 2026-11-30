@@ -119,7 +119,7 @@ async function walkDir(handle, path) {
       if (VID.has(ext)) { imgCatalog.videos.push(full); }
       else if (IMG.has(ext)) {
         if (path.includes('/brands/backgrounds')) imgCatalog.backgrounds.push(full);
-        else if (path.includes('/brands/logos') || path.includes('/product/logos')) imgCatalog.logos.push(full);
+        else if (path.includes('/brands/logos')) imgCatalog.logos.push(full);
         else if (path.includes('/product')) imgCatalog.productDesign.push(full);
         else imgCatalog.visuals.push(full);
       }
@@ -1133,16 +1133,16 @@ function buildPDForm(item, idx) {
     { twoCols: 'fixed' }
   ));
 
-  frag.appendChild(group('Brand extension (EXTRA)',
+  frag.appendChild(group('Trabajo de marca',
     (() => {
       if (typeof item.brandExtension === 'string') item.brandExtension = { es: item.brandExtension, en: '' };
       if (!item.brandExtension) item.brandExtension = { es: '', en: '' };
     })(),
-    textInput(item.brandExtension, 'es', 'Español', '', 'Extensión de marca en español.'),
-    textInput(item.brandExtension, 'en', 'Inglés', '', 'Brand extension in English.'),
-    renderBeImageField(item),
+    textInput(item.brandExtension, 'es', 'Español', '', 'Trabajo de marca en español.'),
+    textInput(item.brandExtension, 'en', 'Inglés', '', 'Brand work in English.'),
     { twoCols: 'fixed' }
   ));
+  frag.appendChild(renderBeImageField(item));
 
   return frag;
 }
@@ -1152,7 +1152,7 @@ function renderBeImageField(item) {
   wrap.className = 'field';
 
   const lbl = document.createElement('label');
-  lbl.textContent = 'Imágenes de extensión de marca';
+  lbl.textContent = 'Imágenes de trabajo de marca';
   wrap.appendChild(lbl);
 
   const container = document.createElement('div');
@@ -1165,9 +1165,26 @@ function renderBeImageField(item) {
   btn.textContent = '+ Añadir imagen';
   wrap.appendChild(btn);
 
-  const cat = [...imgCatalog.logos].sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
+  const cat = [...imgCatalog.productDesign].sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
+
+  // Normaliza entradas legacy (string) a objetos { src, span } para poder elegir ancho por imagen.
+  function normalize() {
+    (item.brandExtensionImages || []).forEach((img, i) => {
+      if (typeof img === 'string') {
+        item.brandExtensionImages[i] = { src: img, span: 6 };
+      } else if (img && typeof img === 'object') {
+        if (!img.src) img.src = '';
+        if (!img.span) img.span = 6;
+      } else {
+        item.brandExtensionImages[i] = { src: '', span: 6 };
+      }
+    });
+  }
+
+  let draggedIdx = null;
 
   function render() {
+    normalize();
     container.innerHTML = '';
     (item.brandExtensionImages || []).forEach((img, idx) => {
       const row = document.createElement('div');
@@ -1175,7 +1192,8 @@ function renderBeImageField(item) {
 
       const preview = document.createElement('div');
       preview.className = 'img-preview';
-      updatePreview(preview, img);
+      updatePreview(preview, img.src);
+      preview.querySelector('img')?.setAttribute('draggable', 'false');
 
       const sel = document.createElement('select');
       const emptyOpt = document.createElement('option');
@@ -1186,32 +1204,96 @@ function renderBeImageField(item) {
         const opt = document.createElement('option');
         opt.value = path;
         opt.textContent = path.split('/').pop();
-        opt.selected = path === img;
+        opt.selected = path === img.src;
         sel.appendChild(opt);
       });
       sel.addEventListener('change', () => {
-        item.brandExtensionImages[idx] = sel.value;
+        img.src = sel.value;
         markDirty();
         updatePreview(preview, sel.value);
       });
 
+      // Selector de ancho: 1/3 (span 4), 1/2 (span 6), 2/3 (span 8), 100% (span 12 de 12 columnas)
+      const spanSel = document.createElement('select');
+      spanSel.style.cssText = 'width: 70px; font-size: 12px;';
+      [4, 6, 8, 12].forEach(v => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = v === 12 ? '100%' : (v === 8 ? '2/3' : (v === 6 ? '1/2' : '1/3'));
+        o.selected = img.span === v;
+        spanSel.appendChild(o);
+      });
+      spanSel.addEventListener('change', () => {
+        img.span = parseInt(spanSel.value);
+        markDirty();
+      });
+
       const del = document.createElement('button');
       del.type = 'button';
-      del.className = 'btn btn-sm';
-      del.textContent = '✕';
-      del.addEventListener('click', () => {
+      del.className = 'gallery-item__delete';
+      del.textContent = '×';
+      del.title = 'Eliminar imagen';
+      del.addEventListener('click', (e) => {
+        e.stopPropagation();
         item.brandExtensionImages.splice(idx, 1);
         markDirty();
         render();
       });
 
+      const dragHandle = document.createElement('div');
+      dragHandle.className = 'drag-handle';
+      dragHandle.innerHTML = SVG_DRAG;
+      dragHandle.title = 'Arrastre para reordenar';
+
       const topRow = document.createElement('div');
       topRow.className = 'img-picker-row';
+      topRow.appendChild(dragHandle);
       topRow.appendChild(sel);
+      topRow.appendChild(spanSel);
       topRow.appendChild(del);
 
       const itemWrap = document.createElement('div');
-      itemWrap.className = 'img-picker-item';
+      itemWrap.className = 'img-picker-item card-item';
+      itemWrap.draggable = true;
+      itemWrap.dataset.index = idx;
+
+      itemWrap.addEventListener('dragstart', (e) => {
+        draggedIdx = idx;
+        e.dataTransfer.setData('text/plain', String(idx));
+        e.dataTransfer.effectAllowed = 'move';
+        itemWrap.classList.add('dragging');
+      });
+
+      itemWrap.addEventListener('dragend', () => {
+        itemWrap.classList.remove('dragging');
+        draggedIdx = null;
+        container.querySelectorAll('.img-picker-item').forEach(el => el.classList.remove('drop-target'));
+      });
+
+      itemWrap.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        container.querySelectorAll('.img-picker-item').forEach(el => el.classList.remove('drop-target'));
+        itemWrap.classList.add('drop-target');
+      });
+
+      itemWrap.addEventListener('dragleave', () => {
+        itemWrap.classList.remove('drop-target');
+      });
+
+      itemWrap.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+        const toIdx = idx;
+        if (fromIdx !== toIdx) {
+          const [moved] = item.brandExtensionImages.splice(fromIdx, 1);
+          item.brandExtensionImages.splice(toIdx, 0, moved);
+          markDirty();
+          render();
+        }
+        itemWrap.classList.remove('drop-target');
+      });
+
       itemWrap.appendChild(topRow);
       itemWrap.appendChild(preview);
 
@@ -1221,7 +1303,7 @@ function renderBeImageField(item) {
 
   btn.addEventListener('click', () => {
     if (!item.brandExtensionImages) item.brandExtensionImages = [];
-    item.brandExtensionImages.push('');
+    item.brandExtensionImages.push({ src: '', span: 6 });
     markDirty();
     render();
   });
