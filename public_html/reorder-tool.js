@@ -235,7 +235,11 @@ async function convertWebP() {
   if (images.length === 0) {
     images = await findImages(dirHandle, 'public_html/img');
   }
-  if (images.length === 0) { toast('No se encontraron imágenes PNG/JPG', 'error'); return; }
+  if (images.length === 0) {
+    const dirName = dirHandle.name || '(desconocido)';
+    toast('No se encontraron imágenes PNG/JPG en ' + dirName + ' (probá abrir public_html/)', 'error');
+    return;
+  }
 
   showConversionPopup(images);
 }
