@@ -320,7 +320,7 @@ function replacePathsInObject(obj, pathMap) {
   }
 }
 
-function showConversionPopup(images) {
+async function showConversionPopup(images) {
   if (conversionOverlay) document.body.removeChild(conversionOverlay);
 
   const overlay = document.createElement('div');
