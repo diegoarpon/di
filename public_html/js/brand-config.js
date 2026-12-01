@@ -85,7 +85,7 @@ Promise.all([
         if (typeof window.initGsapHovers === "function") window.initGsapHovers();
     }
     if (document.getElementById("product-design-grid") && pdData.productDesign) {
-        brandPdItems = [...pdData.productDesign].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        brandPdItems = [...pdData.productDesign].filter(item => item.enabled !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
         // renderProductDesignGrid will be called from main.js after it loads
     }
     if (typeof window.initGsapHovers === "function") window.initGsapHovers();

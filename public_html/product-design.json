@@ -1087,6 +1087,77 @@
         "es": "",
         "en": ""
       }
+    },
+    {
+      "order": 5,
+      "src": "img/brands/logos/logo-estudio-d-alt.svg",
+      "span": 6,
+      "logoSize": 100,
+      "hoverColor": "var(--main-color)",
+      "title": {
+        "es": "",
+        "en": ""
+      },
+      "subtitle": {
+        "es": "Portfolio Content & Publishing Workspace",
+        "en": "Portfolio Content & Publishing Workspace"
+      },
+      "enabled": false,
+      "year": "2026",
+      "URLFigma": "",
+      "secondaryLogo": "",
+      "secondaryLogoSize": 60,
+      "brandExtension": {
+        "es": "",
+        "en": ""
+      },
+      "introduction": {
+        "es": "Editor",
+        "en": "Editor"
+      },
+      "scope": {
+        "es": "Definición de producto, diseño UX/UI, modelo de contenidos, gestión de assets, conversión a WebP y flujo de publicación.",
+        "en": "Product definition, UX/UI design, content model, asset management, WebP conversion, and publishing workflow"
+      },
+      "timeline": {
+        "es": "1 mes",
+        "en": "1 months"
+      },
+      "challenge": {
+        "es": "",
+        "en": ""
+      },
+      "designQuestion": {
+        "es": "",
+        "en": ""
+      },
+      "productDirection": {
+        "es": "",
+        "en": ""
+      },
+      "decisionsIntro": {
+        "es": "",
+        "en": ""
+      },
+      "visualLanguage": {
+        "es": "",
+        "en": "",
+        "bullets": []
+      },
+      "delivery": {
+        "es": "",
+        "en": ""
+      },
+      "outcome": {
+        "es": "",
+        "en": ""
+      },
+      "projectName": "Portfolio Editor",
+      "alt": "Portfolio Editor",
+      "project": "portfolio-editor",
+      "clientLogo": "img/brands/logos/logo-estudio-d-alt.svg",
+      "team": "Product Designer & Developer",
+      "teamMembers": "Claude, Codex & Me  "
     }
   ],
   "tiles": [],

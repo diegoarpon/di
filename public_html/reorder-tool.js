@@ -582,11 +582,12 @@ function makeCard(item, idx, tab) {
   eyeBtn.className = 'card-action-btn card-eye' + (item.enabled === false ? ' eye-closed' : '');
   eyeBtn.title = item.enabled === false ? 'No publicado' : 'Publicado';
   eyeBtn.innerHTML = item.enabled === false ? SVG_EYE_CLOSED : SVG_EYE;
-  eyeBtn.addEventListener('click', e => {
+  eyeBtn.addEventListener('click', async e => {
     e.stopPropagation();
     const nowEnabled = item.enabled !== false;
     item.enabled = !nowEnabled;
     markDirty();
+    await saveAll();
     eyeBtn.innerHTML = item.enabled ? SVG_EYE : SVG_EYE_CLOSED;
     eyeBtn.title = item.enabled ? 'Publicado' : 'No publicado';
     eyeBtn.classList.toggle('eye-closed', !item.enabled);

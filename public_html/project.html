@@ -682,17 +682,16 @@
 
             // Rail line: one segment between each pair of consecutive section markers.
             // The last segment is dashed only when a Brand work section exists.
-            (function positionRailLine() {
+            // Espera a que TODO el contenido de la página esté descargado (imágenes, fuentes, CSS, etc.)
+            // antes de dibujar el rail, para evitar que quede a mitad de camino cuando el layout
+            // aún no se ha estabilizado.
+            (async function positionRailLine() {
               const railArea = cs.querySelector('.cs-rail-area');
               const markers = cs.querySelectorAll('.cs-section-marker');
               if (!railArea || markers.length < 2) return;
 
               // Remove any previously drawn segments (e.g. on language switch / re-render).
               railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
-
-              const images = Array.from(railArea.querySelectorAll('img'));
-              let loadedCount = 0;
-              const totalImages = images.length;
 
               const positions = Array.from(markers).map(m => {
                 const rect = m.getBoundingClientRect();
@@ -722,13 +721,6 @@
                 }
               };
 
-              const handleImageLoad = () => {
-                loadedCount++;
-                if (loadedCount >= totalImages) {
-                  drawRail();
-                }
-              };
-
               const drawRail = () => {
                 update();
                 // Recalcular en varios momentos para dar tiempo al layout a estabilizarse
@@ -740,22 +732,22 @@
                 });
               };
 
-              if (totalImages > 0) {
-                images.forEach(img => {
-                  if (img.complete) {
-                    loadedCount++;
-                  } else {
-                    img.addEventListener('load', handleImageLoad);
-                    img.addEventListener('error', handleImageLoad);
-                  }
-                });
-                if (loadedCount >= totalImages) {
-                  drawRail();
-                }
-              } else {
-                drawRail();
-              }
+              // Espera a que la ventana y todos sus recursos estén completamente cargados
+              // (imágenes, hojas de estilo, iframes, etc.) y a que las fuentes web estén listas.
+              const whenLoaded = Promise.all([
+                new Promise(resolve => {
+                  if (document.readyState === 'complete') resolve();
+                  else window.addEventListener('load', resolve, { once: true });
+                }),
+                document.fonts ? document.fonts.ready : Promise.resolve()
+              ]);
 
+              await whenLoaded;
+
+              // Pequeña pausa adicional para asegurar que el layout esté totalmente estable
+              await new Promise(resolve => setTimeout(resolve, 100));
+
+              drawRail();
               window.addEventListener('resize', update);
             })();
           };

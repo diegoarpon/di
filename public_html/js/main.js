@@ -592,6 +592,7 @@ function renderProductDesignGrid(items) {
     if (!container) return;
     container.innerHTML = "";
     items.forEach((item) => {
+        if (item.enabled === false) return;
         const wrapper = document.createElement("article");
         wrapper.className = `brand-grid-item span-${item.span}`;
         wrapper.appendChild(createBrandGuide("guide-h-double-100"));
@@ -628,7 +629,7 @@ function renderProductDesignGrid(items) {
           });
         }
 
-        const titleRaw = item.title;
+        const titleRaw = item.projectName || item.title;
         const title = item.secondaryLogo ? "" : (typeof titleRaw === "string" ? titleRaw : (titleRaw?.[currentLang] || titleRaw?.es || ""));
         const subtitleRaw = item.subtitle;
         const subtitle = typeof subtitleRaw === "string" ? subtitleRaw : (subtitleRaw?.[currentLang] || subtitleRaw?.es || "");
