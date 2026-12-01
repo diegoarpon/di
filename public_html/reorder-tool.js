@@ -1311,7 +1311,6 @@ function buildPDForm(item, idx) {
     textInput(item, 'projectName', 'Project name', '', 'Nombre del proyecto. Se muestra en el detalle del proyecto.'),
     textInput(item, 'year', 'Año', '', 'Año del proyecto. Aparece en el tile y en el overlay de hover.'),
     textInput(item, 'hoverColor', 'Hover color', 'var(--gold-yellow)', 'Color CSS para el efecto hover del tile. Ej: var(--gold-yellow)'),
-    textInput(item, 'URLFigma', 'URL Figma', '', 'URL del archivo de Figma del proyecto.'),
     toggle(item, 'hideProjectMeta', 'Ocultar project meta', 'Oculta la metainformación del proyecto en la página de detalle.'),
     { twoCols: true },
   ));
@@ -1379,8 +1378,12 @@ function buildPDForm(item, idx) {
       if (!item.scope) item.scope = { es: '', en: '' };
     })(),
     imgPicker(item, 'clientLogo', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
-    numberInput(item, 'clientLogoSize', 'Logo client size (px)', 'Alto máximo del logo del cliente en píxeles.'),
-    toggle(item, 'clientInvertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo del cliente, convirtiéndolo en negro.'),
+    (() => {
+      const wrap = document.createElement('div');
+      wrap.appendChild(numberInput(item, 'clientLogoSize', 'Logo client size (px)', 'Alto máximo del logo del cliente en píxeles.'));
+      wrap.appendChild(toggle(item, 'clientInvertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo del cliente, convirtiéndolo en negro.'));
+      return wrap;
+    })(),
     textInput(item, 'team', 'Role / Rol', '', 'Rol en el proyecto.'),
     textInput(item, 'teamMembers', 'Team / Equipo', '', 'Equipo de trabajo.'),
     (() => {
