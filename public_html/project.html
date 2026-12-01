@@ -315,7 +315,7 @@
         if (project.clientLogo) {
           clientLogo.src = project.clientLogo;
           clientLogo.alt = projectName;
-          if (project.logoSize) clientLogo.style.maxHeight = `${project.logoSize}px`;
+          if (project.clientLogoSize) clientLogo.style.maxHeight = `${project.clientLogoSize}px`;
           clientLogo.dataset.invertLogo = project.clientInvertLogo ? '1' : '0';
           clientLogo.style.display = "";
           applyClientLogoFilter();
