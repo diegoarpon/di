@@ -685,10 +685,35 @@
             // Espera a que TODO el contenido de la página esté descargado (imágenes, fuentes, CSS, etc.)
             // antes de dibujar el rail, para evitar que quede a mitad de camino cuando el layout
             // aún no se ha estabilizado.
+            async function waitForPageReady() {
+              const images = Array.from(document.querySelectorAll('img'));
+              await Promise.all(images.map(img => {
+                if (img.complete) return Promise.resolve();
+                return new Promise(resolve => {
+                  img.onload = resolve;
+                  img.onerror = resolve;
+                });
+              }));
+              if (document.fonts) await document.fonts.ready;
+            }
+
+            function hideLoader() {
+              const loader = document.getElementById("project-loader");
+              if (loader) {
+                loader.classList.add("dismiss");
+                loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+              }
+              document.querySelector(".content-area").classList.remove("fading");
+            }
+
             (async function positionRailLine() {
               const railArea = cs.querySelector('.cs-rail-area');
               const markers = cs.querySelectorAll('.cs-section-marker');
-              if (!railArea || markers.length < 2) return;
+              if (!railArea || markers.length < 2) {
+                await waitForPageReady();
+                hideLoader();
+                return;
+              }
 
               // Remove any previously drawn segments (e.g. on language switch / re-render).
               railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
@@ -732,36 +757,23 @@
                 });
               };
 
-              // Espera a que la ventana y todos sus recursos estén completamente cargados
-              // (imágenes, hojas de estilo, iframes, etc.) y a que las fuentes web estén listas.
-              const whenLoaded = Promise.all([
-                new Promise(resolve => {
-                  if (document.readyState === 'complete') resolve();
-                  else window.addEventListener('load', resolve, { once: true });
-                }),
-                document.fonts ? document.fonts.ready : Promise.resolve()
-              ]);
-
-              await whenLoaded;
+              await waitForPageReady();
 
               // Pequeña pausa adicional para asegurar que el layout esté totalmente estable
               await new Promise(resolve => setTimeout(resolve, 100));
 
               drawRail();
               window.addEventListener('resize', update);
+
+              // Ocultar loader y mostrar contenido una vez que el rail esté estabilizado
+              // (después de los 800ms de estabilización final del rail)
+              setTimeout(() => {
+                hideLoader();
+              }, 900);
             })();
           };
           window.renderFormStreamCaseStudy(project);
         }
-
-
-
-        const loader = document.getElementById("project-loader");
-        if (loader) {
-          loader.classList.add("dismiss");
-          loader.addEventListener("transitionend", () => loader.remove(), { once: true });
-        }
-        document.querySelector(".content-area").classList.remove("fading");
       }).catch(err => {
         console.error("Error cargando datos del proyecto:", err);
         const contentArea = document.querySelector(".content-area");
