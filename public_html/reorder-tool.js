@@ -204,6 +204,7 @@ async function saveAll() {
     }
   }
   if (saved) { updateSaveBtn(); toast('Guardado', 'success'); }
+  return saved;
 }
 
 function markDirty() {
@@ -587,11 +588,17 @@ function makeCard(item, idx, tab) {
     const nowEnabled = item.enabled !== false;
     item.enabled = !nowEnabled;
     markDirty();
-    await saveAll();
-    eyeBtn.innerHTML = item.enabled ? SVG_EYE : SVG_EYE_CLOSED;
-    eyeBtn.title = item.enabled ? 'Publicado' : 'No publicado';
-    eyeBtn.classList.toggle('eye-closed', !item.enabled);
-    card.classList.toggle('card-disabled', !item.enabled);
+    const saved = await saveAll();
+    if (saved > 0) {
+      eyeBtn.innerHTML = item.enabled ? SVG_EYE : SVG_EYE_CLOSED;
+      eyeBtn.title = item.enabled ? 'Publicado' : 'No publicado';
+      eyeBtn.classList.toggle('eye-closed', !item.enabled);
+      card.classList.toggle('card-disabled', !item.enabled);
+    } else {
+      item.enabled = nowEnabled;
+      markDirty();
+      toast('No se pudo guardar. Reintentá o verificá el permiso de la carpeta.', 'error');
+    }
   });
 
   const trashBtn = document.createElement('button');
