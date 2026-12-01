@@ -1711,7 +1711,7 @@ body {
 }
 
 .project-loader {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 10000;
   display: flex;
@@ -1726,23 +1726,28 @@ body {
   pointer-events: none;
 }
 
-.project-loader-dot {
-  width: 2rem;
-  height: 2rem;
-  background: var(--text);
-  animation: loader-blink 1s ease-in-out infinite;
+.project-loader-spinner {
+  display: flex;
+  gap: 0.4rem;
 }
 
-@keyframes loader-blink {
+.project-loader-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--text);
+  border-radius: 50%;
+  animation: loader-bounce 1.4s ease-in-out infinite both;
+}
 
-  0%,
-  100% {
-    opacity: 0.15;
-  }
+.project-loader-dot:nth-child(1) { animation-delay: -0.32s; }
+.project-loader-dot:nth-child(2) { animation-delay: -0.16s; }
+.project-loader-dot:nth-child(3) { animation-delay: 0s; }
+.project-loader-dot:nth-child(4) { animation-delay: 0.16s; }
+.project-loader-dot:nth-child(5) { animation-delay: 0.32s; }
 
-  50% {
-    opacity: 1;
-  }
+@keyframes loader-bounce {
+  0%, 80%, 100% { transform: scale(0.05); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
 }
 
 .intro-arrow {

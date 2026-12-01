@@ -164,11 +164,17 @@
         </div>
       </div>
 
-      <main class="col content-area px-3 fading">
-
-        <div class="project-loader" id="project-loader">
-          <div class="project-loader-dot"></div>
+        <div class="project-loader dismiss" id="project-loader">
+          <div class="project-loader-spinner">
+            <div class="project-loader-dot"></div>
+            <div class="project-loader-dot"></div>
+            <div class="project-loader-dot"></div>
+            <div class="project-loader-dot"></div>
+            <div class="project-loader-dot"></div>
+          </div>
         </div>
+
+      <main class="col content-area px-3 fading">
 
         <div class="d-block mobile-logo pt-5 px-0">
           <div class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" role="button"
@@ -284,6 +290,12 @@
         }
 
         if (!project) { window.location.href = "index.html?tab=featured-projects"; return; }
+
+        // Mostrar loader solo para proyectos de product-design
+        const loaderEl = document.getElementById('project-loader');
+        if (section === 'productDesign') {
+          loaderEl.classList.remove('dismiss');
+        }
 
         // Update sidebar active tab based on project section
         const sidebarTabMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
@@ -773,6 +785,11 @@
             })();
           };
           window.renderFormStreamCaseStudy(project);
+
+          // Para featured-projects: mostrar contenido inmediatamente (sin loader)
+          if (section !== 'productDesign') {
+            document.querySelector('.content-area').classList.remove('fading');
+          }
         }
       }).catch(err => {
         console.error("Error cargando datos del proyecto:", err);

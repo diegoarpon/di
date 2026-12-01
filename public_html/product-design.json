@@ -1112,8 +1112,8 @@
         "en": ""
       },
       "introduction": {
-        "es": "Editor",
-        "en": "Editor"
+        "es": "",
+        "en": "I designed and developed a desktop workspace to manage the content, assets, and publishing flow of my portfolio. It replaces scattered file edits with a visual system for organizing projects, preparing images, updating bilingual content, and publishing changes from one place."
       },
       "scope": {
         "es": "Definición de producto, diseño UX/UI, modelo de contenidos, gestión de assets, conversión a WebP y flujo de publicación.",
@@ -1192,7 +1192,8 @@
           },
           "image": ""
         }
-      ]
+      ],
+      "clientLogoSize": 20
     }
   ],
   "tiles": [],
