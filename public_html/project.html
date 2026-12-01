@@ -164,6 +164,7 @@
         </div>
       </div>
 
+      <main class="col content-area px-3">
         <div class="project-loader dismiss" id="project-loader">
           <div class="project-loader-spinner">
             <div class="project-loader-dot"></div>
@@ -173,8 +174,6 @@
             <div class="project-loader-dot"></div>
           </div>
         </div>
-
-      <main class="col content-area px-3 fading">
 
         <div class="d-block mobile-logo pt-5 px-0">
           <div class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" role="button"
@@ -225,13 +224,13 @@
   <script src="js/main.js" defer></script>
   <script src="js/cursor.js" defer></script>
   <script>
-    function fadeNavigate(url) {
-      document.querySelector('.content-area').classList.add('fading');
-      setTimeout(() => { window.location.href = url; }, 500);
-    }
-
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("p");
+
+    function fadeNavigate(url) {
+      document.querySelector('.content-area').classList.add('fading');
+      setTimeout(() => { window.location.href = url; }, 1000);
+    }
 
     const _footerCategories = ['brand-collection', 'featured-projects', 'product-design'];
     const _footerCategory = _footerCategories[Math.floor(Math.random() * _footerCategories.length)];
@@ -290,12 +289,6 @@
         }
 
         if (!project) { window.location.href = "index.html?tab=featured-projects"; return; }
-
-        // Mostrar loader solo para proyectos de product-design
-        const loaderEl = document.getElementById('project-loader');
-        if (section === 'productDesign') {
-          loaderEl.classList.remove('dismiss');
-        }
 
         // Update sidebar active tab based on project section
         const sidebarTabMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
@@ -697,7 +690,7 @@
       </div>
     `;
             const gallery = document.getElementById("project-gallery");
-            gallery.parentNode.insertBefore(cs, gallery.nextSibling);
+            if (gallery) gallery.parentNode.insertBefore(cs, gallery.nextSibling);
 
             // Rail line: one segment between each pair of consecutive section markers.
             // The last segment is dashed only when a Brand work section exists.
@@ -726,7 +719,8 @@
             }
 
             (async function positionRailLine() {
-              const railArea = cs.querySelector('.cs-rail-area');
+              try {
+                const railArea = cs.querySelector('.cs-rail-area');
               const markers = cs.querySelectorAll('.cs-section-marker');
               if (!railArea || markers.length < 2) {
                 await waitForPageReady();
@@ -789,19 +783,32 @@
               setTimeout(() => {
                 hideLoader();
               }, 900);
-            })();
+            } catch (err) {
+              console.error("Error dibujando rail:", err);
+              hideLoader();
+            }}());
           };
+
           window.renderFormStreamCaseStudy(project);
 
-          // Para featured-projects: mostrar contenido inmediatamente (sin loader)
-          if (section !== 'productDesign') {
-            document.querySelector('.content-area').classList.remove('fading');
-          }
+          // Safety net: asegurar que el contenido se muestre aunque falle algo dentro de renderFormStreamCaseStudy
+          setTimeout(() => {
+            const loader = document.getElementById("project-loader");
+            const contentArea = document.querySelector(".content-area");
+            if (contentArea) contentArea.classList.remove("fading");
+            if (loader && !loader.classList.contains("dismiss")) {
+              loader.classList.add("dismiss");
+              loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+            }
+          }, 8000);
         }
       }).catch(err => {
         console.error("Error cargando datos del proyecto:", err);
         const contentArea = document.querySelector(".content-area");
-        if (contentArea) contentArea.innerHTML = "<p>No se pudieron cargar los datos del proyecto. Intentá nuevamente más tarde.</p>";
+        if (contentArea) {
+          contentArea.classList.remove("fading");
+          contentArea.innerHTML = "<p>No se pudieron cargar los datos del proyecto. Intentá nuevamente más tarde.</p>";
+        }
         const loader = document.getElementById("project-loader");
         if (loader) loader.remove();
       });

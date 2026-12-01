@@ -58,7 +58,7 @@
             "es": "La navegación por secciones permite saber en qué parte del formulario estás y cuánto falta para completarlo.",
             "en": "Section-based navigation gives staff a clear sense of where they are in a form and what remains."
           },
-          "image": "img/product/formstream/fs-1.png",
+          "image": "img/product/formstream/fs-1.webp",
           "caption": "Navegación por secciones · Progreso en tiempo real",
           "screenNum": "02"
         },
@@ -71,7 +71,7 @@
             "es": "El modo guiado y los estados dinámicos permiten distinguir qué campos están incompletos, cuáles son obligatorios, cuál está activo y cuáles ya se completaron.",
             "en": "Guidance Mode and dynamic field states clarify which information is incomplete, active, required, or completed."
           },
-          "image": "img/product/formstream/fs-2.png",
+          "image": "img/product/formstream/fs-2.webp",
           "caption": "Modo guiado · Campos obligatorios / incompletos",
           "screenNum": "03"
         },
@@ -84,7 +84,7 @@
             "es": "El autocompletado reutiliza datos ya registrados. La gestión de paquetes y el seguimiento del avance ayudan a organizar tareas que requieren varios formularios o pasos.",
             "en": "Auto-fill uses previously recorded information. Package management and progress tracking support workflows that involve multiple forms or steps."
           },
-          "image": "img/product/formstream/fs-3.png",
+          "image": "img/product/formstream/fs-3.webp",
           "caption": "Navegación por secciones · Autocompletado de datos guardados",
           "screenNum": "04"
         }
@@ -116,7 +116,7 @@
         "es": "2 Meses - Beta",
         "en": "2 Months - Beta released"
       },
-      "heroImage": "img/product/formstream/fs-hero-1.png",
+      "heroImage": "img/product/formstream/fs-hero-1.webp",
       "heroCaption": "FormStream • Enterprise form experience — Screen placeholder",
       "URLFigma": "https://www.figma.com/design/8gpqQroeswlZra2kLw7evO/Quik--FormStream?node-id=0-1&t=4QJ0Xt76ynU5C7SP-1",
       "src": "img/product/logos/qu-logo.svg",
@@ -160,11 +160,11 @@
           "span": 8
         },
         {
-          "src": "img/product/logos/formstream-lines.png",
+          "src": "img/product/logos/formstream-lines.webp",
           "span": 8
         },
         {
-          "src": "img/product/logos/formstream-abstract-system.png",
+          "src": "img/product/logos/formstream-abstract-system.webp",
           "span": 8
         }
       ]
@@ -195,7 +195,7 @@
         "es": "1 Año - Lanzado en 2024",
         "en": "1 Year - Launched 2024"
       },
-      "heroImage": "img/product/quikforms-app/hero-2.png",
+      "heroImage": "img/product/quikforms-app/hero-2.webp",
       "challenge": {
         "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una experiencia unificada que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
         "en": "As the platform grew, onboarding, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a unified experience that could support those needs while staying clear and scalable."
@@ -243,7 +243,7 @@
             "en": "The onboarding flow breaks account creation into steps, including profile information and a completion state."
           },
           "composition": "A",
-          "image": "img/product/quikforms-app/qfa-1.png",
+          "image": "img/product/quikforms-app/qfa-1.webp",
           "caption": {
             "es": "Editor visual y vista previa sincronizados",
             "en": "Synchronized visual editor and live preview"
@@ -259,7 +259,7 @@
             "en": "A centralized dashboard and consistent navigation bring core client and form workflows into one product experience."
           },
           "composition": "B",
-          "image": "img/product/quikforms-app/qfa-2.png",
+          "image": "img/product/quikforms-app/qfa-2.webp",
           "caption": {
             "es": "Constructor de lógica condicional visual",
             "en": "Visual conditional logic builder"
@@ -275,7 +275,7 @@
             "en": "CRMs & Data Sources brings external systems into the QuikForms workflow, helping teams connect client information with form operations."
           },
           "composition": "D",
-          "image": "img/product/quikforms-app/qfa-3.png",
+          "image": "img/product/quikforms-app/qfa-3.webp",
           "caption": {
             "es": "Biblioteca de componentes de formulario",
             "en": "Form component library"
@@ -464,7 +464,7 @@
           "span": 8
         },
         {
-          "src": "img/product/logos/qfa-colors.png",
+          "src": "img/product/logos/qfa-colors.webp",
           "span": 8
         }
       ]
@@ -496,7 +496,7 @@
         "es": "9 Meses - Lanzado en 2025",
         "en": "9 Months - Launched 2025"
       },
-      "heroImage": "img/product/quikforms-manager/qfm-hero.png",
+      "heroImage": "img/product/quikforms-manager/qfm-hero.webp",
       "challenge": {
         "es": "Las bibliotecas de formularios tienen que admitir cambios frecuentes que involucran a varios equipos y etapas de aprobación. Quienes las administran necesitan encontrar el formulario correcto, actualizarlo y saber en qué etapa de revisión está cada uno.",
         "en": "Form libraries need to support frequent changes across teams and approval stages. Administrators need to locate the right form, make updates, and understand where each item stands in the review process."
@@ -544,7 +544,7 @@
             "en": "Add, search, and update flows give administrators a direct path to manage forms within the shared library."
           },
           "composition": "A",
-          "image": "img/product/quikforms-manager/qfm-1.png",
+          "image": "img/product/quikforms-manager/qfm-1.webp",
           "caption": {
             "es": "Dashboard de administración modular",
             "en": "Modular admin dashboard"
@@ -560,7 +560,7 @@
             "en": "Bulk selection and editing support updates across multiple forms without repeating the same action item by item."
           },
           "composition": "B",
-          "image": "img/product/quikforms-manager/qfm-2.png",
+          "image": "img/product/quikforms-manager/qfm-2.webp",
           "caption": {
             "es": "Editor de plantillas con control de versiones",
             "en": "Version-controlled template editor"
@@ -586,7 +586,7 @@
             "es": "Matriz de permisos",
             "en": "Permission matrix"
           },
-          "image": "img/product/quikforms-manager/qfm-3.png"
+          "image": "img/product/quikforms-manager/qfm-3.webp"
         },
         {
           "title": {
@@ -597,7 +597,7 @@
             "es": "Los flujos de publicación y firma electrónica continúan el proceso después de la aprobación, ofreciendo un recorrido claro desde un formulario revisado hasta un documento publicado y listo para usar.",
             "en": "Publishing and e-sign flows continue the process after approval, giving teams a clear path from a reviewed form to a live, ready-to-use document."
           },
-          "image": "img/product/quikforms-manager/qfm-4.png"
+          "image": "img/product/quikforms-manager/qfm-4.webp"
         }
       ],
       "walkthrough": [
@@ -781,7 +781,7 @@
           "span": 4
         },
         {
-          "src": "img/product/logos/qfm-colors.png",
+          "src": "img/product/logos/qfm-colors.webp",
           "span": 8
         }
       ]
@@ -813,7 +813,7 @@
         "es": "8 Meses - Lanzado en 2022",
         "en": "8 Months - In stores 2022"
       },
-      "heroImage": "img/product/trio/trio-hero-3.png",
+      "heroImage": "img/product/trio/trio-hero-3.webp",
       "challenge": {
         "es": "Encontrar un comercio local, hacer una compra y consultar las recompensas pueden ser pasos separados. El desafío era conectar esos momentos en una experiencia móvil que permitiera seguir con claridad el estado del pago y la actividad de las recompensas.",
         "en": "People may discover a local business, make a purchase, and check their rewards across separate steps. The challenge was to connect these moments in a mobile experience that made the transaction and reward activity easier to follow."
@@ -861,7 +861,7 @@
             "en": "Explore and map views help users browse nearby businesses and move toward a purchase."
           },
           "composition": "A",
-          "image": "img/product/trio/trio-1-1.png",
+          "image": "img/product/trio/trio-1-1.webp",
           "caption": {
             "es": "Descubrimiento de restaurantes basado en mapa",
             "en": "Map-based restaurant discovery"
@@ -877,7 +877,7 @@
             "en": "Payment, charge, confirmation, and error states help users follow what is happening during checkout."
           },
           "composition": "B",
-          "image": "img/product/trio/trio-2-2.png",
+          "image": "img/product/trio/trio-2-2.webp",
           "caption": {
             "es": "Sistema unificado de puntos y recompensas",
             "en": "Unified points and rewards system"
@@ -893,7 +893,7 @@
             "en": "Wallet, reward activity, notifications, referrals, and payment history support continued use after checkout."
           },
           "composition": "D",
-          "image": "img/product/trio/trio-3.png",
+          "image": "img/product/trio/trio-3.webp",
           "caption": {
             "es": "Panel de restaurante con ofertas e insights",
             "en": "Restaurant dashboard with offers and insights"
@@ -908,7 +908,7 @@
             "es": "El onboarding presenta Trio y guía los primeros pasos. Las opciones para compartir e invitar permiten extender la experiencia a otras personas.",
             "en": "Onboarding introduces Trio and guides users through their first steps. Sharing and invitation features help extend the experience to others."
           },
-          "image": "img/product/trio/trio-4.png"
+          "image": "img/product/trio/trio-4.webp"
         }
       ],
       "walkthrough": [
@@ -1193,24 +1193,24 @@
           "image": ""
         }
       ],
-      "clientLogoSize": 20
+      "clientLogoSize": 50
     }
   ],
   "tiles": [],
   "featuredProjects": [],
   "logos": [
-    "img/product/logos/Branding - Colors.png",
-    "img/product/logos/Frame 614.png",
-    "img/product/logos/Frame 615.png",
-    "img/product/logos/Group 201.png",
+    "img/product/logos/Branding - Colors.webp",
+    "img/product/logos/Frame 614.webp",
+    "img/product/logos/Frame 615.webp",
+    "img/product/logos/Group 201.webp",
     "img/product/logos/figma-logo.svg",
-    "img/product/logos/formstream-abstract-system.png",
-    "img/product/logos/formstream-lines.png",
+    "img/product/logos/formstream-abstract-system.webp",
+    "img/product/logos/formstream-lines.webp",
     "img/product/logos/formstream.svg",
     "img/product/logos/insolito-logo.svg",
-    "img/product/logos/qfa-colors.png",
+    "img/product/logos/qfa-colors.webp",
     "img/product/logos/qfa-logo-full.svg",
-    "img/product/logos/qfm-colors.png",
+    "img/product/logos/qfm-colors.webp",
     "img/product/logos/qfm-logo-full.svg",
     "img/product/logos/qfm-short.svg",
     "img/product/logos/qu-logo.svg",

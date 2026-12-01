@@ -510,7 +510,7 @@ function createBrandTile(tileConfig) {
     tile.addEventListener('click', () => {
       const ca = document.querySelector('.content-area');
       if (ca) ca.classList.add('fading');
-      setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
+      setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 1000);
     });
   }
 
@@ -619,7 +619,7 @@ function renderProductDesignGrid(items) {
             if (e.target.closest('a')) return;
             const ca = document.querySelector('.content-area');
             if (ca) ca.classList.add('fading');
-            setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(item.project)}`; }, 500);
+            setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(item.project)}`; }, 1000);
           });
           tile.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {

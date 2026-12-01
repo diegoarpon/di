@@ -997,11 +997,16 @@ body {
   z-index: var(--z-content);
   position: relative;
   background-color: var(--bg);
-  transition: margin-left 0.3s ease, opacity 0.5s ease, background-color 0.3s ease;
+  transition: margin-left 0.3s ease-in-out, opacity 1.0s ease-in-out, background-color 0.3s ease-in-out;
 }
 
-.content-area.fading {
+.content-area > *:not(#project-loader) {
+  transition: opacity 1.0s ease-in-out;
+}
+
+.content-area.fading > *:not(#project-loader) {
   opacity: 0;
+  pointer-events: none;
 }
 
 .project-description {
@@ -1711,14 +1716,14 @@ body {
 }
 
 .project-loader {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--bg);
-  transition: opacity 0.5s ease;
+  transition: opacity 1.0s ease-in-out;
 }
 
 .project-loader.dismiss {
