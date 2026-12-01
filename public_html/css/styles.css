@@ -1240,6 +1240,7 @@ body {
   max-height: var(--logo-size);
   width: 100%;
   height: auto;
+  margin-bottom: 0.25rem !important;
   transition: transform 0.2s var(--ease-out), filter 0.3s ease;
 }
 

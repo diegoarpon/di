@@ -152,11 +152,21 @@
       "clientInvertLogo": false,
       "brandExtension": {
         "es": "",
-        "en": "The FormStream logo extends the Quik! identity through angular letterforms and shared geometry. Dark gray gives “FORM” a sense of structure and reliability; crimson adds energy and movement to “STREAM.”"
+        "en": "I created the FormStream identity as a distinct product brand within the Quik! ecosystem. The work began by defining a name and visual direction that could stand on its own while remaining recognizably connected to Quik!. <br><br> The logo carries over the angular geometry, strong italic letterforms, and high-contrast character of the existing brand. Its structure creates a direct relationship between both products without treating FormStream as a secondary label."
       },
       "brandExtensionImages": [
-        "img/brands/logos/art-climate-logo.svg",
-        "img/brands/logos/comoyacomo-logo.svg"
+        {
+          "src": "img/product/logos/formstream.svg",
+          "span": 8
+        },
+        {
+          "src": "img/product/logos/formstream-lines.png",
+          "span": 8
+        },
+        {
+          "src": "img/product/logos/formstream-abstract-system.png",
+          "span": 8
+        }
       ]
     },
     {
@@ -410,15 +420,54 @@
         "en": ""
       },
       "visualLanguage": {
-        "es": "",
-        "en": "",
-        "bullets": []
+        "es": "El sistema visual extiende el ecosistema Quik! mediante un lenguaje de interfaz limpio y orientado a entornos empresariales, construido alrededor de la usabilidad y la claridad de la información. <br><br>El resultado es una plataforma diseñada para sentirse estructurada, confiable y accesible, aun frente a la complejidad de los flujos involucrados.",
+        "en": "The visual system extends the Quik! ecosystem through a clean enterprise-focused interface language built around usability and information clarity.<br><br>The result is a platform designed to feel structured, reliable and approachable despite the complexity of the workflows involved.",
+        "bullets": [
+          {
+            "es": "Uso contenido y funcional del color",
+            "en": "Restrained and functional color usage"
+          },
+          {
+            "es": "Jerarquía visual sólida",
+            "en": "Strong visual hierarchy"
+          },
+          {
+            "es": "Sistemas de layout escalables",
+            "en": "Scalable layout systems"
+          },
+          {
+            "es": "Alta legibilidad",
+            "en": "High readability"
+          },
+          {
+            "es": "Componentes de interfaz modulares",
+            "en": "Modular Ul components"
+          },
+          {
+            "es": "Feedback de interacción ligero",
+            "en": "Lightweight interaction feedback"
+          },
+          {
+            "es": "1. Patrones operativos consistentes",
+            "en": "Consistent operational patterns"
+          }
+        ]
       },
       "brandExtension": {
-        "es": "",
-        "en": ""
+        "es": "A partir de la identidad existente de Quik!, formalicé el nombre Forms App y apliqué la identidad en la app.",
+        "en": "Building on Quik!’s established identity, I formalized the Forms App name, and applied the identity across the app."
       },
-      "clientLogo": "img/product/logos/qu-logo.svg"
+      "clientLogo": "img/product/logos/qu-logo.svg",
+      "brandExtensionImages": [
+        {
+          "src": "img/product/logos/qfa-logo-full.svg",
+          "span": 8
+        },
+        {
+          "src": "img/product/logos/qfa-colors.png",
+          "span": 8
+        }
+      ]
     },
     {
       "order": 3,
@@ -538,6 +587,17 @@
             "en": "Permission matrix"
           },
           "image": "img/product/quikforms-manager/qfm-3.png"
+        },
+        {
+          "title": {
+            "es": "Llevar los formularios aprobados hasta su publicación",
+            "en": "Carry approved forms through publishing"
+          },
+          "description": {
+            "es": "Los flujos de publicación y firma electrónica continúan el proceso después de la aprobación, ofreciendo un recorrido claro desde un formulario revisado hasta un documento publicado y listo para usar.",
+            "en": "Publishing and e-sign flows continue the process after approval, giving teams a clear path from a reviewed form to a live, ready-to-use document."
+          },
+          "image": "img/product/quikforms-manager/qfm-4.png"
         }
       ],
       "walkthrough": [
@@ -678,9 +738,34 @@
         "en": ""
       },
       "visualLanguage": {
-        "es": "",
-        "en": "",
-        "bullets": []
+        "es": "El sistema visual combina layouts empresariales claros, un uso contenido del color y una jerarquía funcional.<br><br>El resultado es una plataforma diseñada para sentirse estructurada, confiable y fácil de operar en flujos administrativos complejos.",
+        "en": "The visual system combines clean enterprise layouts with restrained color usage and functional hierarchy.<br><br>The result is a platform designed to feel structured, reliable and easy to operate across complex administrative workflows.",
+        "bullets": [
+          {
+            "es": "Alta legibilidad",
+            "en": "High readability"
+          },
+          {
+            "es": "Layouts modulares",
+            "en": "Modular layouts"
+          },
+          {
+            "es": "Claridad operativa",
+            "en": "Operational clarity"
+          },
+          {
+            "es": "Sistemas de navegación escalables",
+            "en": "Scalable navigation systems"
+          },
+          {
+            "es": "Feedback visual sutil",
+            "en": "Subtle visual feedback"
+          },
+          {
+            "es": "1. Densidad de información eficiente",
+            "en": "Efficient information density"
+          }
+        ]
       },
       "brandExtension": {
         "es": "A partir de la identidad existente de Quik!, formalicé el nombre Forms Manager, creé su versión abreviada y apliqué la identidad en la app.",
@@ -964,39 +1049,35 @@
         "en": ""
       },
       "visualLanguage": {
-        "es": "test",
-        "en": "The visual system was designed to feel energetic, approachable and consumer-oriented while supporting a scalable rewards ecosystem.",
+        "es": "El sistema visual fue diseñado para transmitir energía, cercanía y una orientación al consumidor, mientras respalda un ecosistema de recompensas escalable.<br><br>El resultado es una experiencia de producto atractiva y optimizada para interacciones cotidianas recurrentes.",
+        "en": "The visual system was designed to feel energetic, approachable and consumer-oriented while supporting a scalable rewards ecosystem.<br><br>The result is a product experience that feels engaging and optimized for repeated daily interactions.",
         "bullets": [
           {
-            "es": "",
-            "en": "Bold and vibrant color usage"
+            "es": "Uso vibrante del color",
+            "en": "Vibrant color usage"
           },
           {
-            "es": "",
+            "es": "Contenido promocional muy visual",
             "en": "Highly visual promotional content"
           },
           {
-            "es": "",
+            "es": "Feedback de interacción gamificado",
             "en": "Gamified interaction feedback"
           },
           {
-            "es": "",
-            "en": "Approachable illustration systems"
-          },
-          {
-            "es": "",
+            "es": "Jerarquía móvil sólida",
             "en": "Strong mobile hierarchy"
           },
           {
-            "es": "",
+            "es": "Layouts livianos basados en tarjetas",
             "en": "Lightweight card-based layouts"
           },
           {
-            "es": "",
+            "es": "Estados transaccionales claros",
             "en": "Clear transactional states"
           },
           {
-            "es": "",
+            "es": "Patrones de interfaz lúdicos pero estructurados",
             "en": "Playful but structured UI patterns"
           }
         ]
@@ -1009,5 +1090,23 @@
     }
   ],
   "tiles": [],
-  "featuredProjects": []
+  "featuredProjects": [],
+  "logos": [
+    "img/product/logos/Branding - Colors.png",
+    "img/product/logos/Frame 614.png",
+    "img/product/logos/Frame 615.png",
+    "img/product/logos/Group 201.png",
+    "img/product/logos/figma-logo.svg",
+    "img/product/logos/formstream-abstract-system.png",
+    "img/product/logos/formstream-lines.png",
+    "img/product/logos/formstream.svg",
+    "img/product/logos/insolito-logo.svg",
+    "img/product/logos/qfa-colors.png",
+    "img/product/logos/qfa-logo-full.svg",
+    "img/product/logos/qfm-colors.png",
+    "img/product/logos/qfm-logo-full.svg",
+    "img/product/logos/qfm-short.svg",
+    "img/product/logos/qu-logo.svg",
+    "img/product/logos/trio-logo.svg"
+  ]
 }

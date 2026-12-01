@@ -329,7 +329,7 @@ async function showConversionPopup(images) {
   if (conversionOverlay) document.body.removeChild(conversionOverlay);
 
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:pointer;';
+  overlay.className = 'webp-overlay';
   conversionOverlay = overlay;
 
   overlay.onclick = (e) => {
@@ -340,15 +340,15 @@ async function showConversionPopup(images) {
   };
 
   const modal = document.createElement('div');
-  modal.style.cssText = 'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:960px;width:92vw;max-height:85vh;overflow:auto;color:var(--text);font-size:13px;';
+  modal.className = 'webp-modal';
 
   const title = document.createElement('h2');
   title.textContent = 'Convertir imágenes a WebP';
-  title.style.cssText = 'margin:0 0 8px 0;font-size:16px;color:var(--text);';
+  title.className = 'webp-modal__title';
 
   const subtitle = document.createElement('p');
   subtitle.textContent = images.length + ' imagen' + (images.length !== 1 ? 'es' : '') + ' encontrada' + (images.length !== 1 ? 's' : '') + '.';
-  subtitle.style.cssText = 'margin:0 0 16px 0;font-size:13px;color:var(--text-muted);';
+  subtitle.className = 'webp-modal__subtitle';
 
   const mid = Math.ceil(images.length / 2);
   const colA = images.slice(0, mid);
@@ -356,34 +356,42 @@ async function showConversionPopup(images) {
 
   const rowEls = {};
 
-  const buildColumn = async (colImages) => {
+  const buildColumn = async (colImages, offset) => {
     const table = document.createElement('table');
-    table.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;';
+    table.className = 'webp-table';
     table.innerHTML = '<thead><tr>' +
-      '<th style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);">Imagen</th>' +
-      '<th style="text-align:center;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="150">Estado</th>' +
-      '<th style="text-align:right;padding:8px;border-bottom:2px solid var(--border);font-size:12px;color:var(--text-muted);" width="100">Tamaño</th>' +
+      '<th class="webp-table__th webp-table__th--center webp-table__th--w40">Nº</th>' +
+      '<th class="webp-table__th webp-table__th--left webp-table__th--w150">Imagen</th>' +
+      '<th class="webp-table__th webp-table__th--center webp-table__th--w100">Estado</th>' +
+      '<th class="webp-table__th webp-table__th--right webp-table__th--w100">Tamaño</th>' +
       '</tr></thead><tbody></tbody>';
     const tbody = table.querySelector('tbody');
 
-    for (const [fileHandle, relPath] of colImages) {
+    for (let i = 0; i < colImages.length; i++) {
+      const [fileHandle, relPath] = colImages[i];
+      const itemNum = offset + i + 1;
       const beforeSize = await fileHandle.getFile().then(f => f.size);
       const beforeKB = (beforeSize / 1024).toFixed(1);
 
       const tr = document.createElement('tr');
 
+      const numCell = document.createElement('td');
+      numCell.className = 'webp-table__td-num';
+      numCell.textContent = itemNum;
+
       const nameCell = document.createElement('td');
-      nameCell.style.cssText = 'padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      nameCell.className = 'webp-table__td-name';
       nameCell.textContent = relPath;
 
       const statusCell = document.createElement('td');
-      statusCell.style.cssText = 'text-align:center;padding:8px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap;';
-      statusCell.innerHTML = '<span style="color:var(--text-muted);">⏳ Pendiente</span>';
+      statusCell.className = 'webp-table__td-status';
+      statusCell.innerHTML = '<span class="webp-status--pending">Pendiente</span>';
 
       const sizeCell = document.createElement('td');
-      sizeCell.style.cssText = 'text-align:right;padding:8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-muted);white-space:nowrap;';
+      sizeCell.className = 'webp-table__td-size';
       sizeCell.textContent = beforeKB + ' KB';
 
+      tr.appendChild(numCell);
       tr.appendChild(nameCell);
       tr.appendChild(statusCell);
       tr.appendChild(sizeCell);
@@ -395,22 +403,22 @@ async function showConversionPopup(images) {
     return table;
   };
 
-  const colATable = await buildColumn(colA);
-  const colBTable = await buildColumn(colB);
+  const colATable = await buildColumn(colA, 0);
+  const colBTable = await buildColumn(colB, mid);
 
   const columnsWrap = document.createElement('div');
-  columnsWrap.style.cssText = 'display:flex;gap:16px;margin-bottom:16px;';
+  columnsWrap.className = 'webp-columns';
   const colADiv = document.createElement('div');
-  colADiv.style.cssText = 'flex:1;';
+  colADiv.className = 'webp-column';
   colADiv.appendChild(colATable);
   const colBDiv = document.createElement('div');
-  colBDiv.style.cssText = 'flex:1;';
+  colBDiv.className = 'webp-column';
   colBDiv.appendChild(colBTable);
   columnsWrap.appendChild(colADiv);
   columnsWrap.appendChild(colBDiv);
 
   const btnContainer = document.createElement('div');
-  btnContainer.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:16px;';
+  btnContainer.className = 'webp-btn-container';
 
   const btnClose = document.createElement('button');
   btnClose.textContent = 'Cerrar';
@@ -430,8 +438,8 @@ async function showConversionPopup(images) {
 
     for (const [fileHandle, relPath] of images) {
       const row = rowEls[relPath];
-      row.statusCell.innerHTML = '<span style="color:var(--accent);">🔄 Convirtiendo...</span>';
-      row.tr.style.background = 'rgba(255,117,24,.06)';
+      row.statusCell.innerHTML = '<span class="webp-status--converting">🔄 Convirtiendo...</span>';
+      row.tr.classList.add('webp-row--converting');
 
       try {
         const webpBlob = await imageToWebP(fileHandle);
@@ -447,14 +455,14 @@ async function showConversionPopup(images) {
         results.push({ original: relPath, webp: webpPath, before: beforeSize, after: webpBlob.size, ok: true });
         doneCount++;
 
-        row.statusCell.innerHTML = '<span style="color:var(--green);">✓ Hecho</span>';
-        row.tr.style.background = 'rgba(46,204,113,.12)';
+        row.statusCell.innerHTML = '<span class="webp-status--done">✓ Hecho</span>';
+        row.tr.classList.add('webp-row--done');
       } catch (e) {
         results.push({ original: relPath, error: e.message, ok: false });
         errorCount++;
 
-        row.statusCell.innerHTML = '<span style="color:var(--red);">⚠ Error</span>';
-        row.tr.style.background = 'rgba(231,76,60,.12)';
+        row.statusCell.innerHTML = '<span class="webp-status--error">⚠ Error</span>';
+        row.tr.classList.add('webp-row--error');
         console.error('Error convirtiendo', relPath, e);
       }
     }
@@ -543,11 +551,10 @@ function makeCard(item, idx, tab) {
 
   const logoWrap = document.createElement('div');
   logoWrap.className = 'card-logo-wrap';
-  logoWrap.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;padding:16px;';
-  if (!logoSrc) logoWrap.style.display = 'none';
+  if (!logoSrc) logoWrap.classList.add('card-logo-wrap--hidden');
   const logoImg = document.createElement('img');
   logoImg.src = logoSrc ? logoSrc : '';
-  logoImg.style.cssText = 'max-width:80%;max-height:50%;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;';
+  logoImg.className = 'card-logo-img';
   logoWrap.appendChild(logoImg);
   card.appendChild(logoWrap);
 
@@ -799,12 +806,50 @@ function timelineBilingualField(timeline, label, hint) {
 }
 
 function numberInput(item, key, label, hint, changeFn) {
+  const control = document.createElement('div');
+  control.className = 'number-spinner';
+
+  const btnMinus = document.createElement('button');
+  btnMinus.type = 'button';
+  btnMinus.className = 'number-spinner__btn';
+  btnMinus.textContent = '−';
+
   const inp = document.createElement('input');
   inp.type = 'number';
   inp.value = item[key] || 0;
   inp.addEventListener('input', () => (changeFn || onChange)(item, key, parseFloat(inp.value) || 0));
-  return field(label, inp, hint);
+
+  const btnPlus = document.createElement('button');
+  btnPlus.type = 'button';
+  btnPlus.className = 'number-spinner__btn';
+  btnPlus.textContent = '+';
+
+  control.appendChild(btnMinus);
+  control.appendChild(inp);
+  control.appendChild(btnPlus);
+
+  btnMinus.addEventListener('click', () => {
+    const step = parseFloat(inp.step) || 1;
+    const min = parseFloat(inp.min) || 0;
+    let v = parseFloat(inp.value) || min;
+    v = Math.max(min, v - step);
+    inp.value = v;
+    (changeFn || onChange)(item, key, v);
+  });
+
+  btnPlus.addEventListener('click', () => {
+    const step = parseFloat(inp.step) || 1;
+    const max = parseFloat(inp.max) || Infinity;
+    let v = parseFloat(inp.value) || 0;
+    v = Math.min(max, v + step);
+    inp.value = v;
+    (changeFn || onChange)(item, key, v);
+  });
+
+  return field(label, control, hint);
 }
+
+let _toggleId = 0;
 
 function toggle(item, key, label, hint) {
   const wrap = document.createElement('div');
@@ -817,6 +862,7 @@ function toggle(item, key, label, hint) {
   tog.className = 'toggle';
   const inp = document.createElement('input');
   inp.type = 'checkbox';
+  inp.id = 'toggle-' + (++_toggleId);
   inp.checked = !!item[key];
   inp.addEventListener('change', () => { onChange(item, key, inp.checked); });
   const slider = document.createElement('span');
@@ -825,8 +871,9 @@ function toggle(item, key, label, hint) {
   tog.appendChild(slider);
   row.appendChild(tog);
 
-  const lbl = document.createElement('span');
+  const lbl = document.createElement('label');
   lbl.className = 'toggle-inline__label';
+  lbl.htmlFor = inp.id;
   lbl.textContent = label;
   if (hint) {
     const help = document.createElement('span');
@@ -1103,14 +1150,14 @@ function buildBCForm(item, idx) {
       inp.style.width = '100%';
       const val = document.createElement('span');
       val.textContent = inp.value + '%';
-      val.style.cssText = 'font-size:11px;color:var(--text-muted);margin-left:8px;';
+      val.className = 'field-value';
       inp.addEventListener('input', () => { val.textContent = inp.value + '%'; onChange(item, 'overlayOpacity', parseInt(inp.value)); });
       const wrap = document.createElement('div');
       wrap.className = 'field';
       const lbl = document.createElement('label');
       lbl.textContent = 'Overlay opacidad';
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;';
+      row.className = 'field-row';
       row.appendChild(inp);
       row.appendChild(val);
       wrap.appendChild(lbl);
@@ -1294,12 +1341,6 @@ function buildPDForm(item, idx) {
     { twoCols: true },
   ));
 
-  frag.appendChild(group('Fondo',
-    imgPicker(item, 'bgImage', 'Background image', bgImgs, false, 'Imagen de fondo del tile.'),
-    textInput(item, 'bgColor', 'BG color', '#000000', 'Color de fondo del tile. Acepta hex, rgb() o var(--variable).'),
-    { twoCols: true },
-  ));
-
   frag.appendChild(group('Logo principal',
     imgPicker(item, 'src', 'Logo src', imgCatalog.logos, false, 'Logo principal del tile.'),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
@@ -1474,7 +1515,7 @@ function renderBeImageField(item) {
 
       // Selector de ancho: 1/3 (span 4), 1/2 (span 6), 2/3 (span 8), 100% (span 12 de 12 columnas)
       const spanSel = document.createElement('select');
-      spanSel.style.cssText = 'width: 70px; font-size: 12px;';
+      spanSel.className = 'span-select';
       [4, 6, 8, 12].forEach(v => {
         const o = document.createElement('option');
         o.value = v;
@@ -1675,7 +1716,7 @@ function buildDecisionsEditor(item) {
 
     function decisionFieldCell(labelText, input) {
       const cell = document.createElement('div');
-      cell.style.cssText = 'flex:1; min-width:0;';
+      cell.className = 'decision-cell';
       const lab = document.createElement('label');
       lab.textContent = labelText;
       cell.appendChild(lab);
@@ -1710,11 +1751,12 @@ function buildDecisionsEditor(item) {
     header.appendChild(deleteBtn);
 
     const preview = document.createElement('div');
-    preview.style.cssText = 'width:100%; max-height:100px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); overflow:hidden; display:' + (d.image ? 'block' : 'none') + '; margin-bottom:8px;';
+    preview.className = 'preview-box';
+    if (!d.image) preview.classList.add('preview-box--hidden');
     const previewImg = document.createElement('img');
-    previewImg.style.cssText = 'width:100%; height:100%; object-fit:cover; display:block;';
+    previewImg.className = 'preview-img';
     previewImg.alt = '';
-    previewImg.onerror = () => { preview.style.display = 'none'; };
+    previewImg.onerror = () => { preview.classList.add('preview-box--hidden'); };
     preview.appendChild(previewImg);
     function updatePreview() {
       if (d.image) {
@@ -1748,8 +1790,7 @@ function buildDecisionsEditor(item) {
     titleEnInput.addEventListener('input', (e) => { d.title.en = e.target.value; markDirty(); });
 
     const titleRow = document.createElement('div');
-    titleRow.className = 'field';
-    titleRow.style.cssText = 'display:flex; gap:8px;';
+    titleRow.className = 'field flex-row';
     titleRow.appendChild(decisionFieldCell('Título (ES)', titleEsInput));
     titleRow.appendChild(decisionFieldCell('Título (EN)', titleEnInput));
     fields.appendChild(titleRow);
@@ -1768,7 +1809,6 @@ function buildDecisionsEditor(item) {
 
     const textoRow = document.createElement('div');
     textoRow.className = 'field';
-    textoRow.style.cssText = 'display:flex; gap:8px;';
     textoRow.appendChild(decisionFieldCell('Texto (ES)', textoEsInput));
     textoRow.appendChild(decisionFieldCell('Texto (EN)', textoEnInput));
     fields.appendChild(textoRow);
@@ -1909,8 +1949,7 @@ function buildVisualLanguageEditor(item) {
     });
 
     const row = document.createElement('div');
-    row.className = 'field';
-    row.style.cssText = 'display:flex; align-items:center; gap:8px;';
+    row.className = 'field flex-row--center';
     row.appendChild(esIn);
     row.appendChild(enIn);
     row.appendChild(deleteBtn);
@@ -2098,7 +2137,7 @@ function buildGalleryEditor(item) {
 
       // Wrapper for 2-column layout
       const rowWrap = document.createElement('div');
-      rowWrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;';
+      rowWrap.className = 'row-wrap';
       rowWrap.appendChild(createField('Columnas', colsSelect));
       rowWrap.appendChild(createField('Tamaño texto', sizeSelect));
       fields.appendChild(rowWrap);

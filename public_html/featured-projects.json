@@ -338,41 +338,48 @@
       "gallery": [
         {
           "src": "img/featured/nestseekers/99john-ads-condominium-bike.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/99john-ads-condominium-shop.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/99john-ads-condominium-couple.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "type": "text",
           "cols": 4,
           "text": {
-            "es": "  Campaña para <strong>99 John Condominium</strong>, propiedad de lujo en NYC. El concepto parte de la idea de <strong>“hogar” como espacio de conexión y experiencias compartidas</strong>, construyendo una narrativa visual centrada en calidez, confort y sentido de pertenencia.",
-            "en": "  Campaign for <strong>99 John Condominium</strong>, a luxury property in NYC. The concept is built around the idea of <strong>“home” as a place for connection and shared experiences</strong>, creating a visual narrative focused on warmth, comfort and a sense of belonging."
+            "es": "Campaña para <strong>99 John Condominium</strong>, propiedad de lujo en NYC. El concepto parte de la idea de <strong>“hogar” como espacio de conexión y experiencias compartidas</strong>, construyendo una narrativa visual centrada en calidez, confort y sentido de pertenencia.",
+            "en": "Campaign for <strong>99 John Condominium</strong>, a luxury property in NYC. The concept is built around the idea of <strong>“home” as a place for connection and shared experiences</strong>, creating a visual narrative focused on warmth, comfort and a sense of belonging."
           }
         },
         {
           "src": "img/featured/nestseekers/ok-1.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/ok-2.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/nest_seekers_logo_evolution.svg",
           "darkBg": true,
           "cols": 4,
-          "accentBg": true
+          "accentBg": true,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/relieve.webp",
-          "cols": 4
+          "cols": 4,
+          "type": "image"
         },
         {
           "type": "text",
@@ -384,19 +391,26 @@
         },
         {
           "src": "img/featured/nestseekers/mess-2.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/mess-1.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/nestseekers/nest_seekers_showsheet.webp",
           "darkBg": true,
           "accentBg": true,
-          "cols": 4
+          "cols": 4,
+          "type": "image"
         }
-      ]
+      ],
+      "subtitle": {
+        "es": "",
+        "en": ""
+      }
     },
     {
       "order": 4,
