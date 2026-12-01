@@ -690,6 +690,10 @@
               // Remove any previously drawn segments (e.g. on language switch / re-render).
               railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
 
+              const images = Array.from(railArea.querySelectorAll('img'));
+              let loadedCount = 0;
+              const totalImages = images.length;
+
               const positions = Array.from(markers).map(m => {
                 const rect = m.getBoundingClientRect();
                 return rect.top + rect.height / 2;
@@ -718,7 +722,40 @@
                 }
               };
 
-              update();
+              const handleImageLoad = () => {
+                loadedCount++;
+                if (loadedCount >= totalImages) {
+                  drawRail();
+                }
+              };
+
+              const drawRail = () => {
+                update();
+                // Recalcular en varios momentos para dar tiempo al layout a estabilizarse
+                // (fuentes, imágenes de fondo, contenedores que se muestran, cambios de idioma, etc.)
+                requestAnimationFrame(() => {
+                  update();
+                  setTimeout(update, 300);
+                  setTimeout(update, 800);
+                });
+              };
+
+              if (totalImages > 0) {
+                images.forEach(img => {
+                  if (img.complete) {
+                    loadedCount++;
+                  } else {
+                    img.addEventListener('load', handleImageLoad);
+                    img.addEventListener('error', handleImageLoad);
+                  }
+                });
+                if (loadedCount >= totalImages) {
+                  drawRail();
+                }
+              } else {
+                drawRail();
+              }
+
               window.addEventListener('resize', update);
             })();
           };
