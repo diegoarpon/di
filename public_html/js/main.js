@@ -301,7 +301,7 @@ function showContent(category, isInitial) {
   if (isInitial) {
     dataReadyPromise.then(() => {
       applyTab();
-      setTimeout(() => contentArea.classList.remove("fading"), 50);
+      setTimeout(() => contentArea.classList.remove("fading"), 500);
     });
   } else if (needsFade && contentArea) {
     contentArea.classList.add("fading");
@@ -510,7 +510,7 @@ function createBrandTile(tileConfig) {
     tile.addEventListener('click', () => {
       const ca = document.querySelector('.content-area');
       if (ca) ca.classList.add('fading');
-      setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 1000);
+      setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
     });
   }
 
@@ -619,7 +619,7 @@ function renderProductDesignGrid(items) {
             if (e.target.closest('a')) return;
             const ca = document.querySelector('.content-area');
             if (ca) ca.classList.add('fading');
-            setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(item.project)}`; }, 1000);
+            setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(item.project)}`; }, 500);
           });
           tile.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {

@@ -110,7 +110,7 @@
 .theme-transitioning *,
 .theme-transitioning *::before,
 .theme-transitioning *::after {
-  transition: background-color 0.3s ease, color 0.3s ease, filter 0.3s ease, border-color 0.3s ease !important;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out, filter 0.5s ease-in-out, border-color 0.5s ease-in-out !important;
 }
 
 [data-theme="dark"] .theme-selector img {
@@ -124,7 +124,7 @@
 }
 
 .brand-grid-logo-wrap img:not(.brand-dev-tool-icon):not(.logo-no-filter-dark) {
-  transition: filter 0.3s ease;
+  transition: filter 0.5s ease-in-out;
 }
 
 /* Logos already white via inline filter — keep as-is */
@@ -412,7 +412,7 @@ body {
   line-height: 1.5;
   background-color: var(--bg);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
 }
 
 @media (min-width: 1920px) {
@@ -508,7 +508,7 @@ body {
   overflow: hidden;
   /* background-color: var(--manteca-dark); */
   /* border: 1px solid var(--graphite); */
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease-in-out;
 }
 
 .tile {
@@ -592,7 +592,7 @@ body {
   height: 100%;
   border-radius: 50%;
   background: var(--text);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 .mobile-menu-toggle.open span.dot-hide {
@@ -611,23 +611,23 @@ body {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.25s var(--ease-out),
-    visibility 0.25s var(--ease-out);
+    opacity 0.5s ease-in-out,
+    visibility 0.5s ease-in-out;
 }
 
 .overlay.active {
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 0.5s var(--ease-out),
-    visibility 0.5s var(--ease-out);
+    opacity 0.5s ease-in-out,
+    visibility 0.5s ease-in-out;
 }
 
 /* Links */
 .link {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.5s ease-in-out;
 }
 
 .link:hover,
@@ -716,7 +716,7 @@ body {
   color: var(--main-color);
   font-size: 1.75rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .sidebar-nav-btn:hover::after,
@@ -752,7 +752,7 @@ body {
   color: var(--main-color);
   font-size: 1.75rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .contact-item:hover::after {
@@ -778,7 +778,7 @@ body {
   color: var(--main-color);
   font-size: 1.75rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
   z-index: -1;
 }
 
@@ -807,7 +807,7 @@ body {
   z-index: var(--z-sidebar);
   /* border-right: 1px solid var(--graphite); */
   overflow: hidden;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease-in-out;
   margin-right: -1px;
 }
 
@@ -841,7 +841,7 @@ body {
 
   #brand-collection-grid .tile:hover .logo-sized {
     transform: scale(1.05);
-    transition: transform 0.2s var(--ease-out);
+    transition: transform 0.5s ease-in-out;
   }
 }
 
@@ -896,7 +896,7 @@ body {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
     overflow-y: auto;
   }
 
@@ -947,7 +947,7 @@ body {
   color: var(--main-color);
   font-size: 1.75rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .contact-link:hover::after {
@@ -997,16 +997,26 @@ body {
   z-index: var(--z-content);
   position: relative;
   background-color: var(--bg);
-  transition: margin-left 0.3s ease-in-out, opacity 1.0s ease-in-out, background-color 0.3s ease-in-out;
+  transition: margin-left 0.5s ease-in-out, opacity 0.5s ease-in-out, background-color 0.5s ease-in-out;
 }
 
 .content-area > *:not(#project-loader) {
-  transition: opacity 1.0s ease-in-out;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Bloquear scroll de la página mientras el contenido está fading */
+html.scroll-lock,
+body.scroll-lock {
+  overflow: hidden;
 }
 
 .content-area.fading > *:not(#project-loader) {
   opacity: 0;
   pointer-events: none;
+}
+
+.content-area:not(.fading) > *:not(#project-loader) {
+  opacity: 1;
 }
 
 .project-description {
@@ -1055,7 +1065,7 @@ body {
   max-height: 2rem !important;
   width: auto;
   object-fit: contain;
-  transition: filter 0.3s ease;
+  transition: filter 0.5s ease-in-out;
 }
 
 .project-back {
@@ -1072,7 +1082,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease-in-out;
 }
 
 .project-back:hover .project-back-inner {
@@ -1090,7 +1100,7 @@ body {
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
-  transition: max-width 0.4s ease;
+  transition: max-width 0.5s ease-in-out;
   margin-bottom: 0.4rem;
 }
 
@@ -1113,7 +1123,7 @@ body {
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.5s ease-in-out;
 }
 
 #product-design-grid .tile,
@@ -1123,7 +1133,7 @@ body {
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.5s ease-in-out;
 }
 
 .brand-hover-overlay {
@@ -1131,7 +1141,7 @@ body {
   inset: 0;
   opacity: 0.95;
   clip-path: circle(0% at 0% 0%);
-  transition: clip-path 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: clip-path 0.5s ease-in-out;
   z-index: var(--z-tile-overlay);
   pointer-events: none;
 }
@@ -1145,7 +1155,7 @@ body {
   font-weight: 300;
   text-align: left;
   opacity: 0;
-  transition: opacity 0.3s ease 0s;
+  transition: opacity 0.5s ease-in-out 0s;
   z-index: var(--z-tile-text);
   padding: 2rem;
   box-sizing: border-box;
@@ -1246,7 +1256,7 @@ body {
   width: 100%;
   height: auto;
   margin-bottom: 0.25rem !important;
-  transition: transform 0.2s var(--ease-out), filter 0.3s ease;
+  transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
 }
 
 #featured-projects-grid .tile,
@@ -1268,7 +1278,7 @@ body {
   position: relative;
   z-index: var(--z-tile-text);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .brand-dev-tool-icon {
@@ -1490,7 +1500,7 @@ body {
   /* border: 1px solid var(--graphite); */
   background-color: var(--bg);
   margin: 0;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease-in-out;
   /*border-radius: .75rem;*/
 }
 
@@ -1632,7 +1642,7 @@ body {
   cursor: pointer;
   color: var(--text);
   margin: 4px 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out;
 }
 
 .gallery-item-add:hover,
@@ -1723,7 +1733,7 @@ body {
   align-items: center;
   justify-content: center;
   background: var(--bg);
-  transition: opacity 1.0s ease-in-out;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .project-loader.dismiss {
@@ -1779,7 +1789,7 @@ footer>div {
   position: relative;
   z-index: var(--z-content);
   background: var(--bg);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.5s ease-in-out;
 }
 
 #footer-quote,
@@ -2145,7 +2155,7 @@ footer>div {
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.4;
-  transition: color 0.2s ease;
+  transition: color 0.5s ease-in-out;
 }
 
 .cs-snapshot-link:hover {
@@ -2380,7 +2390,7 @@ footer>div {
   width: 100%;
   height: auto;
   display: block;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .cs-figure--full {
@@ -2441,7 +2451,7 @@ footer>div {
   padding: 1.5rem;
   background: var(--bg);
   border: 1px solid var(--graphite);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition: border-color 0.5s ease-in-out, background-color 0.5s ease-in-out;
 }
 
 .cs-concept:hover {
@@ -2501,7 +2511,7 @@ footer>div {
   font-weight: 300;
   padding: 1rem 0;
   border-top: 1px solid var(--graphite);
-  transition: color 0.2s ease, gap 0.2s ease;
+  transition: color 0.5s ease-in-out, gap 0.5s ease-in-out;
 }
 
 .cs-next-project:hover {
@@ -2526,7 +2536,7 @@ footer>div {
   line-height: 1;
   font-weight: 300;
   flex-shrink: 0;
-  transition: transform 0.3s ease;
+  transition: transform 0.5s ease-in-out;
 }
 
 .cs-next-project:hover .cs-next-arrow {

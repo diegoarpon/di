@@ -164,7 +164,7 @@
         </div>
       </div>
 
-      <main class="col content-area px-3">
+      <main class="col content-area px-3 fading">
         <div class="project-loader dismiss" id="project-loader">
           <div class="project-loader-spinner">
             <div class="project-loader-dot"></div>
@@ -227,9 +227,38 @@
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("p");
 
+    // Evitar scroll mientras el contenido está fading (fade-in/out de proyectos)
+    (function () {
+      const html = document.documentElement;
+      const contentArea = document.querySelector('.content-area');
+      if (!contentArea) return;
+
+      function setLock(enabled) {
+        if (enabled) html.classList.add('scroll-lock');
+        else html.classList.remove('scroll-lock');
+      }
+
+      // Estado inicial: fading ya está puesto en el HTML al cargar la página
+      if (contentArea.classList.contains('fading')) setLock(true);
+
+      new MutationObserver(muts => {
+        for (const m of muts) {
+          if (m.attributeName === 'class') {
+            const fading = contentArea.classList.contains('fading');
+            if (fading) {
+              setLock(true);
+            } else {
+              // Liberar scroll solo después de que termine el fade-in (0.5s en CSS)
+              setTimeout(() => setLock(false), 500);
+            }
+          }
+        }
+      }).observe(contentArea, { attributes: true });
+    })();
+
     function fadeNavigate(url) {
       document.querySelector('.content-area').classList.add('fading');
-      setTimeout(() => { window.location.href = url; }, 1000);
+      setTimeout(() => { window.location.href = url; }, 500);
     }
 
     const _footerCategories = ['brand-collection', 'featured-projects', 'product-design'];
@@ -289,6 +318,9 @@
         }
 
         if (!project) { window.location.href = "index.html?tab=featured-projects"; return; }
+
+        // Fade suave: ocultar contenido hasta que esté listo
+        document.querySelector('.content-area').classList.add('fading');
 
         // Update sidebar active tab based on project section
         const sidebarTabMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
@@ -396,11 +428,6 @@
               iframe.style.height = iframe.contentDocument.body.scrollHeight + "px";
             } catch (e) {
               iframe.style.height = "100vh";
-            }
-            const loader = document.getElementById("project-loader");
-            if (loader) {
-              loader.classList.add("dismiss");
-              loader.addEventListener("transitionend", () => loader.remove(), { once: true });
             }
             document.querySelector(".content-area").classList.remove("fading");
           };
@@ -782,35 +809,38 @@
               // (después de los 800ms de estabilización final del rail)
               setTimeout(() => {
                 hideLoader();
-              }, 900);
+              }, 500);
             } catch (err) {
               console.error("Error dibujando rail:", err);
               hideLoader();
             }}());
           };
-
-          window.renderFormStreamCaseStudy(project);
-
-          // Safety net: asegurar que el contenido se muestre aunque falle algo dentro de renderFormStreamCaseStudy
-          setTimeout(() => {
-            const loader = document.getElementById("project-loader");
-            const contentArea = document.querySelector(".content-area");
-            if (contentArea) contentArea.classList.remove("fading");
-            if (loader && !loader.classList.contains("dismiss")) {
-              loader.classList.add("dismiss");
-              loader.addEventListener("transitionend", () => loader.remove(), { once: true });
-            }
-          }, 8000);
         }
+
+        if (typeof window.renderFormStreamCaseStudy === 'function') {
+          window.renderFormStreamCaseStudy(project);
+        }
+
+        // Featured projects: mismo efecto de fade-in que product design (retraso antes de mostrar)
+        if (section === "featuredProjects") {
+          setTimeout(() => {
+            document.querySelector(".content-area").classList.remove("fading");
+          }, 500);
+        }
+
+        // Safety net: asegurar que el contenido se muestre aunque falle algo
+        setTimeout(() => {
+          const contentArea = document.querySelector(".content-area");
+          if (contentArea) document.querySelector(".content-area").classList.remove("fading");
+        }, 8000);
       }).catch(err => {
         console.error("Error cargando datos del proyecto:", err);
         const contentArea = document.querySelector(".content-area");
         if (contentArea) {
-          contentArea.classList.remove("fading");
+          document.querySelector(".content-area").classList.remove("fading");
           contentArea.innerHTML = "<p>No se pudieron cargar los datos del proyecto. Intentá nuevamente más tarde.</p>";
         }
         const loader = document.getElementById("project-loader");
-        if (loader) loader.remove();
       });
     }
   </script>
