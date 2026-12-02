@@ -1139,7 +1139,7 @@ function buildGeneralForm(data) {
   if (!resources.primaryColor) resources.primaryColor = '#FF7518';
 
   // Helper: campo bilingüe (input) como .field con ES|EN lado a lado
-  function biInput(obj, key, label) {
+  function biInput(obj, key, label, hideLangLabels) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const lbl = document.createElement('label');
@@ -1150,14 +1150,16 @@ function buildGeneralForm(data) {
     ['es', 'en'].forEach(lang => {
       const f = document.createElement('div');
       f.className = 'field';
-      const fl = document.createElement('label');
-      fl.textContent = lang.toUpperCase();
+      if (!hideLangLabels) {
+        const fl = document.createElement('label');
+        fl.textContent = lang.toUpperCase();
+        f.appendChild(fl);
+      }
       const inp = document.createElement('input');
       inp.type = 'text';
       inp.value = obj[key]?.[lang] || '';
       inp.placeholder = lang.toUpperCase();
       inp.addEventListener('input', () => { obj[key][lang] = inp.value; markDirty(); });
-      f.appendChild(fl);
       f.appendChild(inp);
       fields.appendChild(f);
     });
@@ -1238,9 +1240,9 @@ function buildGeneralForm(data) {
 
   // ── Grupo: Navegación ──
   const gNav = group('Navegación',
-    biInput(texts, 'brandCollection', 'Brand Collection'),
-    biInput(texts, 'featuredProjects', 'Featured Projects'),
-    biInput(texts, 'productDesign', 'Product Design'),
+    biInput(texts, 'brandCollection', 'Brand Collection', true),
+    biInput(texts, 'featuredProjects', 'Featured Projects', true),
+    biInput(texts, 'productDesign', 'Product Design', true),
   );
   gNav.classList.add('panel');
 
