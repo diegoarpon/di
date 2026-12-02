@@ -3,14 +3,14 @@
 
 <head>
     <script>
-      // Only load Vercel analytics on production domains, not on localhost
-      // or other environments where /_vercel/insights/script.js would 404.
-      if (window.location.hostname === 'estudiod.site' || window.location.hostname.endsWith('.vercel.app')) {
-        const analytics = document.createElement('script');
-        analytics.defer = true;
-        analytics.src = '/_vercel/insights/script.js';
-        document.head.appendChild(analytics);
-      }
+        // Only load Vercel analytics on production domains, not on localhost
+        // or other environments where /_vercel/insights/script.js would 404.
+        if (window.location.hostname === 'estudiod.site' || window.location.hostname.endsWith('.vercel.app')) {
+            const analytics = document.createElement('script');
+            analytics.defer = true;
+            analytics.src = '/_vercel/insights/script.js';
+            document.head.appendChild(analytics);
+        }
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -143,8 +143,8 @@
         <div class="row">
             <div class="col-auto sidebar-container" id="sidebar">
                 <div class="d-flex flex-column h-100 pt-5 pb-5">
-                    <div class="position-relative logo cursor-pointer" onclick="goHome()"
-                        role="button" tabindex="0" aria-label="Ir a Brand Collection"
+                    <div class="position-relative logo cursor-pointer" onclick="goHome()" role="button" tabindex="0"
+                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
                         <div class="guide-h-short"></div>
                         <div class="row">
@@ -162,17 +162,20 @@
                         <div class="d-flex flex-column gap-2" role="tablist" aria-label="Secciones">
                             <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button active"
                                 onclick="showContent('brand-collection')" data-tab="brand-collection"
-                                data-i18n="brandCollection" role="tab" id="tab-btn-brand-collection" aria-selected="true" aria-controls="brand-collection">
+                                data-i18n="brandCollection" role="tab" id="tab-btn-brand-collection"
+                                aria-selected="true" aria-controls="brand-collection">
                                 brand collection
                             </button>
                             <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button"
                                 onclick="showContent('featured-projects')" data-tab="featured-projects"
-                                data-i18n="featuredProjects" role="tab" id="tab-btn-featured-projects" aria-selected="false" aria-controls="featured-projects">
+                                data-i18n="featuredProjects" role="tab" id="tab-btn-featured-projects"
+                                aria-selected="false" aria-controls="featured-projects">
                                 featured projects
                             </button>
                             <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button"
                                 onclick="showContent('product-design')" data-tab="product-design"
-                                data-i18n="productDesign" role="tab" id="tab-btn-product-design" aria-selected="false" aria-controls="product-design">
+                                data-i18n="productDesign" role="tab" id="tab-btn-product-design" aria-selected="false"
+                                aria-controls="product-design">
                                 product design
                             </button>
                         </div>
@@ -183,8 +186,11 @@
                         <!-- Contact Links -->
                         <div class="mb-3">
                             <div class="d-flex flex-column gap-2">
-                                <a href="cv_diego_fabbri_arpon_es.pdf" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal" id="cv-link">cv</a>
-                                <a href="https://wa.me/+5491134604766?text=Hola%20D!%20Tengo%20una%20consulta" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal">whatsapp</a>
+                                <a href="cv_diego_fabbri_arpon_es.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="contact-link fw-normal" id="cv-link">cv</a>
+                                <a href="https://wa.me/+5491134604766?text=Hola%20D!%20Tengo%20una%20consulta"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="contact-link fw-normal">whatsapp</a>
                                 <a href="https://www.linkedin.com/in/diegofabbriarpon/" target="_blank"
                                     rel="noopener noreferrer" class="contact-link fw-normal">linkedin</a>
                             </div>
@@ -210,11 +216,11 @@
                     </div>
                 </div>
             </div>
-            <main class="col content-area px-3 fading">
+            <main class="col content-area fading">
                 <!-- Mobile Logo -->
                 <div class="d-block mobile-logo pt-5 px-0">
-                    <div class="position-relative logo cursor-pointer" onclick="goHome()"
-                        role="button" tabindex="0" aria-label="Ir a Brand Collection"
+                    <div class="position-relative logo cursor-pointer" onclick="goHome()" role="button" tabindex="0"
+                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
                         <div class="guide-h-double-100"></div>
                         <div class="row">
@@ -231,7 +237,8 @@
                 <!-- Tab Content -->
 
                 <!-- ========== BRAND COLLECTION TAB CONTENT STARTS HERE ========== -->
-                <div id="brand-collection" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-btn-brand-collection">
+                <div id="brand-collection" class="tab-content" role="tabpanel" tabindex="0"
+                    aria-labelledby="tab-btn-brand-collection">
                     <div class="tab-intro">
                         <h1 id="intro-text" class="tab-heading fw-light" data-i18n="intro">Hola, soy Diego (D) —
                             diseñador gráfico especializado en branding, web y producto.</h1>
@@ -240,7 +247,8 @@
                 </div>
 
                 <!-- ========== FEATURED PROJECTS TAB CONTENT STARTS HERE ========== -->
-                <div id="featured-projects" class="tab-content d-none" role="tabpanel" tabindex="0" aria-labelledby="tab-btn-featured-projects">
+                <div id="featured-projects" class="tab-content d-none" role="tabpanel" tabindex="0"
+                    aria-labelledby="tab-btn-featured-projects">
                     <div class="tab-intro">
                         <h1 class="tab-heading fw-light" data-i18n="featuredProjectsIntro">
                             Comprehensive featured projects that establish strong
@@ -252,7 +260,8 @@
                 </div>
 
                 <!-- ========== PRODUCT DESIGN TAB CONTENT STARTS HERE ========== -->
-                <div id="product-design" class="tab-content d-none" role="tabpanel" tabindex="0" aria-labelledby="tab-btn-product-design">
+                <div id="product-design" class="tab-content d-none" role="tabpanel" tabindex="0"
+                    aria-labelledby="tab-btn-product-design">
                     <div class="tab-intro">
                         <h1 class="tab-heading fw-light" data-i18n="productDesignIntro">
                             User-centered digital product design focused on creating
