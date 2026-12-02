@@ -2,8 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Disallow: /leftovers/
-Disallow: /img/leftovers/
+Disallow: /.vercel/
+Disallow: /schemas/
+Disallow: /test/
+Disallow: /test/admin/
 Disallow: /design-kit/
 
 Sitemap: https://estudiod.site/sitemap.xml
