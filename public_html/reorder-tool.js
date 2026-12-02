@@ -1127,7 +1127,7 @@ function buildGeneralForm(data) {
   const resources = data.resources || {};
 
   // Asegurar claves de texto con estructura bilingüe
-  ['intro', 'featuredProjectsIntro', 'productDesignIntro', 'brandCollection', 'featuredProjects', 'productDesign', 'whatsapp', 'linkedin'].forEach(key => {
+  ['intro', 'featuredProjectsIntro', 'productDesignIntro', 'brandCollection', 'featuredProjects', 'productDesign', 'whatsapp', 'linkedin', 'cv'].forEach(key => {
     if (!texts[key]) texts[key] = { es: '', en: '' };
   });
   if (texts.langES === undefined) texts.langES = 'es';
@@ -1201,26 +1201,7 @@ function buildGeneralForm(data) {
   const g2 = group('Enlaces y CV',
     biInput(texts, 'whatsapp', 'WhatsApp'),
     biInput(texts, 'linkedin', 'LinkedIn'),
-    (() => {
-      const wrap = document.createElement('div');
-      wrap.className = 'field';
-      const lbl = document.createElement('label');
-      lbl.textContent = 'Idioma';
-      wrap.appendChild(lbl);
-      const row = document.createElement('div');
-      row.className = 'bi-row';
-      ['es', 'en'].forEach(lang => {
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.className = 'bi-input';
-        inp.value = texts['lang' + lang.toUpperCase()] || '';
-        inp.placeholder = lang.toUpperCase();
-        inp.addEventListener('input', () => { texts['lang' + lang.toUpperCase()] = inp.value; markDirty(); });
-        row.appendChild(inp);
-      });
-      wrap.appendChild(row);
-      return wrap;
-    })(),
+    biInput(texts, 'cv', 'CV'),
     { twoCols: true },
   );
   g2.classList.add('panel');

@@ -7,7 +7,7 @@
     "texts": {
       "type": "object",
       "description": "Textos generales del sitio, bilingües (es/en)",
-      "required": ["intro", "featuredProjectsIntro", "productDesignIntro", "brandCollection", "featuredProjects", "productDesign", "whatsapp", "linkedin", "langES", "langEN"],
+      "required": ["intro", "featuredProjectsIntro", "productDesignIntro", "brandCollection", "featuredProjects", "productDesign", "whatsapp", "linkedin", "cv", "langES", "langEN"],
       "properties": {
         "intro": {
           "$ref": "#/definitions/i18nText",
@@ -40,6 +40,10 @@
         "linkedin": {
           "$ref": "#/definitions/i18nText",
           "description": "Enlace LinkedIn"
+        },
+        "cv": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Path al CV (currículum) por idioma"
         },
         "langES": {
           "type": "string",
