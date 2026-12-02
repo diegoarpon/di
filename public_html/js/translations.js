@@ -155,7 +155,6 @@ window.generalTextsPromise = (async () => {
     }
 
     window.__generalResources = data.resources || {};
-    window.__footerQuotes = data.texts.footerQuotes || null;
   } catch(e) {
     console.warn('No se pudo cargar general.json:', e);
   }
@@ -167,7 +166,7 @@ function updateFooter(category, keepCurrent = false) {
   const q = document.getElementById('footer-quote');
   const a = document.getElementById('footer-author');
   if (!q || !a) return;
-  const pool = (window.__footerQuotes && window.__footerQuotes[category]) || _footerQuotes[category];
+  const pool = _footerQuotes[category];
   if (!pool) return;
   if (!keepCurrent || _lastFooterIndex[category] === undefined) {
     let idx;
