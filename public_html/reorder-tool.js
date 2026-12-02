@@ -1223,7 +1223,7 @@ function buildGeneralForm(data) {
     linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp'),
     linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn'),
     biInput(texts, 'cv', 'CV'),
-    { twoCols: true },
+    { twoCols: 'fixed' },
   );
   g2.classList.add('panel');
   frag.appendChild(g2);
