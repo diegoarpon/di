@@ -430,9 +430,12 @@ function createBrandLogo(logo) {
     img.src = _safeSrc(logo.src);
     img.alt = logo.alt || "";
     img.loading = logo.loading || "lazy";
+    img.decoding = "async";
     if (logo.className) img.className = logo.className;
     const logoSize = parseInt(logo.logoSize, 10);
     if (logoSize > 0) {
+      img.width = logoSize;
+      img.height = logoSize;
       img.style.setProperty("--logo-size", `min(${logoSize}px, 100%)`);
       img.classList.add("logo-sized");
     }
@@ -478,7 +481,7 @@ function createBrandTile(tileConfig) {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = "metadata";
     video.src = _safeSrc(tileConfig.bgVideo);
     video.className = "tile-bg-video";
     tile.appendChild(video);

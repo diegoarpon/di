@@ -293,7 +293,7 @@
             "es": "Asistente para definir título, descripción, configuraciones base y plantilla inicial.",
             "en": "Wizard to define title, description, base settings, and starting template."
           },
-          "image": "img/projects/quikforms-app/01-create-form.webp",
+          "image": "img/product/quikforms-app/qfa-1.webp",
           "caption": {
             "es": "Asistente de creación de formulario",
             "en": "Form creation wizard"
@@ -309,7 +309,7 @@
             "es": "Construir el formulario arrastrando componentes al canvas, configurando propiedades en el panel lateral.",
             "en": "Build the form by dragging components to the canvas, configuring properties in the side panel."
           },
-          "image": "img/projects/quikforms-app/02-design.webp",
+          "image": "img/product/quikforms-app/qfa-2.webp",
           "caption": {
             "es": "Diseño visual del formulario",
             "en": "Visual form design"
@@ -325,7 +325,7 @@
             "es": "Agregar reglas condicionales, probar en vista previa, publicar y compartir enlace o embeber.",
             "en": "Add conditional rules, test in preview, publish, and share link or embed."
           },
-          "image": "img/projects/quikforms-app/03-logic-publish.webp",
+          "image": "img/product/quikforms-app/qfa-3.webp",
           "caption": {
             "es": "Configuración de lógica y publicación",
             "en": "Logic configuration and publishing"
@@ -576,8 +576,8 @@
             "en": "The approvals area supports reviewing, creating, and updating approval work. Publishing and e-sign flows continue the administration lifecycle."
           },
           "composition": "C",
-          "imageA": "img/projects/quikforms-manager/03-user-management.webp",
-          "imageB": "img/projects/quikforms-manager/03-permission-matrix.webp",
+          "imageA": "img/product/quikforms-manager/qfm-4.webp",
+          "imageB": "img/product/quikforms-manager/qfm-hero.webp",
           "captionA": {
             "es": "Gestión de usuarios y roles",
             "en": "User and role management"
@@ -611,7 +611,7 @@
             "es": "Vista de alto nivel con KPIs de adopción, salud de formularios y alertas.",
             "en": "High-level view with adoption KPIs, form health, and alerts."
           },
-          "image": "img/projects/quikforms-manager/01-executive-dashboard.webp",
+          "image": "img/product/quikforms-manager/qfm-1.webp",
           "caption": {
             "es": "Dashboard ejecutivo con KPIs",
             "en": "Executive dashboard with KPIs"
@@ -627,7 +627,7 @@
             "es": "Crear, versionar, ramificar y fusionar plantillas con historial completo.",
             "en": "Create, version, branch, and merge templates with full history."
           },
-          "image": "img/projects/quikforms-manager/02-manage-templates.webp",
+          "image": "img/product/quikforms-manager/qfm-2.webp",
           "caption": {
             "es": "Gestión de plantillas versionadas",
             "en": "Versioned template management"
@@ -643,7 +643,7 @@
             "es": "Definir roles, asignar permisos y sincronizar con proveedores de identidad.",
             "en": "Define roles, assign permissions, and sync with identity providers."
           },
-          "image": "img/projects/quikforms-manager/03-configure-permissions.webp",
+          "image": "img/product/quikforms-manager/qfm-3.webp",
           "caption": {
             "es": "Configuración de roles y permisos",
             "en": "Role and permission configuration"
@@ -922,7 +922,7 @@
             "es": "Abrir el mapa, ver ofertas cercanas, ir al restaurante, pagar y ganar puntos automáticamente.",
             "en": "Open map, see nearby offers, visit restaurant, pay, and earn points automatically."
           },
-          "image": "img/projects/trio-rewards/01-discover-earn.webp",
+          "image": "img/product/trio/trio-1-1.webp",
           "caption": {
             "es": "Descubrir restaurantes y ganar puntos",
             "en": "Discover restaurants and earn points"
@@ -938,7 +938,7 @@
             "es": "Explorar catálogo de recompensas, elegir una, confirmar canje y disfrutar el beneficio.",
             "en": "Browse rewards catalog, choose one, confirm redemption, and enjoy the perk."
           },
-          "image": "img/projects/trio-rewards/02-redeem.webp",
+          "image": "img/product/trio/trio-2-2.webp",
           "caption": {
             "es": "Catálogo de recompensas y canje",
             "en": "Rewards catalog and redemption"
@@ -954,7 +954,7 @@
             "es": "Crear ofertas, ver métricas en tiempo real, recibir insights automáticos y ajustar estrategia.",
             "en": "Create offers, view real-time metrics, receive automated insights, and adjust strategy."
           },
-          "image": "img/projects/trio-rewards/03-restaurant-panel.webp",
+          "image": "img/product/trio/trio-hero-2.webp",
           "caption": {
             "es": "Panel de gestión para restaurantes",
             "en": "Restaurant management panel"
@@ -1102,7 +1102,7 @@
         "es": "Portfolio Content & Publishing Workspace",
         "en": "Portfolio Content & Publishing Workspace"
       },
-      "enabled": true,
+      "enabled": false,
       "year": "2026",
       "URLFigma": "",
       "secondaryLogo": "",
