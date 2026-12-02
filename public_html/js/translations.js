@@ -127,6 +127,39 @@ const _footerQuotes = {
   ]
 };
 
+// ── Cargar textos generales desde general.json y fusionar en translations ──
+
+window.generalTextsPromise = (async () => {
+  try {
+    const response = await fetch("general.json");
+    if (!response.ok) return;
+    const data = await response.json();
+    const texts = data.texts || {};
+
+    const bilingualKeys = ["intro", "featuredProjectsIntro", "productDesignIntro",
+                           "brandCollection", "featuredProjects", "productDesign",
+                           "whatsapp", "linkedin", "cv"];
+    const stringKeys = ["langES", "langEN"];
+
+    for (const key of bilingualKeys) {
+      if (texts[key] && typeof texts[key] === "object") {
+        if (texts[key].es) translations.es[key] = texts[key].es;
+        if (texts[key].en) translations.en[key] = texts[key].en;
+      }
+    }
+    for (const key of stringKeys) {
+      if (texts[key] !== undefined) {
+        translations.es[key] = texts[key];
+        translations.en[key] = texts[key];
+      }
+    }
+
+    window.__generalResources = data.resources || {};
+  } catch(e) {
+    console.warn('No se pudo cargar general.json:', e);
+  }
+})();
+
 const _lastFooterIndex = {};
 
 function updateFooter(category, keepCurrent = false) {

@@ -10,6 +10,7 @@ const state = {
 let activeTab = 'brand-collection';
 let selectedIdx = null;
 let dirHandle = null;
+let generalLoadedFromDir = false;
 let imgCatalog = { backgrounds: [], logos: [], visuals: [], videos: [], productDesign: [] };
 let dragSrc = null;
 
@@ -86,6 +87,7 @@ async function loadAllJSONs(root) {
       state[tab].handle = fileHandle;
       state[tab].data = parsed;
       state[tab].dirty = false;
+      if (tab === 'general') generalLoadedFromDir = true;
       document.querySelector('[data-tab="' + tab + '"]').classList.remove('not-loaded');
     } catch(e) {
       console.warn('No se pudo cargar', filename, e);
@@ -205,7 +207,7 @@ async function saveAll() {
           handle = await dirHandle.getFileHandle(FILE_MAP[tab], { create: true });
           s.handle = handle;
         } catch(e) {
-          // no se pudo obtener/crear el handle del archivo en la carpeta
+          toast('No se pudo crear ' + FILE_MAP[tab] + ' en la carpeta: ' + e.message, 'error');
         }
       }
       if (!handle) continue;
@@ -2496,6 +2498,7 @@ async function loadDefaultGeneral() {
     const response = await fetch("general.json");
     if (!response.ok) return;
     const parsed = await response.json();
+    if (generalLoadedFromDir) return; // ya cargado desde la carpeta, no sobrescribir
     state['general'].data = parsed;
     state['general'].dirty = false;
     document.querySelector('[data-tab="general"]').classList.remove('not-loaded');

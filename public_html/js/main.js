@@ -44,7 +44,7 @@ const _bgObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "800px" });
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
   const overlay = document.getElementById("menu-overlay");
   if (overlay) overlay.addEventListener("click", () => toggleSidebar());
   initSwipeClose();
@@ -69,8 +69,28 @@ document.addEventListener("DOMContentLoaded", function () {
     document.removeEventListener("touchstart", resumeVideos);
   }, { once: true, passive: true });
 
+  await window.generalTextsPromise;
+
   window.switchLanguage(currentLang);
   window.switchTheme(currentTheme);
+
+  // Aplicar recursos de general.json (favicon, color primario, logo)
+  const res = window.__generalResources;
+  if (res) {
+    if (res.favicon) {
+      const link = document.querySelector('link[rel="icon"]');
+      if (link) link.href = res.favicon;
+    }
+    if (res.primaryColor) {
+      document.documentElement.style.setProperty('--main-color', res.primaryColor);
+      document.querySelector('meta[name="theme-color"]').content = res.primaryColor;
+    }
+    if (res.logo) {
+      document.querySelectorAll('#logo-sidebar, #logo-mobile').forEach(img => {
+        if (img) img.src = res.logo;
+      });
+    }
+  }
 
   const hasGridTabs = document.getElementById("brand-collection");
   if (hasGridTabs) {
@@ -125,7 +145,7 @@ window.switchLanguage = function (lang) {
   });
 
   const cvLink = document.getElementById("cv-link");
-  if (cvLink) cvLink.href = lang === "en" ? "cv_diego_fabbri_arpon_en_2026.pdf" : "cv_diego_fabbri_arpon_es_2026.pdf";
+  if (cvLink) cvLink.href = translations[currentLang]?.cv || (currentLang === "en" ? "cv_diego_fabbri_arpon_en_2026.pdf" : "cv_diego_fabbri_arpon_es_2026.pdf");
 
   if (typeof window._onSwitchLanguage === "function") {
     window._onSwitchLanguage(lang);
