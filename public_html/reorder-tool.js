@@ -175,7 +175,10 @@ document.querySelectorAll('.tab').forEach(btn => {
     activeTab = btn.dataset.tab;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.panel-wrap').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.panel-wrap').forEach(p => {
+      p.classList.remove('active');
+      if (p.id !== 'panel-' + activeTab) p.innerHTML = '';
+    });
     document.getElementById('panel-' + activeTab).classList.add('active');
     const isGeneral = activeTab === 'general';
     document.getElementById('editor-panel').style.display = isGeneral ? 'none' : '';
@@ -1233,12 +1236,23 @@ function buildGeneralForm(data) {
     biTextarea(texts, 'intro', 'Intro (página de inicio)', 5),
     biTextarea(texts, 'featuredProjectsIntro', 'Intro – Featured Projects', 3),
     biTextarea(texts, 'productDesignIntro', 'Intro – Product Design', 3),
-    biInput(texts, 'brandCollection', 'Navegación – Brand Collection'),
-    biInput(texts, 'featuredProjects', 'Navegación – Featured Projects'),
-    biInput(texts, 'productDesign', 'Navegación – Product Design'),
   );
-  g1.classList.add('panel', 'panel-full');
-  frag.appendChild(g1);
+  g1.classList.add('panel');
+
+  // ── Grupo: Navegación ──
+  const gNav = group('Navegación',
+    biInput(texts, 'brandCollection', 'Brand Collection'),
+    biInput(texts, 'featuredProjects', 'Featured Projects'),
+    biInput(texts, 'productDesign', 'Product Design'),
+  );
+  gNav.classList.add('panel');
+
+  // Row: Textos principales + Navegación lado a lado
+  const row = document.createElement('div');
+  row.className = 'general-row';
+  row.appendChild(g1);
+  row.appendChild(gNav);
+  frag.appendChild(row);
 
   return frag;
 }

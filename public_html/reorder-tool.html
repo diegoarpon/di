@@ -1685,8 +1685,17 @@
       min-width: 0;
     }
 
-    #panel-general .field-group.panel.panel-full {
+    #panel-general .general-row {
       flex-basis: 100%;
+      display: flex;
+      gap: 24px;
+      width: 100%;
+    }
+
+    #panel-general .general-row .field-group.panel {
+      flex: 1;
+      min-width: 0;
+      width: auto;
     }
 
     #panel-general .bi-row {

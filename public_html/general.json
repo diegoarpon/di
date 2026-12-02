@@ -33,14 +33,14 @@
       "en": "https://www.linkedin.com/in/diegofabbriarpon/"
     },
     "cv": {
-      "es": "",
-      "en": ""
+      "es": "cv_diego_fabbri_arpon_es_2026.pdf",
+      "en": "cv_diego_fabbri_arpon_en_2026.pdf"
     },
     "langES": "es",
     "langEN": "en"
   },
   "resources": {
-    "logo": "img/brands/logos/logo-estudio-d-alt.svg",
+    "logo": "",
     "favicon": "favicon.ico",
     "primaryColor": "#FF7518"
   }
