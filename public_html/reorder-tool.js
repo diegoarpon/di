@@ -1198,9 +1198,30 @@ function buildGeneralForm(data) {
   frag.appendChild(g3);
 
   // ── Grupo 2: Enlaces y CV ──
+  // Input único para enlaces (mismo valor en es y en)
+  function linkInput(obj, key, label, placeholder) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const lbl = document.createElement('label');
+    lbl.textContent = label;
+    wrap.appendChild(lbl);
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.value = obj[key]?.es || obj[key]?.en || '';
+    inp.placeholder = placeholder || 'Link';
+    inp.addEventListener('input', () => {
+      const val = inp.value;
+      obj[key].es = val;
+      obj[key].en = val;
+      markDirty();
+    });
+    wrap.appendChild(inp);
+    return wrap;
+  }
+
   const g2 = group('Enlaces y CV',
-    biInput(texts, 'whatsapp', 'WhatsApp'),
-    biInput(texts, 'linkedin', 'LinkedIn'),
+    linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp'),
+    linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn'),
     biInput(texts, 'cv', 'CV'),
     { twoCols: true },
   );
