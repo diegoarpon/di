@@ -1151,14 +1151,14 @@ function buildGeneralForm(data) {
   if (!resources.primaryColor) resources.primaryColor = '#FF7518';
 
   // Helper: campo bilingüe (input) como .field con ES|EN lado a lado
-  function biInput(obj, key, label, hideLangLabels) {
+  function biInput(obj, key, label, hideLangLabels, fullWidth = false) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const lbl = document.createElement('label');
     lbl.textContent = label;
     wrap.appendChild(lbl);
     const fields = document.createElement('div');
-    fields.className = 'field-group__fields--fixed';
+    fields.className = 'field-group__fields--fixed' + (fullWidth ? ' bi-full' : '');
     ['es', 'en'].forEach(lang => {
       const f = document.createElement('div');
       f.className = 'field';
@@ -1236,7 +1236,7 @@ function buildGeneralForm(data) {
   const g2 = group('Enlaces y CV',
     linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp'),
     linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn'),
-    biInput(texts, 'cv', 'CV', true),
+    biInput(texts, 'cv', 'CV', true, true),
     { twoCols: 'fixed' },
   );
   g2.classList.add('panel');
