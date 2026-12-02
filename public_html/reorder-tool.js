@@ -1224,7 +1224,7 @@ function buildGeneralForm(data) {
   const g2 = group('Enlaces y CV',
     linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp'),
     linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn'),
-    biInput(texts, 'cv', 'CV'),
+    biInput(texts, 'cv', 'CV', true),
     { twoCols: 'fixed' },
   );
   g2.classList.add('panel');
