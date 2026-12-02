@@ -108,4 +108,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://estudiod.site/project.html?p=portfolio-editor" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://estudiod.site/project.html?p=portfolio-editor" />
   </url>
+  <url>
+    <loc>https://estudiod.site/reorder-tool.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/reorder-tool.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://estudiod.site/reorder-tool.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estudiod.site/reorder-tool.html" />
+  </url>
 </urlset>
