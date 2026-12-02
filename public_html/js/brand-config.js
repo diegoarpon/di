@@ -72,9 +72,8 @@ let brandPdItems = [];
 Promise.all([
     fetch("brand-collection.json").then(r => r.json()),
     fetch("featured-projects.json").then(r => r.json()),
-    fetch("product-design.json").then(r => r.json()),
-    fetch("general.json").then(r => r.json()).catch(() => ({ texts: {}, resources: {} }))
-]).then(([creationData, devData, pdData, generalData]) => {
+    fetch("product-design.json").then(r => r.json())
+]).then(([creationData, devData, pdData]) => {
     const sorted = [...creationData.tiles].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     brandCollectionItems = buildBrandCollectionItems(sorted);
     if (document.getElementById("brand-collection-grid")) {
@@ -91,7 +90,6 @@ Promise.all([
         brandPdItems = [...pdData.productDesign].filter(item => item.enabled !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
         // renderProductDesignGrid will be called from main.js after it loads
     }
-
     if (typeof window.initGsapHovers === "function") window.initGsapHovers();
     if (typeof window.signalDataReady === "function") window.signalDataReady();
 }).catch(err => {

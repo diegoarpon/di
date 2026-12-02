@@ -439,6 +439,33 @@ button.tile-xl {
   cursor: inherit;
 }
 
+/* Reset default button styles for logo rendered as <button> */
+button.logo {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: inherit;
+  display: block;
+}
+
+/* Reset default button styles for project back arrow rendered as <button> */
+button.project-back {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: inherit;
+  display: inline-flex;
+  text-decoration: none;
+}
+
 /* ============================================= */
 
 .fw-bold,

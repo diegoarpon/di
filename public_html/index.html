@@ -42,15 +42,13 @@
     <link rel="icon" type="image/svg+xml" href="img/square.svg" />
     <link rel="canonical" href="https://estudiod.site/" />
     <link rel="alternate" hreflang="es" href="https://estudiod.site/" />
-    <link rel="alternate" hreflang="en" href="https://estudiod.site/" />
     <link rel="alternate" hreflang="x-default" href="https://estudiod.site/" />
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.webp" />
     <link rel="icon" type="image/png" sizes="32x32" href="img/square.svg" />
     <link rel="icon" type="image/png" sizes="16x16" href="img/square.svg" />
-    <meta name="theme-color" content="#FF7518" />
+    <meta name="theme-color" content="#FF7518" id="theme-color" />
 
-    <script>if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) document.documentElement.classList.add('safari-browser');
-        (function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); var l = localStorage.getItem('language'); if (l) document.documentElement.lang = l; })();</script>
+    <script>(function () { var t = localStorage.getItem('theme'); if (t) { document.documentElement.setAttribute('data-theme', t); var tc = document.getElementById('theme-color'); if (tc) tc.content = t === 'dark' ? '#171f25' : '#FF7518'; } var l = localStorage.getItem('language'); if (l) document.documentElement.lang = l; })();</script>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-Light.woff2" as="font" type="font/woff2" crossorigin
         fetchpriority="high" />
@@ -152,7 +150,7 @@
         <div class="row">
             <div class="col-auto sidebar-container" id="sidebar">
                 <div class="d-flex flex-column h-100 pt-5 pb-5">
-                    <div class="position-relative logo cursor-pointer" onclick="goHome()" role="button" tabindex="0"
+                    <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
                         aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
                         <div class="guide-h-short"></div>
@@ -164,7 +162,7 @@
                                 <div class="guide-v-short"></div>
                             </div>
                         </div>
-                    </div>
+                    </button>
 
                     <!-- Tabs -->
                     <div class="mt-4 mb-2">
@@ -195,7 +193,7 @@
                         <!-- Contact Links -->
                         <div class="mb-3">
                             <div class="d-flex flex-column gap-2">
-                                <a href="cv_diego_fabbri_arpon_es.pdf" target="_blank" rel="noopener noreferrer"
+                                <a href="cv_diego_fabbri_arpon_es_2026.pdf" target="_blank" rel="noopener noreferrer"
                                     class="contact-link fw-normal" id="cv-link">cv</a>
                                 <a href="https://wa.me/+5491134604766?text=Hola%20D!%20Tengo%20una%20consulta"
                                     target="_blank" rel="noopener noreferrer"
@@ -228,7 +226,7 @@
             <main id="main-content" class="col content-area fading">
                 <!-- Mobile Logo -->
                 <div class="d-block mobile-logo pt-5 px-0">
-                    <div class="position-relative logo cursor-pointer" onclick="goHome()" role="button" tabindex="0"
+                    <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
                         aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
                         <div class="guide-h-double-100"></div>
@@ -240,7 +238,7 @@
                                 <div class="guide-v-short"></div>
                             </div>
                         </div>
-                    </div>
+                    </button>
                 </div>
 
                 <!-- Tab Content -->

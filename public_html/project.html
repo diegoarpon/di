@@ -22,18 +22,17 @@
   <meta property="og:url" content="https://estudiod.site/" id="og-url" />
   <meta property="og:site_name" content="estudio.d" />
   <meta property="og:title" content="estudio.d | Branding, Visual Identity & Web Design" id="og-title" />
-  <meta property="og:description" content="" id="og-description" />
+  <meta property="og:description" content="estudio.d | Branding, Visual Identity & Web Design" id="og-description" />
   <meta property="og:image" content="https://estudiod.site/img/square.webp" id="og-image" />
 
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://estudiod.site/" id="twitter-url" />
   <meta property="twitter:title" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-title" />
-  <meta property="twitter:description" content="" id="twitter-description" />
+  <meta property="twitter:description" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-description" />
   <meta property="twitter:image" content="https://estudiod.site/img/square.webp" id="twitter-image" />
   <link rel="icon" type="image/svg+xml" href="img/square.svg" />
   <link rel="canonical" href="https://estudiod.site/" id="canonical" />
   <link rel="alternate" hreflang="es" href="https://estudiod.site/" />
-  <link rel="alternate" hreflang="en" href="https://estudiod.site/" />
   <link rel="alternate" hreflang="x-default" href="https://estudiod.site/" />
   <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-Light.woff2" as="font" type="font/woff2" crossorigin
     fetchpriority="high" />
@@ -41,7 +40,7 @@
   <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="img/logo-estudio-d-alt.svg" as="image" />
-  <meta name="theme-color" content="#FF7518" />
+  <meta name="theme-color" content="#FF7518" id="theme-color" />
   <style>
     @font-face {
       font-family: "FG Futurist";
@@ -94,8 +93,7 @@
     }
   </style>
   <link href="css/styles.css" rel="stylesheet" />
-  <script>if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) document.documentElement.classList.add('safari-browser');
-    (function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); var l = localStorage.getItem('language'); if (l) document.documentElement.lang = l; })();</script>
+  <script>(function () { var t = localStorage.getItem('theme'); if (t) { document.documentElement.setAttribute('data-theme', t); var tc = document.getElementById('theme-color'); if (tc) tc.content = t === 'dark' ? '#171f25' : '#FF7518'; } var l = localStorage.getItem('language'); if (l) document.documentElement.lang = l; })();</script>
   <script src="js/translations.js" defer></script>
 </head>
 
@@ -116,8 +114,8 @@
 
       <div class="col-auto sidebar-container" id="sidebar">
         <div class="d-flex flex-column h-100 pt-5 pb-5">
-          <div class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" role="button"
-            tabindex="0" aria-label="Volver al inicio" onkeydown="if(event.key==='Enter')fadeNavigate('index.html')">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" tabindex="0"
+            aria-label="Volver al inicio" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fadeNavigate('index.html')}">
             <div class="guide-h-short"></div>
             <div class="row">
               <div class="col-auto position-relative">
@@ -127,7 +125,7 @@
                 <div class="guide-v-short"></div>
               </div>
             </div>
-          </div>
+          </button>
 
           <div class="mt-4 mb-2">
             <div class="d-flex flex-column gap-2">
@@ -149,7 +147,7 @@
           <div class="mt-auto">
             <div class="mb-3">
               <div class="d-flex flex-column gap-2">
-                <a href="cv_diego_fabbri_arpon_es.pdf" target="_blank" rel="noopener noreferrer"
+                <a href="cv_diego_fabbri_arpon_es_2026.pdf" target="_blank" rel="noopener noreferrer"
                   class="contact-link fw-normal" id="cv-link">cv</a>
                 <a href="https://wa.me/+5491134604766?text=Hola%20D!%20Tengo%20una%20consulta" target="_blank"
                   rel="noopener noreferrer" class="contact-link fw-normal">whatsapp</a>
@@ -185,8 +183,8 @@
         </div>
 
         <div class="d-block mobile-logo pt-5 px-0">
-          <div class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" role="button"
-            tabindex="0" aria-label="Volver al inicio" onkeydown="if(event.key==='Enter')fadeNavigate('index.html')">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('index.html')" tabindex="0"
+            aria-label="Volver al inicio" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fadeNavigate('index.html')}">
             <div class="guide-h-double-100"></div>
             <div class="row">
               <div class="col-auto position-relative">
@@ -196,7 +194,7 @@
                 <div class="guide-v-short"></div>
               </div>
             </div>
-          </div>
+          </button>
         </div>
 
         <div class="project-header">
@@ -205,12 +203,12 @@
               <h1 class="tab-heading project-title" id="project-name"></h1>
               <img alt="" class="project-client-logo" id="project-client-logo" />
             </div>
-            <a class="project-back" href="#" id="project-back-link">
+            <button class="project-back" id="project-back-link" type="button">
               <div class="project-back-inner">
                 <div class="project-back-arrow-large">←</div>
                 <span class="project-back-label" data-i18n="back">volver</span>
               </div>
-            </a>
+            </button>
           </div>
           <div id="project-meta" class="project-meta mb-3"></div>
           <p id="project-description" class="fw-light project-description"></p>

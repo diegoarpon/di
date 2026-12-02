@@ -1,4 +1,8 @@
-let currentLang = localStorage.getItem("language") || "en";
+let currentLang = localStorage.getItem("language");
+if (!currentLang) {
+  const browserLang = (navigator.language || 'es').slice(0, 2);
+  currentLang = browserLang === 'es' ? 'es' : 'en';
+}
 
 const APP_VERSION = "7.4";
 

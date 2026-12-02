@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "General Site Texts & Resources",
+  "type": "object",
+  "required": ["texts", "resources"],
+  "properties": {
+    "texts": {
+      "type": "object",
+      "description": "Textos generales del sitio, bilingües (es/en)",
+      "required": ["intro", "featuredProjectsIntro", "productDesignIntro", "brandCollection", "featuredProjects", "productDesign", "whatsapp", "linkedin", "langES", "langEN"],
+      "properties": {
+        "intro": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Intro de la página de inicio (permite HTML: a, br, img, span, strong, em)"
+        },
+        "featuredProjectsIntro": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Intro de la sección Featured Projects"
+        },
+        "productDesignIntro": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Intro de la sección Product Design"
+        },
+        "brandCollection": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Navegación – Brand Collection"
+        },
+        "featuredProjects": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Navegación – Featured Projects"
+        },
+        "productDesign": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Navegación – Product Design"
+        },
+        "whatsapp": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Enlace WhatsApp"
+        },
+        "linkedin": {
+          "$ref": "#/definitions/i18nText",
+          "description": "Enlace LinkedIn"
+        },
+        "langES": {
+          "type": "string",
+          "description": "Etiqueta idioma español"
+        },
+        "langEN": {
+          "type": "string",
+          "description": "Etiqueta idioma inglés"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "description": "Recursos generales del sitio",
+      "required": ["logo", "favicon", "primaryColor"],
+      "properties": {
+        "logo": {
+          "type": "string",
+          "description": "Path al logo principal del sitio"
+        },
+        "favicon": {
+          "type": "string",
+          "description": "Path al favicon del sitio"
+        },
+        "primaryColor": {
+          "type": "string",
+          "description": "Color primario del tema (botones, acentos). Ej: '#FF7518'"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "i18nText": {
+      "type": "object",
+      "required": ["es", "en"],
+      "properties": {
+        "es": { "type": "string", "description": "Versión en español" },
+        "en": { "type": "string", "description": "Versión en inglés" }
+      }
+    }
+  }
+}

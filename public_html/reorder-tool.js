@@ -4,6 +4,7 @@ const state = {
   'brand-collection':   { handle: null, data: null, dirty: false, key: 'tiles' },
   'featured-projects':  { handle: null, data: null, dirty: false, key: 'featuredProjects' },
   'product-design':     { handle: null, data: null, dirty: false, key: 'productDesign' },
+  'general':            { handle: null, data: null, dirty: false, key: 'texts' },
 };
 
 let activeTab = 'brand-collection';
@@ -21,6 +22,7 @@ const FILE_MAP = {
   'brand-collection':   'brand-collection.json',
   'featured-projects':  'featured-projects.json',
   'product-design':     'product-design.json',
+  'general':            'general.json',
 };
 
 // ── IndexedDB ────────────────────────────────────────────────────────────────
@@ -94,12 +96,14 @@ async function loadAllJSONs(root) {
 }
 
 function updateCounts() {
-  const map = { 'brand-collection': 'count-bc', 'featured-projects': 'count-fp', 'product-design': 'count-pd' };
+  const map = { 'brand-collection': 'count-bc', 'featured-projects': 'count-fp', 'product-design': 'count-pd', 'general': 'count-general' };
   for (const [tab, id] of Object.entries(map)) {
     const s = state[tab];
     const el = document.getElementById(id);
     if (s.data) {
-      el.textContent = (s.data[s.key] || []).length;
+      if (tab !== 'general') {
+        el.textContent = (s.data[s.key] || []).length;
+      }
       document.querySelector('[data-tab="' + tab + '"]').classList.remove('not-loaded');
     }
   }
@@ -173,8 +177,10 @@ document.querySelectorAll('.tab').forEach(btn => {
     btn.classList.add('active');
     document.querySelectorAll('.panel-wrap').forEach(p => p.classList.remove('active'));
     document.getElementById('panel-' + activeTab).classList.add('active');
-    // Featured Projects & Product Design: split 60/40 (panel 60%)
-    setWorkspaceSplit(activeTab === 'featured-projects' || activeTab === 'product-design');
+    const isGeneral = activeTab === 'general';
+    document.getElementById('editor-panel').style.display = isGeneral ? 'none' : '';
+    workspaceEl.classList.toggle('workspace--general', isGeneral);
+    setWorkspaceSplit(!isGeneral && (activeTab === 'featured-projects' || activeTab === 'product-design'));
     closePanel();
     renderGrid(activeTab);
     updateSaveBtn();
@@ -193,7 +199,9 @@ async function saveAll() {
   for (const [tab, s] of Object.entries(state)) {
     if (!s.dirty || !s.handle || !s.data) continue;
     try {
-      (s.data[s.key] || []).forEach((item, i) => { item.order = i + 1; });
+      if (tab !== 'general' && Array.isArray(s.data[s.key])) {
+        s.data[s.key].forEach((item, i) => { item.order = i + 1; });
+      }
       const writable = await s.handle.createWritable();
       await writable.write(JSON.stringify(s.data, null, 2) + '\n');
       await writable.close();
@@ -495,6 +503,16 @@ async function showConversionPopup(images) {
 function renderGrid(tab) {
   const wrap = document.getElementById('panel-' + tab);
   const s = state[tab];
+
+  // General tab: render form siempre, incluso si aún no hay datos cargados
+  if (tab === 'general') {
+    if (!s.data) {
+      s.data = { texts: {}, resources: {} };
+    }
+    wrap.innerHTML = '';
+    wrap.appendChild(buildGeneralForm(s.data));
+    return;
+  }
 
   if (!s.data) {
     wrap.innerHTML = '<div class="empty-state"><div class="icon">◆</div><p>Abrí la carpeta <strong>public_html/</strong> para empezar.</p></div>';
@@ -1099,6 +1117,128 @@ function group(title, ...children) {
     children.forEach(c => c && wrap.appendChild(c));
   }
   return wrap;
+}
+
+// ── General tab form ────────────────────────────────────────────────────────
+
+function buildGeneralForm(data) {
+  const frag = document.createDocumentFragment();
+  const texts = data.texts || {};
+  const resources = data.resources || {};
+
+  // Asegurar claves de texto con estructura bilingüe
+  ['intro', 'featuredProjectsIntro', 'productDesignIntro', 'brandCollection', 'featuredProjects', 'productDesign', 'whatsapp', 'linkedin'].forEach(key => {
+    if (!texts[key]) texts[key] = { es: '', en: '' };
+  });
+  if (texts.langES === undefined) texts.langES = 'es';
+  if (texts.langEN === undefined) texts.langEN = 'en';
+
+  // Asegurar claves de recursos
+  if (!resources.logo) resources.logo = '';
+  if (!resources.favicon) resources.favicon = '';
+  if (!resources.primaryColor) resources.primaryColor = '#FF7518';
+
+  // Helper: campo bilingüe (input) como .field con ES|EN lado a lado
+  function biInput(obj, key, label) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const lbl = document.createElement('label');
+    lbl.textContent = label;
+    wrap.appendChild(lbl);
+    const fields = document.createElement('div');
+    fields.className = 'field-group__fields--fixed';
+    ['es', 'en'].forEach(lang => {
+      const f = document.createElement('div');
+      f.className = 'field';
+      const fl = document.createElement('label');
+      fl.textContent = lang.toUpperCase();
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = obj[key]?.[lang] || '';
+      inp.placeholder = lang.toUpperCase();
+      inp.addEventListener('input', () => { obj[key][lang] = inp.value; markDirty(); });
+      f.appendChild(fl);
+      f.appendChild(inp);
+      fields.appendChild(f);
+    });
+    wrap.appendChild(fields);
+    return wrap;
+  }
+
+  // Helper: campo bilingüe (textarea) como .field con ES|EN lado a lado
+  function biTextarea(obj, key, label, rows) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const lbl = document.createElement('label');
+    lbl.textContent = label;
+    wrap.appendChild(lbl);
+    const row = document.createElement('div');
+    row.className = 'bi-row';
+    ['es', 'en'].forEach(lang => {
+      const ta = document.createElement('textarea');
+      ta.className = 'bi-input';
+      ta.value = obj[key]?.[lang] || '';
+      ta.rows = rows || 4;
+      ta.placeholder = lang.toUpperCase();
+      ta.addEventListener('input', () => { obj[key][lang] = ta.value; markDirty(); });
+      row.appendChild(ta);
+    });
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  // ── Grupo 1: Recursos generales ──
+  const g3 = group('Recursos generales',
+    imgPicker(resources, 'logo', 'Logo principal', imgCatalog.logos, false, 'Logo del sitio (sidebar, móvil).'),
+    textInput(resources, 'favicon', 'Favicon', '', 'Ruta del favicon del sitio.'),
+    textInput(resources, 'primaryColor', 'Color primario', '#FF7518', 'Color del tema (botones, acentos).'),
+    { twoCols: true },
+  );
+  g3.classList.add('panel');
+  frag.appendChild(g3);
+
+  // ── Grupo 2: Enlaces y CV ──
+  const g2 = group('Enlaces y CV',
+    biInput(texts, 'whatsapp', 'WhatsApp'),
+    biInput(texts, 'linkedin', 'LinkedIn'),
+    (() => {
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      const lbl = document.createElement('label');
+      lbl.textContent = 'Idioma';
+      wrap.appendChild(lbl);
+      const row = document.createElement('div');
+      row.className = 'bi-row';
+      ['es', 'en'].forEach(lang => {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'bi-input';
+        inp.value = texts['lang' + lang.toUpperCase()] || '';
+        inp.placeholder = lang.toUpperCase();
+        inp.addEventListener('input', () => { texts['lang' + lang.toUpperCase()] = inp.value; markDirty(); });
+        row.appendChild(inp);
+      });
+      wrap.appendChild(row);
+      return wrap;
+    })(),
+    { twoCols: true },
+  );
+  g2.classList.add('panel');
+  frag.appendChild(g2);
+
+  // ── Grupo 3: Textos principales ──
+  const g1 = group('Textos principales',
+    biTextarea(texts, 'intro', 'Intro (página de inicio)', 5),
+    biTextarea(texts, 'featuredProjectsIntro', 'Intro – Featured Projects', 3),
+    biTextarea(texts, 'productDesignIntro', 'Intro – Product Design', 3),
+    biInput(texts, 'brandCollection', 'Navegación – Brand Collection'),
+    biInput(texts, 'featuredProjects', 'Navegación – Featured Projects'),
+    biInput(texts, 'productDesign', 'Navegación – Product Design'),
+  );
+  g1.classList.add('panel', 'panel-full');
+  frag.appendChild(g1);
+
+  return frag;
 }
 
 // ── Brand Collection form ───────────────────────────────────────────────────────

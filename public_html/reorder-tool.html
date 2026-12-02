@@ -1672,6 +1672,32 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+
+    /* General tab: layout con Flexbox — Recursos generales y Enlaces y CV mismo row, Textos principales abajo */
+    #panel-general {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    #panel-general .field-group.panel {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #panel-general .field-group.panel.panel-full {
+      flex-basis: 100%;
+    }
+
+    #panel-general .bi-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    #panel-general .bi-input {
+      flex: 1;
+      min-width: 0;
+    }
   </style>
 </head>
 
@@ -1693,6 +1719,8 @@
         id="count-fp">—</span></button>
     <button class="tab not-loaded" data-tab="product-design">Product Design <span class="count"
         id="count-pd">—</span></button>
+    <button class="tab not-loaded" data-tab="general">General <span class="count"
+        id="count-general">—</span></button>
     <button class="btn btn-webp tabs__action" id="btn-convert-webp">Convertir imágenes a WebP</button>
   </nav>
 
@@ -1701,6 +1729,7 @@
       <div class="panel-wrap active" id="panel-brand-collection"></div>
       <div class="panel-wrap" id="panel-featured-projects"></div>
       <div class="panel-wrap" id="panel-product-design"></div>
+      <div class="panel-wrap" id="panel-general"></div>
     </div>
     <aside class="editor-panel" id="editor-panel">
       <div class="panel-header">
