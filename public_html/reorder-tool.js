@@ -197,12 +197,22 @@ document.getElementById('btn-save').addEventListener('click', saveAll);
 async function saveAll() {
   let saved = 0;
   for (const [tab, s] of Object.entries(state)) {
-    if (!s.dirty || !s.handle || !s.data) continue;
+    if (!s.dirty || !s.data) continue;
     try {
+      let handle = s.handle;
+      if (!handle && dirHandle) {
+        try {
+          handle = await dirHandle.getFileHandle(FILE_MAP[tab], { create: true });
+          s.handle = handle;
+        } catch(e) {
+          // no se pudo obtener/crear el handle del archivo en la carpeta
+        }
+      }
+      if (!handle) continue;
       if (tab !== 'general' && Array.isArray(s.data[s.key])) {
         s.data[s.key].forEach((item, i) => { item.order = i + 1; });
       }
-      const writable = await s.handle.createWritable();
+      const writable = await handle.createWritable();
       await writable.write(JSON.stringify(s.data, null, 2) + '\n');
       await writable.close();
       s.dirty = false;
