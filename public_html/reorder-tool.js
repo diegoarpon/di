@@ -1145,6 +1145,12 @@ function buildGeneralForm(data) {
   if (texts.langES === undefined) texts.langES = 'es';
   if (texts.langEN === undefined) texts.langEN = 'en';
 
+  // Asegurar estructura de footerQuotes
+  if (!texts.footerQuotes) texts.footerQuotes = {};
+  ['brand-collection', 'featured-projects', 'product-design'].forEach(cat => {
+    if (!texts.footerQuotes[cat]) texts.footerQuotes[cat] = [];
+  });
+
   // Asegurar claves de recursos
   if (!resources.logo) resources.logo = '';
   if (!resources.favicon) resources.favicon = '';
@@ -1264,6 +1270,82 @@ function buildGeneralForm(data) {
   row.appendChild(gNav);
   row.appendChild(g1);
   frag.appendChild(row);
+
+  // ── Grupo: Footer Quotes ──
+  const gFooter = group('Footer');
+  gFooter.classList.add('panel');
+
+  const footerFieldsWrap = document.createElement('div');
+  footerFieldsWrap.className = 'field-group__fields';
+
+  ['brand-collection', 'featured-projects', 'product-design'].forEach((cat) => {
+    // Etiqueta de categoría
+    const catLabel = document.createElement('div');
+    catLabel.className = 'field';
+    catLabel.style.gridColumn = '1 / -1';
+    catLabel.style.fontWeight = '700';
+    catLabel.style.fontSize = '11px';
+    catLabel.style.textTransform = 'uppercase';
+    catLabel.style.letterSpacing = '.08em';
+    catLabel.style.color = 'var(--accent)';
+    catLabel.style.marginBottom = '8px';
+    catLabel.textContent = cat;
+    footerFieldsWrap.appendChild(catLabel);
+
+    const quotes = texts.footerQuotes[cat] || [];
+    quotes.forEach((q, qi) => {
+      // Texto de la cita
+      const qWrap = document.createElement('div');
+      qWrap.className = 'field';
+      const qLabel = document.createElement('label');
+      qLabel.textContent = `Cita ${qi + 1}`;
+      qWrap.appendChild(qLabel);
+      const qRow = document.createElement('div');
+      qRow.className = 'bi-row';
+      ['es', 'en'].forEach((lang) => {
+        const ta = document.createElement('textarea');
+        ta.className = 'bi-input';
+        ta.value = q?.[lang]?.quote || '';
+        ta.placeholder = lang.toUpperCase();
+        ta.rows = 3;
+        ta.addEventListener('input', () => {
+          if (!q[lang]) q[lang] = {};
+          q[lang].quote = ta.value;
+          markDirty();
+        });
+        qRow.appendChild(ta);
+      });
+      qWrap.appendChild(qRow);
+      footerFieldsWrap.appendChild(qWrap);
+
+      // Autor
+      const aWrap = document.createElement('div');
+      aWrap.className = 'field';
+      const aLabel = document.createElement('label');
+      aLabel.textContent = `Autor ${qi + 1}`;
+      aWrap.appendChild(aLabel);
+      const aRow = document.createElement('div');
+      aRow.className = 'bi-row';
+      ['es', 'en'].forEach((lang) => {
+        const ta = document.createElement('textarea');
+        ta.className = 'bi-input';
+        ta.value = q?.[lang]?.author || '';
+        ta.placeholder = lang.toUpperCase();
+        ta.rows = 2;
+        ta.addEventListener('input', () => {
+          if (!q[lang]) q[lang] = {};
+          q[lang].author = ta.value;
+          markDirty();
+        });
+        aRow.appendChild(ta);
+      });
+      aWrap.appendChild(aRow);
+      footerFieldsWrap.appendChild(aWrap);
+    });
+  });
+
+  gFooter.appendChild(footerFieldsWrap);
+  frag.appendChild(gFooter);
 
   return frag;
 }

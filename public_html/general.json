@@ -37,7 +37,47 @@
       "en": "cv_diego_fabbri_arpon_en_2026.pdf"
     },
     "langES": "es",
-    "langEN": "en"
+    "langEN": "en",
+    "footerQuotes": {
+      "brand-collection": [
+        {
+          "es": { "quote": "La creatividad no es improvisación sin método.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" },
+          "en": { "quote": "Creativity is not improvisation without method.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" }
+        },
+        {
+          "es": { "quote": "El diseño responde a una necesidad.", "author": "Charles Eames, <em>Design Q&A</em>, 1972" },
+          "en": { "quote": "Design addresses itself to the need.", "author": "Charles Eames, <em>Design Q&A</em>, 1972" }
+        },
+        {
+          "es": { "quote": "El buen diseño comunica.", "author": "Paul Rand, <em>A Designer\'s Art</em>, 1985" },
+          "en": { "quote": "Good design communicates.", "author": "Paul Rand, <em>A Designer\'s Art</em>, 1985" }
+        }
+      ],
+      "featured-projects": [
+        {
+          "es": { "quote": "La simplicidad es el resultado de un largo trabajo.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" },
+          "en": { "quote": "Simplicity is the result of a long process of work.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" }
+        },
+        {
+          "es": { "quote": "El buen diseño es la menor cantidad de diseño posible.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, c. 1970s" },
+          "en": { "quote": "Good design is as little design as possible.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, c. 1970s" }
+        },
+        {
+          "es": { "quote": "El buen diseño es honesto.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, 1970s" },
+          "en": { "quote": "Good design is honest.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, 1970s" }
+        }
+      ],
+      "product-design": [
+        {
+          "es": { "quote": "Complicar es fácil, simplificar es difícil.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" },
+          "en": { "quote": "It's easy to complicate, but hard to simplify.", "author": "Bruno Munari, <em>Da cosa nasce cosa</em>, 1981" }
+        },
+        {
+          "es": { "quote": "El buen diseño es la menor cantidad de diseño posible.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, c. 1970s" },
+          "en": { "quote": "Good design is as little design as possible.", "author": "Dieter Rams, <em>Ten Principles for Good Design</em>, c. 1970s" }
+        }
+      ]
+    }
   },
   "resources": {
     "logo": "img/brands/logos/logo-estudio-d-alt.svg",
