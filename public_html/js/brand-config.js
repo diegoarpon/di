@@ -4,9 +4,11 @@
 
 function buildBrandCollectionItems(logos) {
     function buildLogoArray(entry) {
-        const logo = { src: entry.src, darkSrc: entry.darkSrc, loading: 'lazy', alt: entry.alt, logoSize: entry.logoSize, invertLogo: entry.invertLogo, noFilterDark: entry.noFilterDark };
-        const arr = [logo];
-        if (entry.multi) arr.push({ ...logo, src: entry.multi, logoSize: entry.multiLogoSize ?? entry.logoSize });
+        const arr = [];
+        if (entry.src) {
+            arr.push({ src: entry.src, darkSrc: entry.darkSrc, loading: 'lazy', alt: entry.alt, logoSize: entry.logoSize, invertLogo: entry.invertLogo, noFilterDark: entry.noFilterDark });
+        }
+        if (entry.multi) arr.push({ src: entry.multi, darkSrc: entry.darkSrc, loading: 'lazy', alt: entry.alt, logoSize: entry.multiLogoSize ?? entry.logoSize, invertLogo: entry.invertLogo, noFilterDark: entry.noFilterDark });
         return arr;
     }
 

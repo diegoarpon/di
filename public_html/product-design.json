@@ -1102,7 +1102,7 @@
         "es": "Portfolio Content & Publishing Workspace",
         "en": "Portfolio Content & Publishing Workspace"
       },
-      "enabled": false,
+      "enabled": true,
       "year": "2026",
       "URLFigma": "",
       "secondaryLogo": "",

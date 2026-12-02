@@ -251,12 +251,25 @@ function addCol4Panels() {
 
   if (typeof window.initGsapHovers === "function") window.initGsapHovers();
 }
-function showContent(category, isInitial) {
+function goHome() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("tab");
+  history.replaceState(null, document.title, url.toString());
+  showContent("brand-collection", false, true);
+}
+
+function showContent(category, isInitial, skipUrlUpdate) {
   const validTabs = ["brand-collection", "featured-projects", "product-design"];
   if (!validTabs.includes(category)) category = "brand-collection";
 
   const currentTab = localStorage.getItem("activeTab");
   localStorage.setItem("activeTab", category);
+
+  const url = new URL(window.location.href);
+  if (!skipUrlUpdate) {
+    url.searchParams.set("tab", category);
+    history.replaceState(null, document.title, url.toString());
+  }
 
   const sidebar = document.getElementById("sidebar");
   if (sidebar?.classList.contains("open")) toggleSidebar();
@@ -637,7 +650,7 @@ function renderProductDesignGrid(items) {
         const subtitleRaw = item.subtitle;
         const subtitle = typeof subtitleRaw === "string" ? subtitleRaw : (subtitleRaw?.[currentLang] || subtitleRaw?.es || "");
         const metaText = [subtitle, item.tool].filter(Boolean).join(" / ");
-        const logos = [{ src: item.src, loading: "lazy", alt: item.src, logoSize: item.logoSize }];
+        const logos = item.src ? [{ src: item.src, loading: "lazy", alt: item.src, logoSize: item.logoSize }] : [];
         const bottomLogos = item.secondaryLogo ? [{ src: item.secondaryLogo, className: "mb-3", loading: "lazy", alt: "", logoSize: item.secondaryLogoSize }] : null;
         tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, true));
         if (item.year) {
