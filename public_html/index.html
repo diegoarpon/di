@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="html-root">
+<html lang="es" id="html-root">
 
 <head>
     <script>
@@ -91,6 +91,14 @@
                 cursor: none !important;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                cursor: auto !important;
+            }
+        }
     </style>
     <link href="css/styles.css" rel="stylesheet" />
     <script src="js/translations.js" defer></script>
@@ -128,6 +136,7 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
     <!-- Overlay -->
     <div class="overlay" id="menu-overlay"></div>
 
@@ -216,7 +225,7 @@
                     </div>
                 </div>
             </div>
-            <main class="col content-area fading">
+            <main id="main-content" class="col content-area fading">
                 <!-- Mobile Logo -->
                 <div class="d-block mobile-logo pt-5 px-0">
                     <div class="position-relative logo cursor-pointer" onclick="goHome()" role="button" tabindex="0"

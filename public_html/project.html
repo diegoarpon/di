@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <script>
@@ -15,7 +15,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>estudio.d | Branding, Visual Identity & Web Design</title>
-  <meta name="description" content="" id="meta-description" />
+  <meta name="description" content="Diego Fabbri Arpon — Branding, Visual Identity & Web Design. Estudio de diseño independiente con 20 años de experiencia." id="meta-description" />
   <meta name="author" content="Diego Fabbri Arpon" />
 
   <meta property="og:type" content="article" />
@@ -84,6 +84,14 @@
         cursor: none !important;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        cursor: auto !important;
+      }
+    }
   </style>
   <link href="css/styles.css" rel="stylesheet" />
   <script>if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) document.documentElement.classList.add('safari-browser');
@@ -92,6 +100,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
   <div class="overlay" id="menu-overlay"></div>
 
   <div class="d-block mobile-menu-toggle-container">
@@ -164,7 +173,7 @@
         </div>
       </div>
 
-      <main class="col content-area px-3 fading">
+      <main id="main-content" class="col content-area px-3 fading">
         <div class="project-loader dismiss" id="project-loader">
           <div class="project-loader-spinner">
             <div class="project-loader-dot"></div>
@@ -227,6 +236,12 @@
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("p");
 
+    // Actualizar canonical con la URL del proyecto actual
+    const canonicalLink = document.getElementById('canonical');
+    if (canonicalLink && projectId) {
+      canonicalLink.href = `https://estudiod.site/project.html?p=${encodeURIComponent(projectId)}`;
+    }
+
     // Evitar scroll mientras el contenido está fading (fade-in/out de proyectos)
     (function () {
       const html = document.documentElement;
@@ -275,12 +290,6 @@
       loadProject();
       updateFooter(_footerCategory);
 
-      // El logo del cliente debe reinvertirse al cambiar el tema (fondo claro/oscuro).
-      const _switchTheme = window.switchTheme;
-      window.switchTheme = function (theme) {
-        _switchTheme(theme);
-        applyClientLogoFilter();
-      };
     });
 
     const colSpanMap = { 1: 3, 2: 6, 3: 4, 4: 12 };

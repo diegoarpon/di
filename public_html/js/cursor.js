@@ -1,13 +1,23 @@
 // Custom cursor
 (function () {
+  // Respect reduced motion preference and coarse pointers (touch)
   if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let dot = document.getElementById('cursor-dot');
-  if (!dot) {
-    dot = document.createElement('div');
-    dot.id = 'cursor-dot';
-    dot.textContent = '↗';
-    document.body.appendChild(dot);
+  let dot;
+  try {
+    dot = document.getElementById('cursor-dot');
+    if (!dot) {
+      dot = document.createElement('div');
+      dot.id = 'cursor-dot';
+      dot.textContent = '↗';
+      document.body.appendChild(dot);
+    }
+  } catch (e) {
+    // Fallback: restore native cursor if custom cursor fails
+    document.documentElement.style.cursor = '';
+    document.body.style.cursor = '';
+    return;
   }
 
   let mx = -100, my = -100, rotation = 0, rafPending = false;

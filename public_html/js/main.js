@@ -85,18 +85,21 @@ window.switchTheme = function (theme) {
   html.classList.add('theme-transitioning');
   html.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
+  document.querySelector('meta[name="theme-color"]').content = isDark ? '#171f25' : '#FF7518';
 
   document.querySelectorAll('#theme-light, #theme-dark').forEach(btn => btn.classList.remove('active'));
   document.getElementById('theme-' + theme)?.classList.add('active');
 
   applyDarkSrcSwap();
 
-  document.querySelectorAll('.brand-hover-logo').forEach(logo => {
-    logo.style.filter = isDark ? 'brightness(0) invert(1)' : (logo.dataset.invertLogo === '1' ? 'brightness(0)' : '');
-  });
-  document.querySelectorAll('#brand-collection-grid .pixel-grid div').forEach(cell => {
-    cell.style.backgroundColor = isDark ? 'var(--blackest)' : 'var(--manteca)';
-  });
+  // Aplicar filtro al logo del cliente si existe (página de proyecto)
+  const clientLogo = document.getElementById("project-client-logo");
+  if (clientLogo && clientLogo.src) {
+    clientLogo.style.filter = isDark
+      ? 'brightness(0) invert(1)'
+      : (clientLogo.dataset.invertLogo === '1' ? 'brightness(0)' : '');
+  }
+
   document.querySelectorAll('img[src*="logo-estudio-d"]').forEach(img => {
     img.src = isDark ? 'img/logo-estudio-d-dark-alt.svg' : 'img/logo-estudio-d-alt.svg';
   });
@@ -458,8 +461,10 @@ function createBrandLogo(logo) {
 }
 
 function createBrandTile(tileConfig) {
-  const tile = document.createElement("div");
+  const isClickable = !!tileConfig.project;
+  const tile = document.createElement(isClickable ? "button" : "div");
   tile.className = tileConfig.tileClass || tileConfig.size || "tile";
+  if (isClickable) tile.type = "button";
   if (tileConfig.bgColor) {
     if (tileConfig.bgColor.startsWith('#') || tileConfig.bgColor.startsWith('rgb') || tileConfig.bgColor.startsWith('var(')) {
       tile.style.backgroundColor = _safeCSSValue(tileConfig.bgColor, /^(#[0-9a-fA-F]{3,8}|rgb\([\d,\s.%]+\)|rgba\([\d,\s.%]+\)|var\(--[\w-]+\))$/);
@@ -517,12 +522,16 @@ function createBrandTile(tileConfig) {
     const labelData = tileConfig.label;
     const name = labelData?.name || tileConfig.name || tileConfig.alt || '';
     if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
-    tile.setAttribute('role', 'button');
-    tile.setAttribute('tabindex', '0');
     tile.addEventListener('click', () => {
       const ca = document.querySelector('.content-area');
       if (ca) ca.classList.add('fading');
       setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
+    });
+    tile.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        tile.click();
+      }
     });
   }
 
@@ -610,8 +619,10 @@ function renderProductDesignGrid(items) {
         wrapper.appendChild(createBrandGuide("guide-h-double-100"));
         wrapper.appendChild(createBrandGuide("guide-v-double-100"));
 
-        const tile = document.createElement("div");
+        const isClickable = !!item.project;
+        const tile = document.createElement(isClickable ? "button" : "div");
         tile.className = "tile tile-xl";
+        if (isClickable) tile.type = "button";
         if (item.hoverColor) {
           tile.dataset.hoverColor = item.hoverColor;
           tile.style.setProperty("--tile-hover-color", item.hoverColor);
@@ -624,8 +635,6 @@ function renderProductDesignGrid(items) {
           const labelData = item.label;
           const name = labelData?.name || item.projectName || item.title?.[currentLang] || item.title?.es || '';
           if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
-          tile.setAttribute('role', 'button');
-          tile.setAttribute('tabindex', '0');
           tile.addEventListener('click', (e) => {
             // Don't navigate if clicking on a link inside
             if (e.target.closest('a')) return;

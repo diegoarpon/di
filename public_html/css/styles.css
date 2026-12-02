@@ -132,6 +132,19 @@
   filter: brightness(0) invert(1) !important;
 }
 
+/* Brand hover logos — theme-aware filter via CSS (replaces inline styles in switchTheme) */
+.brand-hover-logo {
+  transition: filter 0.5s ease-in-out;
+}
+
+[data-theme="dark"] .brand-hover-logo {
+  filter: brightness(0) invert(1);
+}
+
+.brand-hover-logo[data-invert-logo="1"] {
+  filter: brightness(0);
+}
+
 /* =============================================
    Bootstrap replacement — utilidades nativas
    ============================================= */
@@ -387,6 +400,43 @@ img {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+/* Skip to content — enlace de salto al contenido para navegación por teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: var(--main-color);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  z-index: 10000;
+  text-decoration: none;
+  font-weight: 500;
+  transition: top 0.3s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Visible focus indicator for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+/* Reset default button styles for tiles rendered as <button> */
+button.tile,
+button.tile-xl {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: inherit;
 }
 
 /* ============================================= */
