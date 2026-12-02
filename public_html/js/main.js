@@ -97,10 +97,6 @@ window.switchTheme = function (theme) {
   document.querySelectorAll('#brand-collection-grid .pixel-grid div').forEach(cell => {
     cell.style.backgroundColor = isDark ? 'var(--blackest)' : 'var(--manteca)';
   });
-  document.querySelectorAll('[data-update-bg]').forEach(el => {
-    el.style.transition = 'background-color 0.3s ease';
-    el.style.backgroundColor = isDark ? 'var(--blackest-light)' : 'var(--manteca-dark)';
-  });
   document.querySelectorAll('img[src*="logo-estudio-d"]').forEach(img => {
     img.src = isDark ? 'img/logo-estudio-d-dark-alt.svg' : 'img/logo-estudio-d-alt.svg';
   });
