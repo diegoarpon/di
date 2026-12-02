@@ -175,10 +175,7 @@ document.querySelectorAll('.tab').forEach(btn => {
     activeTab = btn.dataset.tab;
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.panel-wrap').forEach(p => {
-      p.classList.remove('active');
-      if (p.id !== 'panel-' + activeTab) p.innerHTML = '';
-    });
+    document.querySelectorAll('.panel-wrap').forEach(p => p.classList.remove('active'));
     document.getElementById('panel-' + activeTab).classList.add('active');
     const isGeneral = activeTab === 'general';
     document.getElementById('editor-panel').style.display = isGeneral ? 'none' : '';
@@ -1247,11 +1244,11 @@ function buildGeneralForm(data) {
   );
   gNav.classList.add('panel');
 
-  // Row: Textos principales + Navegación lado a lado
+  // Row: Navegación (1/3) + Textos principales (2/3) lado a lado
   const row = document.createElement('div');
   row.className = 'general-row';
-  row.appendChild(g1);
   row.appendChild(gNav);
+  row.appendChild(g1);
   frag.appendChild(row);
 
   return frag;
