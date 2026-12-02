@@ -25,12 +25,12 @@
       "en": "Product Design"
     },
     "whatsapp": {
-      "es": "whatsapp",
-      "en": "whatsapp"
+      "es": "https://wa.me/+5491134604766?text=Hola%20D!%20Tengo%20una%20consulta",
+      "en": "https://wa.me/+5491134604766?text=Hello%20D!%20I%20have%20an%20inquiry"
     },
     "linkedin": {
-      "es": "linkedin",
-      "en": "linkedin"
+      "es": "https://www.linkedin.com/in/diegofabbriarpon/",
+      "en": "https://www.linkedin.com/in/diegofabbriarpon/"
     },
     "cv": {
       "es": "",
@@ -41,7 +41,7 @@
   },
   "resources": {
     "logo": "",
-    "favicon": "",
+    "favicon": "favicon.ico",
     "primaryColor": "#FF7518"
   }
 }
