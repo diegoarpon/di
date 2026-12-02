@@ -1278,27 +1278,16 @@ function buildGeneralForm(data) {
   const footerFieldsWrap = document.createElement('div');
   footerFieldsWrap.className = 'field-group__fields';
 
+  let n = 0;
   ['brand-collection', 'featured-projects', 'product-design'].forEach((cat) => {
-    // Etiqueta de categoría (ancho completo)
-    const catLabel = document.createElement('div');
-    catLabel.className = 'field';
-    catLabel.style.gridColumn = '1 / -1';
-    catLabel.style.fontWeight = '700';
-    catLabel.style.fontSize = '11px';
-    catLabel.style.textTransform = 'uppercase';
-    catLabel.style.letterSpacing = '.08em';
-    catLabel.style.color = 'var(--accent)';
-    catLabel.style.marginBottom = '8px';
-    catLabel.textContent = cat;
-    footerFieldsWrap.appendChild(catLabel);
-
     const quotes = texts.footerQuotes[cat] || [];
-    quotes.forEach((q, qi) => {
-      // Texto de la cita (es/en)
+    quotes.forEach((q) => {
+      n++;
+      // Cita (es/en)
       const qWrap = document.createElement('div');
       qWrap.className = 'field';
       const qLabel = document.createElement('label');
-      qLabel.textContent = `Cita ${qi + 1}`;
+      qLabel.textContent = `Frase ${n}`;
       qWrap.appendChild(qLabel);
       const qRow = document.createElement('div');
       qRow.className = 'bi-row';
@@ -1323,7 +1312,7 @@ function buildGeneralForm(data) {
       const aWrap = document.createElement('div');
       aWrap.className = 'field';
       const aLabel = document.createElement('label');
-      aLabel.textContent = `Autor ${qi + 1}`;
+      aLabel.textContent = `Autor ${n}`;
       aWrap.appendChild(aLabel);
       const aRow = document.createElement('div');
       aRow.className = 'bi-row';
