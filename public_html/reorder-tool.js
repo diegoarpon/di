@@ -1228,17 +1228,35 @@ function buildGeneralForm(data) {
   g2.classList.add('panel');
   frag.appendChild(g2);
 
-  // ── Grupo 3: Textos principales ──
-  const g1 = group('Textos principales',
-    biTextarea(texts, 'intro', 'Intro (página de inicio)', 5),
-    biTextarea(texts, 'featuredProjectsIntro', 'Intro – Featured Projects', 3),
-    biTextarea(texts, 'productDesignIntro', 'Intro – Product Design', 3),
-    biInput(texts, 'brandCollection', 'Navegación – Brand Collection'),
-    biInput(texts, 'featuredProjects', 'Navegación – Featured Projects'),
-    biInput(texts, 'productDesign', 'Navegación – Product Design'),
+  // ── Grupo: Intro (página de inicio) ──
+  const introPanel = group('Intro (página de inicio)',
+    biTextarea(texts, 'intro', 'Intro', 5),
   );
-  g1.classList.add('panel', 'panel-full');
-  frag.appendChild(g1);
+  introPanel.classList.add('panel');
+  frag.appendChild(introPanel);
+
+  // ── Grupo: Brand Collection ──
+  const bcPanel = group('Brand Collection',
+    biInput(texts, 'brandCollection', 'Navegación'),
+  );
+  bcPanel.classList.add('panel');
+  frag.appendChild(bcPanel);
+
+  // ── Grupo: Featured Projects ──
+  const fpPanel = group('Featured Projects',
+    biTextarea(texts, 'featuredProjectsIntro', 'Intro', 3),
+    biInput(texts, 'featuredProjects', 'Navegación'),
+  );
+  fpPanel.classList.add('panel');
+  frag.appendChild(fpPanel);
+
+  // ── Grupo: Product Design ──
+  const pdPanel = group('Product Design',
+    biTextarea(texts, 'productDesignIntro', 'Intro', 3),
+    biInput(texts, 'productDesign', 'Navegación'),
+  );
+  pdPanel.classList.add('panel');
+  frag.appendChild(pdPanel);
 
   return frag;
 }
