@@ -1283,36 +1283,22 @@ function buildGeneralForm(data) {
     const quotes = texts.footerQuotes[cat] || [];
     quotes.forEach((q) => {
       n++;
-      // Cita (es/en)
-      const qWrap = document.createElement('div');
-      qWrap.className = 'field';
-      const qLabel = document.createElement('label');
-      qLabel.textContent = `Frase ${n}`;
-      qWrap.appendChild(qLabel);
-      const qRow = document.createElement('div');
-      qRow.className = 'bi-row';
-      ['es', 'en'].forEach((lang) => {
-        const ta = document.createElement('textarea');
-        ta.className = 'bi-input';
-        ta.value = (q && q[lang] && q[lang].quote) || '';
-        ta.placeholder = lang.toUpperCase();
-        ta.rows = 2;
-        ta.addEventListener('input', () => {
-          if (!q) return;
-          if (!q[lang]) q[lang] = {};
-          q[lang].quote = ta.value;
-          markDirty();
-        });
-        qRow.appendChild(ta);
-      });
-      qWrap.appendChild(qRow);
-      footerFieldsWrap.appendChild(qWrap);
+
+      // Entrada: Autor y Frase en el mismo grupo visual
+      const entry = document.createElement('div');
+      entry.className = 'footer-entry';
+      entry.style.cssText = 'grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 12px; background: var(--bg-secondary, #f5f5f5);';
+
+      const numLabel = document.createElement('div');
+      numLabel.style.cssText = 'font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);';
+      numLabel.textContent = `Entrada ${n}`;
+      entry.appendChild(numLabel);
 
       // Autor (es/en)
       const aWrap = document.createElement('div');
       aWrap.className = 'field';
       const aLabel = document.createElement('label');
-      aLabel.textContent = `Autor ${n}`;
+      aLabel.textContent = 'Autor';
       aWrap.appendChild(aLabel);
       const aRow = document.createElement('div');
       aRow.className = 'bi-row';
@@ -1331,7 +1317,34 @@ function buildGeneralForm(data) {
         aRow.appendChild(ta);
       });
       aWrap.appendChild(aRow);
-      footerFieldsWrap.appendChild(aWrap);
+      entry.appendChild(aWrap);
+
+      // Frase (es/en)
+      const qWrap = document.createElement('div');
+      qWrap.className = 'field';
+      const qLabel = document.createElement('label');
+      qLabel.textContent = 'Frase';
+      qWrap.appendChild(qLabel);
+      const qRow = document.createElement('div');
+      qRow.className = 'bi-row';
+      ['es', 'en'].forEach((lang) => {
+        const ta = document.createElement('textarea');
+        ta.className = 'bi-input';
+        ta.value = (q && q[lang] && q[lang].quote) || '';
+        ta.placeholder = lang.toUpperCase();
+        ta.rows = 2;
+        ta.addEventListener('input', () => {
+          if (!q) return;
+          if (!q[lang]) q[lang] = {};
+          q[lang].quote = ta.value;
+          markDirty();
+        });
+        qRow.appendChild(ta);
+      });
+      qWrap.appendChild(qRow);
+      entry.appendChild(qWrap);
+
+      footerFieldsWrap.appendChild(entry);
     });
   });
 
