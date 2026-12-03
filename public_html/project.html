@@ -646,7 +646,7 @@
 
         <div class="cs-section ps-0">
           <h2 class="cs-heading--section">${get("snapshotTitle", "Project Snapshot")}</h2>
-          <div class="cs-snapshot-grid">
+          <div class="cs-snapshot-grid${get("URLFigma") ? '' : ' cs-snapshot-grid--no-link'}">
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Rol' : 'Role'}</span>
@@ -668,12 +668,13 @@
                 <span class="cs-snapshot-value">${get("teamMembers", "QA + DEV Team")}</span>
               </div>
             </div>
+            ${get("URLFigma") ? `
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">Link</span>
-                <a href="${get("URLFigma", "")}" class="cs-snapshot-link" target="_blank" rel="noopener">↗ Figma</a>
+                <a href="${get("URLFigma")}" class="cs-snapshot-link" target="_blank" rel="noopener">↗ Figma</a>
               </div>
-            </div>
+            </div>` : ''}
           </div>
         </div>
 

@@ -254,27 +254,28 @@ async function convertWebP() {
 
   let images = [];
   try {
-    images = await findImages(await dirHandle.getDirectoryHandle('img'));
+    images = await findImages(await dirHandle.getDirectoryHandle('img'), 'img');
   } catch(e) { /* img/ no existe bajo dirHandle */ }
   if (images.length === 0) {
     try {
-      images = await findImages(await dirHandle.getDirectoryHandle('public_html/img'));
-    } catch(e) { /* public_html/img no existe bajo dirHandle */ }
+      images = await findImages(await dirHandle.getDirectoryHandle('public_html'), 'public_html');
+    } catch(e) { /* public_html no existe bajo dirHandle */ }
   }
   if (images.length === 0) { toast('No se encontraron imágenes PNG/JPG', 'error'); return; }
 
   showConversionPopup(images);
 }
 
-async function findImages(dir) {
+async function findImages(dir, basePath) {
   const images = [];
   for await (const [name, entry] of dir.entries()) {
+    const relPath = basePath ? basePath + '/' + name : name;
     if (entry.kind === 'directory') {
-      images.push(...await findImages(entry));
+      images.push(...await findImages(entry, relPath));
     } else {
       const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
       if (['.png', '.jpg', '.jpeg'].includes(ext)) {
-        images.push([entry, name]);
+        images.push([entry, relPath]);
       }
     }
   }
@@ -442,11 +443,13 @@ async function showConversionPopup(images) {
   btnContainer.className = 'webp-btn-container';
 
   const btnClose = document.createElement('button');
+  btnClose.type = 'button';
   btnClose.textContent = 'Cerrar';
   btnClose.className = 'btn';
   btnClose.onclick = () => { document.body.removeChild(overlay); conversionOverlay = null; };
 
   const btnConvert = document.createElement('button');
+  btnConvert.type = 'button';
   btnConvert.textContent = 'Convertir';
   btnConvert.className = 'btn btn-primary';
   btnConvert.onclick = async () => {
@@ -464,9 +467,16 @@ async function showConversionPopup(images) {
 
       try {
         const webpBlob = await imageToWebP(fileHandle);
+        if (!webpBlob || webpBlob.size === 0) throw new Error('toBlob devolvió null o vacío');
         const webpPath = relPath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
 
-        const webpHandle = await dirHandle.getFileHandle(webpPath, { create: true });
+        // Navegar el árbol de directorios para crear el archivo en la ubicación correcta
+        const parts = webpPath.split('/');
+        let parentHandle = dirHandle;
+        for (let i = 0; i < parts.length - 1; i++) {
+          parentHandle = await parentHandle.getDirectoryHandle(parts[i], { create: true });
+        }
+        const webpHandle = await parentHandle.getFileHandle(parts[parts.length - 1], { create: true });
         const writable = await webpHandle.createWritable();
         await writable.write(webpBlob);
         await writable.close();
@@ -1682,8 +1692,8 @@ function buildPDForm(item, idx) {
       if (typeof item.introduction === 'string') item.introduction = { es: item.introduction, en: item.introduction || '' };
       if (!item.introduction) item.introduction = { es: '', en: '' };
     })(),
-    textInput(item.introduction, 'es', 'Español', '', 'Texto introductorio en español. Aparece debajo del subtítulo en la pantalla hero.'),
-    textInput(item.introduction, 'en', 'Inglés', '', 'Introductory text in English. Appears below the subtitle on the hero screen.'),
+    textareaInput(item.introduction, 'es', 'Español', '', 'Texto introductorio en español. Aparece debajo del subtítulo en la pantalla hero.'),
+    textareaInput(item.introduction, 'en', 'Inglés', '', 'Introductory text in English. Appears below the subtitle on the hero screen.'),
     imgPicker(item, 'heroImage', 'Hero image', bgImgs, false, 'Imagen principal de la pantalla hero del proyecto.'),
     { twoCols: 'fixed' },
   ));

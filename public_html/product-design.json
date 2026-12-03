@@ -55,8 +55,8 @@
             "en": "Make long forms easier to navigate"
           },
           "description": {
-            "es": "La navegación por secciones permite saber en qué parte del formulario estás y cuánto falta para completarlo.",
-            "en": "Section-based navigation gives staff a clear sense of where they are in a form and what remains."
+            "es": "La <strong>navegación por secciones</strong> permite saber en qué parte del formulario estás y <strong>cuánto falta para completarlo</strong>.",
+            "en": "<strong>Section-based navigation</strong> gives staff a clear sense of where they are in a form and <strong>what remains</strong>."
           },
           "image": "img/product/formstream/fs-1.webp",
           "caption": "Navegación por secciones · Progreso en tiempo real",
@@ -68,8 +68,8 @@
             "en": "Guide users at the point of action"
           },
           "description": {
-            "es": "El modo guiado y los estados dinámicos permiten distinguir qué campos están incompletos, cuáles son obligatorios, cuál está activo y cuáles ya se completaron.",
-            "en": "Guidance Mode and dynamic field states clarify which information is incomplete, active, required, or completed."
+            "es": "El <strong>modo guiado</strong> y los <strong>estados dinámicos</strong> permiten distinguir qué campos están incompletos, cuáles son obligatorios, cuál está activo y cuáles ya se completaron.",
+            "en": "<strong>Guidance Mode</strong> and <strong>dynamic field states</strong> clarify which information is incomplete, active, required, or completed."
           },
           "image": "img/product/formstream/fs-2.webp",
           "caption": "Modo guiado · Campos obligatorios / incompletos",
@@ -81,8 +81,8 @@
             "en": "Support repeatable form workflows"
           },
           "description": {
-            "es": "El autocompletado reutiliza datos ya registrados. La gestión de paquetes y el seguimiento del avance ayudan a organizar tareas que requieren varios formularios o pasos.",
-            "en": "Auto-fill uses previously recorded information. Package management and progress tracking support workflows that involve multiple forms or steps."
+            "es": "El <strong>autocompletado</strong> reutiliza datos ya registrados. La <strong>gestión de paquetes</strong> y el <strong>seguimiento del avance</strong> ayudan a organizar tareas que requieren varios formularios o pasos.",
+            "en": "<strong>Auto-fill</strong> uses previously recorded information. <strong>Package management</strong> and <strong>progress tracking</strong> support workflows that involve multiple forms or steps."
           },
           "image": "img/product/formstream/fs-3.webp",
           "caption": "Navegación por secciones · Autocompletado de datos guardados",
@@ -239,8 +239,8 @@
             "en": "Turn sign-up into a guided sequence"
           },
           "description": {
-            "es": "El flujo divide la creación de la cuenta en etapas, desde la carga de los datos del perfil hasta la confirmación de que el registro se completó.",
-            "en": "The onboarding flow breaks account creation into steps, including profile information and a completion state."
+            "es": "El flujo divide la <strong>creación de la cuenta en etapas</strong>, desde la carga de los datos del perfil hasta la <strong>confirmación de que el registro se completó</strong>.",
+            "en": "The onboarding flow breaks <strong>account creation into steps</strong>, including profile information and a <strong>completion state</strong>."
           },
           "composition": "A",
           "image": "img/product/quikforms-app/qfa-1.webp",
@@ -255,8 +255,8 @@
             "en": "Give users a shared operational workspace"
           },
           "description": {
-            "es": "Un panel central y una navegación consistente reúnen las principales tareas de gestión de clientes y formularios en un solo lugar.",
-            "en": "A centralized dashboard and consistent navigation bring core client and form workflows into one product experience."
+            "es": "Un <strong>panel central</strong> y una <strong>navegación consistente</strong> reúnen las principales tareas de gestión de clientes y formularios en un solo lugar.",
+            "en": "A <strong>centralized dashboard</strong> and <strong>consistent navigation</strong> bring core client and form workflows into one product experience."
           },
           "composition": "B",
           "image": "img/product/quikforms-app/qfa-2.webp",
@@ -271,8 +271,8 @@
             "en": "Connect CRMs and data sources"
           },
           "description": {
-            "es": "CRMs & Data Sources integra sistemas externos al flujo de trabajo de QuikForms y conecta la información de clientes con la gestión de formularios.",
-            "en": "CRMs & Data Sources brings external systems into the QuikForms workflow, helping teams connect client information with form operations."
+            "es": "<strong>CRMs & Data Sources</strong> integra sistemas externos al flujo de trabajo de QuikForms y <strong>conecta la información de clientes con la gestión de formularios</strong>.",
+            "en": "<strong>CRMs & Data Sources</strong> brings external systems into the QuikForms workflow, helping teams <strong>connect client information with form operations</strong>."
           },
           "composition": "D",
           "image": "img/product/quikforms-app/qfa-3.webp",
@@ -540,8 +540,8 @@
             "en": "Start from the form library"
           },
           "description": {
-            "es": "Los flujos para agregar, buscar y actualizar ofrecen acceso directo a la gestión de formularios en la biblioteca compartida.",
-            "en": "Add, search, and update flows give administrators a direct path to manage forms within the shared library."
+            "es": "Los flujos para <strong>agregar, buscar y actualizar</strong> ofrecen acceso directo a la gestión de formularios en la <strong>biblioteca compartida</strong>.",
+            "en": "<strong>Add, search, and update</strong> flows give administrators a direct path to manage forms within the <strong>shared library</strong>."
           },
           "composition": "A",
           "image": "img/product/quikforms-manager/qfm-1.webp",
@@ -556,8 +556,8 @@
             "en": "Handle related changes in batches"
           },
           "description": {
-            "es": "La selección y edición en lote permiten actualizar varios formularios sin repetir la misma acción uno por uno.",
-            "en": "Bulk selection and editing support updates across multiple forms without repeating the same action item by item."
+            "es": "La <strong>selección y edición en lote</strong> permiten actualizar varios formularios sin repetir la misma acción uno por uno.",
+            "en": "<strong>Bulk selection and editing</strong> support updates across multiple forms without repeating the same action item by item."
           },
           "composition": "B",
           "image": "img/product/quikforms-manager/qfm-2.webp",
@@ -572,8 +572,8 @@
             "en": "Connect approval to publishing"
           },
           "description": {
-            "es": "El área de aprobaciones permite revisar, crear y actualizar solicitudes de aprobación. La publicación y la firma electrónica dan continuidad al proceso de administración.",
-            "en": "The approvals area supports reviewing, creating, and updating approval work. Publishing and e-sign flows continue the administration lifecycle."
+            "es": "El <strong>área de aprobaciones</strong> permite revisar, crear y actualizar solicitudes. La <strong>publicación y la firma electrónica</strong> dan continuidad al proceso de administración.",
+            "en": "The <strong>approvals area</strong> supports reviewing, creating, and updating approval work. <strong>Publishing and e-sign flows</strong> continue the administration lifecycle."
           },
           "composition": "C",
           "imageA": "img/product/quikforms-manager/qfm-4.webp",
@@ -594,8 +594,8 @@
             "en": "Carry approved forms through publishing"
           },
           "description": {
-            "es": "Los flujos de publicación y firma electrónica continúan el proceso después de la aprobación, ofreciendo un recorrido claro desde un formulario revisado hasta un documento publicado y listo para usar.",
-            "en": "Publishing and e-sign flows continue the process after approval, giving teams a clear path from a reviewed form to a live, ready-to-use document."
+            "es": "Los flujos de <strong>publicación y firma electrónica</strong> continúan el proceso después de la aprobación, ofreciendo un recorrido claro desde un formulario revisado hasta un <strong>documento publicado y listo para usar</strong>.",
+            "en": "<strong>Publishing and e-sign flows</strong> continue the process after approval, giving teams a clear path from a reviewed form to a <strong>live, ready-to-use document</strong>."
           },
           "image": "img/product/quikforms-manager/qfm-4.webp"
         }
@@ -858,8 +858,8 @@
             "en": "Make local businesses discoverable"
           },
           "description": {
-            "es": "La vista de exploración y el mapa permiten encontrar comercios cercanos y avanzar hacia una compra.",
-            "en": "Explore and map views help users browse nearby businesses and move toward a purchase."
+            "es": "La <strong>vista de exploración y el mapa</strong> permiten encontrar comercios cercanos y avanzar hacia una compra.",
+            "en": "<strong>Explore and map views</strong> help users browse nearby businesses and move toward a purchase."
           },
           "composition": "A",
           "image": "img/product/trio/trio-1-1.webp",
@@ -874,8 +874,8 @@
             "en": "Make the payment journey legible"
           },
           "description": {
-            "es": "Los estados de pago, cobro, confirmación y error ayudan a entender qué está pasando en cada paso del pago.",
-            "en": "Payment, charge, confirmation, and error states help users follow what is happening during checkout."
+            "es": "Los <strong>estados de pago, cobro, confirmación y error</strong> ayudan a entender qué está pasando en cada paso del pago.",
+            "en": "<strong>Payment, charge, confirmation, and error states</strong> help users follow what is happening during checkout."
           },
           "composition": "B",
           "image": "img/product/trio/trio-2-2.webp",
@@ -890,8 +890,8 @@
             "en": "Extend rewards beyond a single purchase"
           },
           "description": {
-            "es": "La billetera, la actividad de recompensas, las notificaciones, las invitaciones y el historial de pagos dan continuidad a la experiencia después de pagar.",
-            "en": "Wallet, reward activity, notifications, referrals, and payment history support continued use after checkout."
+            "es": "La <strong>billetera, la actividad de recompensas, las notificaciones, las invitaciones y el historial de pagos</strong> dan continuidad a la experiencia después de pagar.",
+            "en": "<strong>Wallet, reward activity, notifications, referrals, and payment history</strong> support continued use after checkout."
           },
           "composition": "D",
           "image": "img/product/trio/trio-3.webp",
@@ -906,8 +906,8 @@
             "en": "Guide first-time users and invite others"
           },
           "description": {
-            "es": "El onboarding presenta Trio y guía los primeros pasos. Las opciones para compartir e invitar permiten extender la experiencia a otras personas.",
-            "en": "Onboarding introduces Trio and guides users through their first steps. Sharing and invitation features help extend the experience to others."
+            "es": "El <strong>onboarding</strong> presenta Trio y guía los primeros pasos. Las opciones para <strong>compartir e invitar</strong> permiten extender la experiencia a otras personas.",
+            "en": "<strong>Onboarding</strong> introduces Trio and guides users through their first steps. <strong>Sharing and invitation features</strong> help extend the experience to others."
           },
           "image": "img/product/trio/trio-4.webp"
         }
@@ -1103,7 +1103,7 @@
         "es": "Portfolio Content & Publishing Workspace",
         "en": "Portfolio Content & Publishing Workspace"
       },
-      "enabled": false,
+      "enabled": true,
       "year": "2026",
       "URLFigma": "",
       "secondaryLogo": "",
@@ -1113,8 +1113,8 @@
         "en": ""
       },
       "introduction": {
-        "es": "",
-        "en": "I designed and developed a desktop workspace to manage the content, assets, and publishing flow of my portfolio. It replaces scattered file edits with a visual system for organizing projects, preparing images, updating bilingual content, and publishing changes from one place."
+        "es": "Diseñé y desarrollé una <strong>herramienta de escritorio</strong> para gestionar el contenido, los assets y la publicación de mi portfolio. Reemplaza ediciones dispersas de archivos por un sistema visual para <strong>ordenar proyectos, preparar imágenes, actualizar contenido bilingüe y publicar cambios</strong> desde un mismo lugar.",
+        "en": "I designed and developed a <strong>desktop workspace</strong> to manage the content, assets, and publishing flow of my portfolio. It replaces scattered file edits with a visual system for <strong>organizing projects, preparing images, updating bilingual content, and publishing changes</strong> from one place."
       },
       "scope": {
         "es": "Definición de producto, diseño UX/UI, modelo de contenidos, gestión de assets, conversión a WebP y flujo de publicación.",
@@ -1122,19 +1122,19 @@
       },
       "timeline": {
         "es": "1 mes",
-        "en": "1 months"
+        "en": "1 month"
       },
       "challenge": {
-        "es": "Updating the portfolio involved moving between project data, image files, formats, and site structure. The process was fragmented, repetitive, and difficult to review before publishing.",
-        "en": ""
+        "es": "Actualizar el portfolio implicaba alternar entre datos de proyecto, archivos de imagen, formatos y estructura del sitio. El proceso era <strong>fragmentado, repetitivo y difícil de revisar</strong> antes de publicar.",
+        "en": "Updating the portfolio involved moving between project data, image files, formats, and site structure. The process was <strong>fragmented, repetitive, and difficult to review</strong> before publishing."
       },
       "designQuestion": {
-        "es": "How might I manage a growing portfolio without editing source files and preparing assets manually with every update?",
-        "en": ""
+        "es": "¿Cómo gestionar un portfolio en crecimiento sin editar archivos fuente ni preparar assets manualmente en cada actualización?",
+        "en": "How might I manage a growing portfolio without editing source files and preparing assets manually with every update?"
       },
       "productDirection": {
-        "es": "I treated the portfolio as a structured collection of projects, assets, and reusable content blocks instead of a set of individual pages. The interface combines visual organization on the left with contextual editing on the right, keeping the work focused on the selected project.",
-        "en": ""
+        "es": "Planteé el portfolio como una <strong>colección estructurada de proyectos, assets y bloques de contenido reutilizables</strong>, en lugar de un conjunto de páginas aisladas. La interfaz combina <strong>organización visual y edición contextual</strong>, manteniendo el foco en el proyecto seleccionado.",
+        "en": "I treated the portfolio as a <strong>structured collection of projects, assets, and reusable content blocks</strong> instead of a set of individual pages. The interface combines <strong>visual organization with contextual editing</strong>, keeping the work focused on the selected project."
       },
       "decisionsIntro": {
         "es": "",
@@ -1150,8 +1150,8 @@
         "en": ""
       },
       "outcome": {
-        "es": "",
-        "en": "The result is a focused workspace that centralizes portfolio maintenance into one visual flow: organize projects, update content, prepare assets, and publish changes."
+        "es": "El resultado es un <strong>workspace enfocado</strong> que reúne el mantenimiento del portfolio en un flujo visual: <strong>organizar proyectos, actualizar contenido, preparar assets y publicar cambios</strong>.",
+        "en": "The result is a <strong>focused workspace</strong> that centralizes portfolio maintenance into one visual flow: <strong>organize projects, update content, prepare assets, and publish changes</strong>."
       },
       "projectName": "Portfolio Editor",
       "alt": "Portfolio Editor",
@@ -1162,39 +1162,51 @@
       "decisions": [
         {
           "title": {
-            "es": "",
+            "es": "Organizar proyectos como colecciones visuales",
             "en": "Organize projects as visual collections"
           },
           "description": {
-            "es": "",
-            "en": "Projects are grouped into Brand Collection, Featured Projects, and Product Design. Reorderable tiles make the portfolio structure visible and easy to maintain."
+            "es": "Los proyectos se agrupan en Brand Collection, Featured Projects y Product Design. Los <strong>tiles reordenables</strong> vuelven visible la estructura del portfolio y <strong>facilitan su mantenimiento</strong>.",
+            "en": "Projects are grouped into Brand Collection, Featured Projects, and Product Design. <strong>Reorderable tiles</strong> make the portfolio structure visible and <strong>easy to maintain</strong>."
           },
-          "image": ""
+          "image": "img/product/editor/editor-1.webp"
         },
         {
           "title": {
-            "es": "",
+            "es": "Editar contenido en contexto",
             "en": "Edit content in context"
           },
           "description": {
-            "es": "",
-            "en": "A contextual inspector centralizes project metadata, bilingual copy, logos, images, backgrounds, and layout settings. This avoids switching between multiple source files to update a single project."
+            "es": "Un <strong>inspector contextual</strong> centraliza metadatos, contenido bilingüe, logos, imágenes, fondos y ajustes de layout. Esto evita <strong>alternar entre múltiples archivos fuente</strong> para actualizar un solo proyecto.",
+            "en": "A <strong>contextual inspector</strong> centralizes project metadata, bilingual copy, logos, images, backgrounds, and layout settings. This avoids <strong>switching between multiple source files</strong> to update a single project."
           },
-          "image": ""
+          "image": "img/product/editor/editor-2.webp"
         },
         {
           "title": {
-            "es": "",
+            "es": "Preparar assets antes de publicar",
             "en": "Prepare assets before publishing"
           },
           "description": {
-            "es": "",
-            "en": "Built-in WebP conversion surfaces pending images, file sizes, and processing status. Folder connection, save-state feedback, and publishing controls keep content changes tied to the portfolio source."
+            "es": "La <strong>conversión integrada a WebP</strong> muestra imágenes pendientes, peso de archivo y estado de procesamiento. La conexión con la carpeta, el <strong>estado de guardado y los controles de publicación</strong> mantienen los cambios vinculados al sitio.",
+            "en": "<strong>Built-in WebP conversion</strong> surfaces pending images, file sizes, and processing status. Folder connection, <strong>save-state feedback, and publishing controls</strong> keep content changes tied to the portfolio source."
           },
-          "image": ""
+          "image": "img/product/editor/editor-3.webp"
+        },
+        {
+          "title": {
+            "es": "Centralizar configuraciones compartidas",
+            "en": "Centralize shared settings"
+          },
+          "description": {
+            "es": "Un <strong>área de configuración general</strong> reúne recursos de marca, navegación, enlaces de contacto, CV y textos bilingües. Esto mantiene <strong>consistente el contenido compartido del sitio</strong> sin editar cada página por separado.",
+            "en": "A <strong>dedicated general settings area</strong> brings brand assets, navigation, contact links, CV files, and bilingual copy into one place. This keeps <strong>shared site content consistent</strong> without editing individual pages separately."
+          },
+          "image": "img/product/editor/editor-4.webp"
         }
       ],
-      "clientLogoSize": 50
+      "clientLogoSize": 50,
+      "heroImage": "img/product/editor/editor-hero-1.webp"
     }
   ],
   "tiles": [],

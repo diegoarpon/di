@@ -2212,6 +2212,10 @@ footer>div {
   align-items: start;
 }
 
+.cs-snapshot-grid--no-link {
+  grid-template-columns: 2fr 1fr;
+}
+
 .cs-snapshot-col {
   min-width: 0;
 }
@@ -2750,7 +2754,7 @@ footer>div {
   }
 
   .project-title-group {
-    width: 50%;
+    width: 75%;
 
   }
 }
@@ -3042,6 +3046,20 @@ footer>div {
 @media (max-width: 767px) {
   .cs-be-layout {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cs-vl-list {
+    margin-top: 0;
+    gap: 1rem;
+  }
+
+  .cs-vl-number {
+    min-width: 2rem;
+  }
+
+  .project-client-logo {
+    display: none;
   }
 
   .cs-be-images {
