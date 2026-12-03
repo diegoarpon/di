@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   window.switchLanguage(currentLang);
   window.switchTheme(currentTheme);
 
-  // Aplicar recursos de general.json (favicon, color primario, logo)
+  // Aplicar recursos de general.json (favicon, color primario)
   const res = window.__generalResources;
   if (res) {
     if (res.favicon) {
@@ -84,11 +84,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (res.primaryColor) {
       document.documentElement.style.setProperty('--main-color', res.primaryColor);
       document.querySelector('meta[name="theme-color"]').content = res.primaryColor;
-    }
-    if (res.logo) {
-      document.querySelectorAll('#logo-sidebar, #logo-mobile').forEach(img => {
-        if (img) img.src = res.logo;
-      });
     }
   }
 
@@ -120,8 +115,14 @@ window.switchTheme = function (theme) {
       : (clientLogo.dataset.invertLogo === '1' ? 'brightness(0)' : '');
   }
 
-  document.querySelectorAll('img[src*="logo-estudio-d"]').forEach(img => {
-    img.src = isDark ? 'img/logo-estudio-d-dark-alt.svg' : 'img/logo-estudio-d-alt.svg';
+  document.querySelectorAll('#logo-sidebar, #logo-mobile').forEach(img => {
+    if (!img) return;
+    const res = window.__generalResources;
+    if (res?.logo) {
+      img.src = isDark && res.logoDark ? res.logoDark : res.logo;
+    } else {
+      img.src = isDark ? 'img/logo-estudio-d-dark-alt.svg' : 'img/logo-estudio-d-alt.svg';
+    }
   });
 
   const lightImg = document.querySelector('#theme-light img');
@@ -311,12 +312,6 @@ function showContent(category, isInitial, skipUrlUpdate) {
       if (grid && !grid.hasChildNodes()) {
         renderBrandCollectionGrid(brandCollectionItems);
         requestAnimationFrame(() => addCol4Panels());
-      }
-    } else if (category === "product-design" && typeof brandPdItems !== "undefined" && brandPdItems.length) {
-      const grid = document.getElementById("product-design-grid");
-      if (grid && !grid.hasChildNodes()) {
-        renderProductDesignGrid(brandPdItems);
-        if (typeof window.initGsapHovers === "function") window.initGsapHovers();
       }
     }
     contentArea.scrollTop = 0;

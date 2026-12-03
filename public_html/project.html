@@ -279,7 +279,7 @@
     const _footerCategory = _footerCategories[Math.floor(Math.random() * _footerCategories.length)];
 
     window._onSwitchLanguage = function (lang) {
-      loadProject();
+      loadProject(true);
       updateFooter(_footerCategory, true);
     };
 
@@ -306,7 +306,7 @@
         : (clientLogo.dataset.invertLogo === '1' ? 'brightness(0)' : '');
     }
 
-    function loadProject() {
+    function loadProject(noFade) {
       if (!projectId) { window.location.href = "index.html?tab=featured-projects"; return; }
 
       // Fetch both featured-projects and product-design JSON with no-cache
@@ -328,7 +328,7 @@
         if (!project) { window.location.href = "index.html?tab=featured-projects"; return; }
 
         // Fade suave: ocultar contenido hasta que esté listo
-        document.querySelector('.content-area').classList.add('fading');
+        if (!noFade) document.querySelector('.content-area').classList.add('fading');
 
         // Update sidebar active tab based on project section
         const sidebarTabMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
@@ -599,17 +599,19 @@
             const beImagesHtml = beImages.map(img => {
               const src = typeof img === 'string' ? img : (img && img.src) || '';
               const span = typeof img === 'string' ? 6 : (img && img.span) || 6;
-              return `<div class="cs-be-tile be-span-${span}"><div class="guide-h-double-100" aria-hidden="true"></div><div class="guide-v-double-100" aria-hidden="true"></div><img src="${src}" alt="${currentLang === 'es' ? 'Trabajo de marca' : 'Brand work'}" class="cs-be-image" /></div>`;
+              return `<div class="cs-be-tile be-span-${span}"><div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${src}" alt="${currentLang === 'es' ? 'Trabajo de marca' : 'Brand work'}" class="cs-be-image" /></div>`;
             }).join('');
             let beSection = '';
             if (beText || beImages.length) {
               beSection = `
         <!-- Brand work -->
-        <div class="cs-section ps-2">
+        <div class="cs-section ps-2 cs-section--full">
           <div class="cs-section-marker cs-marker--filled"></div>
           <h2 class="cs-heading--section">${get("brandExtensionTitle", currentLang === 'es' ? 'Trabajo de marca' : 'Brand work')}</h2>
-          ${beText ? `<p class="cs-body--lead">${beText}</p>` : ''}
-          ${beImages.length ? `<div class="cs-be-images">${beImagesHtml}</div>` : ''}
+          <div class="cs-be-layout">
+            ${beText ? `<p class="cs-body--lead">${beText}</p>` : ''}
+            ${beImages.length ? `<div class="cs-be-images">${beImagesHtml}</div>` : ''}
+          </div>
         </div>
         `;
             }

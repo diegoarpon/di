@@ -69,34 +69,55 @@ let brandCollectionItems = [];
 let featuredProjectsItems = [];
 let brandPdItems = [];
 
-Promise.all([
+Promise.allSettled([
     fetch("brand-collection.json").then(r => r.json()),
     fetch("featured-projects.json").then(r => r.json()),
     fetch("product-design.json").then(r => r.json())
-]).then(([creationData, devData, pdData]) => {
-    const sorted = [...creationData.tiles].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-    brandCollectionItems = buildBrandCollectionItems(sorted);
-    if (document.getElementById("brand-collection-grid")) {
-        renderBrandCollectionGrid(brandCollectionItems);
-        requestAnimationFrame(() => addCol4Panels());
+]).then(([creationResult, devResult, pdResult]) => {
+    const errorMsg = '<p style="padding:2rem;opacity:0.5">Error al cargar los proyectos. Recargá la página.</p>';
+
+    if (creationResult.status === 'fulfilled') {
+        const sorted = [...creationResult.value.tiles].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        brandCollectionItems = buildBrandCollectionItems(sorted);
+        if (document.getElementById("brand-collection-grid")) {
+            renderBrandCollectionGrid(brandCollectionItems);
+            requestAnimationFrame(() => addCol4Panels());
+        }
+    } else {
+        console.error("Error loading brand-collection.json:", creationResult.reason);
+        const el = document.getElementById('brand-collection-grid');
+        if (el) el.innerHTML = errorMsg;
     }
-    if (document.getElementById("featured-projects-grid") && devData.featuredProjects) {
-        const sortedDev = [...devData.featuredProjects].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-        featuredProjectsItems = buildBrandCollectionItems(sortedDev.map(e => ({ ...e, showLabel: true })));
-        renderBrandCollectionGrid(featuredProjectsItems, "featured-projects-grid");
-        if (typeof window.initGsapHovers === "function") window.initGsapHovers();
+
+    if (devResult.status === 'fulfilled') {
+        const devData = devResult.value;
+        if (document.getElementById("featured-projects-grid") && devData.featuredProjects) {
+            const sortedDev = [...devData.featuredProjects].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            featuredProjectsItems = buildBrandCollectionItems(sortedDev.map(e => ({ ...e, showLabel: true })));
+            renderBrandCollectionGrid(featuredProjectsItems, "featured-projects-grid");
+            if (typeof window.initGsapHovers === "function") window.initGsapHovers();
+        }
+    } else {
+        console.error("Error loading featured-projects.json:", devResult.reason);
+        const el = document.getElementById('featured-projects-grid');
+        if (el) el.innerHTML = errorMsg;
     }
-    if (document.getElementById("product-design-grid") && pdData.productDesign) {
-        brandPdItems = [...pdData.productDesign].filter(item => item.enabled !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-        // renderProductDesignGrid will be called from main.js after it loads
+
+    if (pdResult.status === 'fulfilled') {
+        const pdData = pdResult.value;
+        if (pdData.productDesign) {
+            brandPdItems = [...pdData.productDesign].filter(item => item.enabled !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            if (document.getElementById("product-design-grid")) {
+                renderProductDesignGrid(brandPdItems);
+                if (typeof window.initGsapHovers === "function") window.initGsapHovers();
+            }
+        }
+    } else {
+        console.error("Error loading product-design.json:", pdResult.reason);
+        const el = document.getElementById('product-design-grid');
+        if (el) el.innerHTML = errorMsg;
     }
+
     if (typeof window.initGsapHovers === "function") window.initGsapHovers();
-    if (typeof window.signalDataReady === "function") window.signalDataReady();
-}).catch(err => {
-    console.error("Error loading project data:", err);
-    ['brand-collection-grid', 'featured-projects-grid', 'product-design-grid'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = '<p style="padding:2rem;opacity:0.5">Error al cargar los proyectos. Recargá la página.</p>';
-    });
     if (typeof window.signalDataReady === "function") window.signalDataReady();
 });

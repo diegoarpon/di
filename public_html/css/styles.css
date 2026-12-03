@@ -617,6 +617,7 @@ body {
 .tile-text-image {
   height: 1.25rem !important;
   width: auto !important;
+  border-radius: 0 !important;
 }
 
 [data-theme="dark"] .tile-text-image {
@@ -2981,12 +2982,27 @@ footer>div {
   }
 }
 
+.cs-case-study .cs-section--full {
+  max-width: none;
+  width: 100%;
+}
+
+.cs-be-layout {
+  display: grid;
+  grid-template-columns: 2fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.cs-be-layout .cs-body--lead {
+  margin-bottom: 0;
+}
+
 /* Brand extension images en formato tile (página de proyecto): cada una ocupa la mitad del ancho, sin borde, con guías */
 .cs-be-images {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 1.5rem;
-  margin: 2rem 0;
 }
 
 .cs-be-tile {
@@ -3024,6 +3040,10 @@ footer>div {
 }
 
 @media (max-width: 767px) {
+  .cs-be-layout {
+    grid-template-columns: 1fr;
+  }
+
   .cs-be-images {
     grid-template-columns: 1fr;
     gap: 1rem;

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://estudiod.site/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=eg</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=eg" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=meta</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=meta" />
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=nestseekers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=nestseekers" />
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=insolito</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=insolito" />
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=virtualmind</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=virtualmind" />
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=lapanaderi</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=lapanaderi" />
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=formstream</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=formstream" />
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=quikforms-app</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=quikforms-app" />
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=quikforms-manager</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=quikforms-manager" />
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=trio-rewards</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=trio-rewards" />
@@ -101,20 +101,11 @@
   </url>
   <url>
     <loc>https://estudiod.site/project.html?p=portfolio-editor</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/project.html?p=portfolio-editor" />
     <xhtml:link rel="alternate" hreflang="en" href="https://estudiod.site/project.html?p=portfolio-editor" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://estudiod.site/project.html?p=portfolio-editor" />
-  </url>
-  <url>
-    <loc>https://estudiod.site/reorder-tool.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://estudiod.site/reorder-tool.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://estudiod.site/reorder-tool.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://estudiod.site/reorder-tool.html" />
   </url>
 </urlset>

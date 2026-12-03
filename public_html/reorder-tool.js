@@ -1163,11 +1163,10 @@ function makeHlWrap(getValue, setValue, rows, placeholder, taClass) {
       .replace(/\x00L/g, '&lt;').replace(/\x00G/g, '&gt;') + '\n';
     back.scrollTop = ta.scrollTop;
   }
-  ta.addEventListener('input', () => { setValue(ta.value); markDirty(); syncBack(); autoResize(); });
+  ta.addEventListener('input', () => { setValue(ta.value); markDirty(); syncBack(); });
   ta.addEventListener('scroll', () => { back.scrollTop = ta.scrollTop; });
   syncBack();
-  function autoResize() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
-  requestAnimationFrame(autoResize);
+  requestAnimationFrame(syncBack);
   const hlWrap = document.createElement('div');
   hlWrap.className = 'hl-wrap';
   hlWrap.appendChild(back);

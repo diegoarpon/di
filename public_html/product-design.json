@@ -13,8 +13,8 @@
         "en": "Enterprise Form Experience Platform"
       },
       "introduction": {
-        "es": "FormStream ayuda a los equipos a completar formularios complejos con navegación guiada, estados de campo claros y menos carga repetida de datos.",
-        "en": "FormStream improves the form experience for enterprise staff by making complex workflows easier to complete through guided navigation, clear field states, and less repetitive data entry."
+        "es": "FormStream ayuda a los equipos a completar formularios complejos con navegación guiada, <strong>estados de campo claros</strong> y menos carga repetida de datos.",
+        "en": "FormStream improves the form experience for enterprise staff by making complex workflows easier to complete through <strong>guided navigation</strong>, clear field states, and less repetitive data entry."
       },
       "snapshotTitle": {
         "es": "Resumen del proyecto",
@@ -25,8 +25,8 @@
         "en": "Challenge"
       },
       "challenge": {
-        "es": "Los formularios empresariales pueden tener varias secciones, campos obligatorios y reglas de validación, y exigir que se carguen los mismos datos más de una vez. El desafío era facilitar el recorrido y ayudar a los equipos a entender qué requería atención y cuánto faltaba para terminar.",
-        "en": "Enterprise forms can involve multiple sections, required information, validation rules, and repeated data entry. The challenge was to make these workflows easier to navigate while helping staff understand what needs attention and how much work remains."
+        "es": "Los formularios empresariales pueden tener <strong>varias secciones</strong>, campos obligatorios y reglas de validación, y exigir que se carguen los mismos datos más de una vez. El desafío era facilitar el recorrido y ayudar a los equipos a entender qué requería atención y <strong>cuánto faltaba para terminar</strong>.",
+        "en": "Enterprise forms can involve <strong>multiple sections</strong>, required information, validation rules, and repeated data entry. The challenge was to make these workflows easier to navigate while helping staff understand what needs attention and <strong>how much work remains</strong>."
       },
       "designQuestion": {
         "es": "¿Cómo podemos guiar a los equipos al completar formularios complejos y mostrar con claridad qué datos son obligatorios, cuánto avanzaron y cuál es el siguiente paso?",
@@ -41,8 +41,8 @@
         "en": "Product Direction"
       },
       "productDirection": {
-        "es": "El diseño se organizó en torno a tres necesidades: recorrer formularios extensos, entender el estado de cada campo y avanzar sin volver a cargar los mismos datos.",
-        "en": "Structure form completion around three connected needs: navigate a long form, understand each field's state, and keep moving without repeating data unnecessarily."
+        "es": "El diseño se organizó en torno a tres necesidades: <strong>recorrer formularios extensos</strong>, entender el estado de cada campo y avanzar sin volver a cargar los mismos datos.",
+        "en": "Structure form completion around three connected needs: <strong>navigate a long form</strong>, understand each field's state, and keep moving without repeating data unnecessarily."
       },
       "decisionsTitle": {
         "es": "Decisiones de diseño",
@@ -94,16 +94,16 @@
         "en": "Delivery"
       },
       "delivery": {
-        "es": "Definí el producto y sus flujos, diseñé la experiencia y la interfaz, y llevé el diseño a la implementación frontend junto con los equipos de QA y desarrollo.",
-        "en": "I defined the product and its flows, designed the UX and UI, and carried the work through front-end implementation alongside QA and development."
+        "es": "<strong>Definí el producto</strong> y sus flujos, diseñé la experiencia y la interfaz, y llevé el diseño a la <strong>implementación frontend</strong> junto con los equipos de QA y desarrollo.",
+        "en": "<strong>I defined the product</strong> and its flows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> alongside QA and development."
       },
       "outcomeTitle": {
         "es": "Resultado",
         "en": "Outcome"
       },
       "outcome": {
-        "es": "FormStream llegó a fase beta con un flujo guiado que integra navegación por secciones, orientación en cada campo, autocompletado, gestión de paquetes y seguimiento del avance.",
-        "en": "The project delivered a guided form experience combining section navigation, field-level guidance, auto-fill, package management, and progress tracking. The design reached beta."
+        "es": "FormStream llegó a fase beta con un <strong>flujo guiado</strong> que integra navegación por secciones, orientación en cada campo, autocompletado, gestión de paquetes y seguimiento del avance.",
+        "en": "The project delivered a <strong>guided form experience</strong> combining section navigation, field-level guidance, auto-fill, package management, and progress tracking. The design reached beta."
       },
       "team": "Product Designer / UX-UI Designer",
       "teamMembers": "1 QA + 1 Dev",
@@ -151,8 +151,8 @@
       "clientLogo": "img/product/logos/qu-logo.svg",
       "clientInvertLogo": false,
       "brandExtension": {
-        "es": "",
-        "en": "I created the FormStream identity as a distinct product brand within the Quik! ecosystem. The work began by defining a name and visual direction that could stand on its own while remaining recognizably connected to Quik!. <br><br> The logo carries over the angular geometry, strong italic letterforms, and high-contrast character of the existing brand. Its structure creates a direct relationship between both products without treating FormStream as a secondary label."
+        "es": "Creé la identidad de FormStream como una marca de producto diferenciada dentro del ecosistema Quik!. El trabajo comenzó definiendo un <strong>nombre y una dirección visual</strong> capaces de sostenerse por sí mismos, manteniendo a la vez una conexión reconocible con Quik!.  <br><br>  El logo retoma la <strong>geometría angular</strong>, las letras itálicas contundentes y el alto contraste de la marca existente. Su estructura establece una relación directa entre ambos productos sin tratar a FormStream como una etiqueta secundaria.",
+        "en": "I created the FormStream identity as a distinct product brand within the Quik! ecosystem. The work began by defining a <strong>name and visual direction</strong> that could stand on its own while remaining recognizably connected to Quik!. <br><br> The logo carries over the <strong>angular geometry</strong>, strong italic letterforms, and high-contrast character of the existing brand. Its structure creates a direct relationship between both products without treating FormStream as a secondary label."
       },
       "brandExtensionImages": [
         {
@@ -197,8 +197,8 @@
       },
       "heroImage": "img/product/quikforms-app/hero-2.webp",
       "challenge": {
-        "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una experiencia unificada que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
-        "en": "As the platform grew, onboarding, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a unified experience that could support those needs while staying clear and scalable."
+        "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una <strong>experiencia unificada</strong> que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
+        "en": "As the platform grew, <strong>onboarding</strong>, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a <strong>unified experience</strong> that could support those needs while staying clear and scalable."
       },
       "objectives": [
         {
@@ -333,8 +333,8 @@
         }
       ],
       "outcome": {
-        "es": "El proyecto dio lugar a una plataforma centralizada y modular para gestionar clientes, formularios, integraciones y cuentas.",
-        "en": "The project delivered a centralized, modular platform for client workflows, forms, integrations, and account operations."
+        "es": "El proyecto dio lugar a una <strong>plataforma centralizada y modular</strong> para gestionar clientes, formularios, integraciones y cuentas.",
+        "en": "The project delivered a <strong>centralized, modular platform</strong> for client workflows, forms, integrations, and account operations."
       },
       "nextProject": {
         "slug": "quikforms-manager",
@@ -392,8 +392,8 @@
         "en": "Product Direction"
       },
       "productDirection": {
-        "es": "Conectar el alta de usuarios, la configuración de cuentas y la gestión de formularios dentro de una estructura de producto consistente.",
-        "en": "Connect onboarding, account setup, and form-related operations within a consistent product structure."
+        "es": "Conectar el <strong>alta de usuarios</strong>, la configuración de cuentas y la gestión de formularios dentro de una <strong>estructura de producto consistente</strong>.",
+        "en": "Connect <strong>onboarding</strong>, account setup, and form-related operations within a <strong>consistent product structure</strong>."
       },
       "decisionsTitle": {
         "es": "Decisiones de diseño",
@@ -404,15 +404,15 @@
         "en": "Delivery"
       },
       "delivery": {
-        "es": "Definí la estructura del producto y los flujos de usuario, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la implementación frontend en colaboración con distintas áreas.",
-        "en": "I defined the product structure and user flows, designed the UX and UI, and carried the work through front-end implementation with cross-functional collaborators."
+        "es": "<strong>Definí la estructura del producto</strong> y los flujos de usuario, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la <strong>implementación frontend</strong> en colaboración con distintas áreas.",
+        "en": "<strong>I defined the product structure</strong> and user flows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> with cross-functional collaborators."
       },
       "outcomeTitle": {
         "es": "Resultado",
         "en": "Outcome"
       },
       "introduction": {
-        "es": "QuikForms App reúne procesos vinculados a clientes, formularios digitales, integraciones y tareas operativas en una plataforma empresarial centralizada.",
+        "es": "QuikForms App reúne procesos vinculados a clientes, formularios digitales, integraciones y tareas operativas en una <strong>plataforma empresarial centralizada</strong>.",
         "en": ""
       },
       "decisionsIntro": {
@@ -420,8 +420,8 @@
         "en": ""
       },
       "visualLanguage": {
-        "es": "El sistema visual extiende el ecosistema Quik! mediante un lenguaje de interfaz limpio y orientado a entornos empresariales, construido alrededor de la usabilidad y la claridad de la información. <br><br>El resultado es una plataforma diseñada para sentirse estructurada, confiable y accesible, aun frente a la complejidad de los flujos involucrados.",
-        "en": "The visual system extends the Quik! ecosystem through a clean enterprise-focused interface language built around usability and information clarity.<br><br>The result is a platform designed to feel structured, reliable and approachable despite the complexity of the workflows involved.",
+        "es": "El sistema visual extiende el ecosistema Quik! mediante un <strong>lenguaje de interfaz limpio</strong> y orientado a entornos empresariales, construido alrededor de la usabilidad y la claridad de la información. <br><br>El resultado es una plataforma diseñada para sentirse <strong>estructurada, confiable y accesible</strong>, aun frente a la complejidad de los flujos involucrados.",
+        "en": "The visual system extends the Quik! ecosystem through a <strong>clean enterprise-focused interface language</strong> built around usability and information clarity.<br><br>The result is a platform designed to feel <strong>structured, reliable and approachable</strong> despite the complexity of the workflows involved.",
         "bullets": [
           {
             "es": "Uso contenido y funcional del color",
@@ -448,14 +448,14 @@
             "en": "Lightweight interaction feedback"
           },
           {
-            "es": "1. Patrones operativos consistentes",
+            "es": "Patrones operativos consistentes",
             "en": "Consistent operational patterns"
           }
         ]
       },
       "brandExtension": {
-        "es": "A partir de la identidad existente de Quik!, formalicé el nombre Forms App y apliqué la identidad en la app.",
-        "en": "Building on Quik!’s established identity, I formalized the Forms App name, and applied the identity across the app."
+        "es": "A partir de la identidad existente de Quik!, <strong>formalicé el nombre</strong> Forms App y apliqué la identidad en la app.",
+        "en": "Building on Quik!’s established identity, <strong>I formalized the Forms App name</strong>, and applied the identity across the app."
       },
       "clientLogo": "img/product/logos/qu-logo.svg",
       "brandExtensionImages": [
@@ -498,8 +498,8 @@
       },
       "heroImage": "img/product/quikforms-manager/qfm-hero.webp",
       "challenge": {
-        "es": "Las bibliotecas de formularios tienen que admitir cambios frecuentes que involucran a varios equipos y etapas de aprobación. Quienes las administran necesitan encontrar el formulario correcto, actualizarlo y saber en qué etapa de revisión está cada uno.",
-        "en": "Form libraries need to support frequent changes across teams and approval stages. Administrators need to locate the right form, make updates, and understand where each item stands in the review process."
+        "es": "Las bibliotecas de formularios tienen que admitir <strong>cambios frecuentes</strong> que involucran a varios equipos y etapas de aprobación. Quienes las administran necesitan encontrar el formulario correcto, <strong>actualizarlo</strong> y saber en qué <strong>etapa de revisión</strong> está cada uno.",
+        "en": "Form libraries need to support <strong>frequent changes</strong> across teams and approval stages. Administrators need to locate the right form, make updates, and understand <strong>where each item stands</strong> in the review process."
       },
       "objectives": [
         {
@@ -651,8 +651,8 @@
         }
       ],
       "outcome": {
-        "es": "El proyecto dio lugar a un espacio de administración centralizado para agregar, encontrar, actualizar, aprobar y publicar formularios.",
-        "en": "The project delivered a centralized administration experience for adding, finding, updating, approving, and publishing forms."
+        "es": "El proyecto dio lugar a un <strong>espacio de administración centralizado</strong> para agregar, encontrar, actualizar, aprobar y publicar formularios.",
+        "en": "The project delivered a <strong>centralized administration experience</strong> for adding, finding, updating, approving, and publishing forms."
       },
       "nextProject": {
         "slug": "trio-rewards",
@@ -710,8 +710,8 @@
         "en": "Product Direction"
       },
       "productDirection": {
-        "es": "Organizar la administración de formularios de principio a fin: agregar o encontrar un formulario, actualizarlo, revisar el cambio y avanzar hacia su publicación.",
-        "en": "Organize form administration as a lifecycle: add or find a form, update it, review the change, and move it toward publishing."
+        "es": "Organizar la administración de formularios de principio a fin: <strong>agregar o encontrar</strong> un formulario, actualizarlo, revisar el cambio y avanzar hacia su <strong>publicación</strong>.",
+        "en": "Organize form administration as a lifecycle: <strong>add or find</strong> a form, update it, review the change, and move it toward <strong>publishing</strong>."
       },
       "decisionsTitle": {
         "es": "Decisiones de diseño",
@@ -722,24 +722,24 @@
         "en": "Delivery"
       },
       "delivery": {
-        "es": "Definí la estructura del producto y sus flujos de trabajo, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la implementación frontend en colaboración con distintas áreas.",
-        "en": "I defined the product structure and workflows, designed the UX and UI, and carried the work through front-end implementation with cross-functional collaborators."
+        "es": "<strong>Definí la estructura del producto</strong> y sus flujos de trabajo, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la <strong>implementación frontend</strong> en colaboración con distintas áreas.",
+        "en": "<strong>I defined the product structure</strong> and workflows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> with cross-functional collaborators."
       },
       "outcomeTitle": {
         "es": "Resultado",
         "en": "Outcome"
       },
       "introduction": {
-        "es": "QuikForms Manager App organiza la actualización, revisión, aprobación y publicación de formularios en un espacio de administración compartido.",
-        "en": ""
+        "es": "QuikForms Manager App organiza la <strong>actualización, revisión, aprobación y publicación</strong> de formularios en un espacio de administración compartido.",
+        "en": "QuikForms Manager App organizes <strong>form updates, review, approval, and publishing</strong> in a shared administration workspace."
       },
       "decisionsIntro": {
         "es": "",
         "en": ""
       },
       "visualLanguage": {
-        "es": "El sistema visual combina layouts empresariales claros, un uso contenido del color y una jerarquía funcional.<br><br>El resultado es una plataforma diseñada para sentirse estructurada, confiable y fácil de operar en flujos administrativos complejos.",
-        "en": "The visual system combines clean enterprise layouts with restrained color usage and functional hierarchy.<br><br>The result is a platform designed to feel structured, reliable and easy to operate across complex administrative workflows.",
+        "es": "El sistema visual combina <strong>layouts empresariales claros</strong>, un uso contenido del color y una <strong>jerarquía funcional</strong>.<br><br>El resultado es una plataforma diseñada para sentirse <strong>estructurada, confiable y fácil de operar</strong> en flujos administrativos complejos.",
+        "en": "The visual system combines <strong>clean enterprise layouts</strong> with restrained color usage and <strong>functional hierarchy</strong>.<br><br>The result is a platform designed to feel <strong>structured, reliable and easy to operate</strong> across complex administrative workflows.",
         "bullets": [
           {
             "es": "Alta legibilidad",
@@ -768,8 +768,8 @@
         ]
       },
       "brandExtension": {
-        "es": "A partir de la identidad existente de Quik!, formalicé el nombre Forms Manager, creé su versión abreviada y apliqué la identidad en la app.",
-        "en": "Building on Quik!’s established identity, I formalized the Forms Manager name, created its abbreviated mark, and applied the identity across the app."
+        "es": "A partir de la identidad existente de Quik!, <strong>formalicé el nombre</strong> Forms Manager, creé su <strong>versión abreviada</strong> y apliqué la identidad en la app.",
+        "en": "Building on Quik!’s established identity, <strong>I formalized the Forms Manager name</strong>, created its <strong>abbreviated mark</strong>, and applied the identity across the app."
       },
       "brandExtensionImages": [
         {
@@ -784,7 +784,8 @@
           "src": "img/product/logos/qfm-colors.webp",
           "span": 8
         }
-      ]
+      ],
+      "clientLogo": "img/product/logos/qu-logo.svg"
     },
     {
       "order": 4,
@@ -815,8 +816,8 @@
       },
       "heroImage": "img/product/trio/trio-hero-3.webp",
       "challenge": {
-        "es": "Encontrar un comercio local, hacer una compra y consultar las recompensas pueden ser pasos separados. El desafío era conectar esos momentos en una experiencia móvil que permitiera seguir con claridad el estado del pago y la actividad de las recompensas.",
-        "en": "People may discover a local business, make a purchase, and check their rewards across separate steps. The challenge was to connect these moments in a mobile experience that made the transaction and reward activity easier to follow."
+        "es": "Encontrar un comercio local, hacer una compra y consultar las recompensas pueden ser pasos separados. El desafío era <strong>conectar esos momentos</strong> en una experiencia móvil que permitiera seguir con claridad el <strong>estado del pago</strong> y la actividad de las recompensas.",
+        "en": "People may discover a local business, make a purchase, and check their rewards across separate steps. The challenge was to <strong>connect these moments</strong> in a mobile experience that made the <strong>transaction and reward activity</strong> easier to follow."
       },
       "objectives": [
         {
@@ -962,8 +963,8 @@
         }
       ],
       "outcome": {
-        "es": "El proyecto dio lugar a una experiencia móvil que conecta el descubrimiento de comercios locales, los pagos y las recompensas desde el registro hasta después de la compra, con funciones de pago y gestión de cuenta.",
-        "en": "The project delivered a mobile experience connecting local discovery, payments, and rewards across onboarding, checkout, account, and post-purchase features."
+        "es": "El proyecto dio lugar a una <strong>experiencia móvil</strong> que conecta el descubrimiento de comercios locales, los pagos y las recompensas desde el registro hasta después de la compra, con funciones de pago y gestión de cuenta.",
+        "en": "The project delivered a <strong>mobile experience</strong> connecting local discovery, payments, and rewards across onboarding, checkout, account, and post-purchase features."
       },
       "nextProject": {
         "slug": "formstream",
@@ -1021,8 +1022,8 @@
         "en": "Product Direction"
       },
       "productDirection": {
-        "es": "Conectar el recorrido del cliente desde que encuentra un comercio local hasta que completa la compra y consulta sus recompensas y la actividad de su cuenta.",
-        "en": "Connect the customer journey from finding a local business to completing a purchase and keeping track of rewards and account activity."
+        "es": "Conectar el recorrido del cliente desde que <strong>encuentra un comercio local</strong> hasta que completa la compra y consulta sus <strong>recompensas y la actividad de su cuenta</strong>.",
+        "en": "Connect the customer journey from <strong>finding a local business</strong> to completing a purchase and keeping track of <strong>rewards and account activity</strong>."
       },
       "decisionsTitle": {
         "es": "Decisiones de diseño",
@@ -1033,24 +1034,24 @@
         "en": "Delivery"
       },
       "delivery": {
-        "es": "Definí la experiencia del producto y los flujos de usuario, diseñé la UX y la UI, y llevé el trabajo hasta la implementación frontend en colaboración con distintas áreas.",
-        "en": "I defined the product experience and user flows, designed the UX and UI, and carried the work through front-end implementation with cross-functional collaborators."
+        "es": "<strong>Definí la experiencia del producto</strong> y los flujos de usuario, diseñé la UX y la UI, y llevé el trabajo hasta la <strong>implementación frontend</strong> en colaboración con distintas áreas.",
+        "en": "<strong>I defined the product experience</strong> and user flows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> with cross-functional collaborators."
       },
       "outcomeTitle": {
         "es": "Resultado",
         "en": "Outcome"
       },
       "introduction": {
-        "es": "Trio Rewards reúne la búsqueda de comercios locales, los pagos móviles y las funciones de fidelización en una sola experiencia para clientes.",
-        "en": "Trio Rewards connects local business discovery, mobile payments, and loyalty features in one consumer-facing experience."
+        "es": "Trio Rewards reúne la <strong>búsqueda de comercios locales</strong>, los pagos móviles y las funciones de fidelización en una sola experiencia para clientes.",
+        "en": "Trio Rewards connects <strong>local business discovery</strong>, mobile payments, and loyalty features in one consumer-facing experience."
       },
       "decisionsIntro": {
         "es": "",
         "en": ""
       },
       "visualLanguage": {
-        "es": "El sistema visual fue diseñado para transmitir energía, cercanía y una orientación al consumidor, mientras respalda un ecosistema de recompensas escalable.<br><br>El resultado es una experiencia de producto atractiva y optimizada para interacciones cotidianas recurrentes.",
-        "en": "The visual system was designed to feel energetic, approachable and consumer-oriented while supporting a scalable rewards ecosystem.<br><br>The result is a product experience that feels engaging and optimized for repeated daily interactions.",
+        "es": "El sistema visual fue diseñado para transmitir <strong>energía, cercanía</strong> y una orientación al consumidor, mientras respalda un ecosistema de recompensas escalable.<br><br>El resultado es una experiencia de producto <strong>atractiva</strong> y optimizada para interacciones cotidianas recurrentes.",
+        "en": "The visual system was designed to feel <strong>energetic, approachable and consumer-oriented</strong> while supporting a scalable rewards ecosystem.<br><br>The result is a product experience that feels <strong>engaging</strong> and optimized for repeated daily interactions.",
         "bullets": [
           {
             "es": "Uso vibrante del color",

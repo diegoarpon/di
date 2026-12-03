@@ -7,5 +7,7 @@ Disallow: /schemas/
 Disallow: /test/
 Disallow: /test/admin/
 Disallow: /design-kit/
+Disallow: /reorder-tool.html
+Disallow: /reorder-tool.js
 
 Sitemap: https://estudiod.site/sitemap.xml
