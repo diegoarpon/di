@@ -1272,7 +1272,7 @@ function buildGeneralForm(data) {
   frag.appendChild(row);
 
   // ── Grupo: Footer ──
-  const gFooter = group('Footer');
+  const gFooter = group('Quotes');
   gFooter.classList.add('panel');
 
   const footerFieldsWrap = document.createElement('div');
