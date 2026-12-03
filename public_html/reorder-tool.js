@@ -1416,7 +1416,7 @@ function buildBCForm(item, idx) {
 
   frag.appendChild(group('Logo principal',
     imgPicker(item, 'src', 'Logo src', imgCatalog.productDesign, false, 'Logo principal del tile.'),
-    imgPicker(item, 'darkSrc', 'Logo dark src', imgCatalog.logos, false, 'Versión alternativa del logo para dark mode.'),
+    imgPicker(item, 'darkSrc', 'Logo dark src', imgCatalog.productDesign, false, 'Versión alternativa del logo para dark mode.'),
     textInput(item, 'alt', 'Alt text', '', 'Texto alternativo del logo. Usado por lectores de pantalla.', onChangeRoot),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
     toggle(item, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro. En dark mode se invierte a blanco automáticamente.'),
@@ -1424,7 +1424,7 @@ function buildBCForm(item, idx) {
   ));
 
   frag.appendChild(group('Logo secundario',
-    imgPicker(item, 'multi', 'Multi logo src', imgCatalog.logos, false, 'Segundo logo para tiles con dos marcas.'),
+    imgPicker(item, 'multi', 'Multi logo src', imgCatalog.productDesign, false, 'Segundo logo para tiles con dos marcas.'),
     numberInput(item, 'multiLogoSize', 'Multi logo size (px)', 'Ancho máximo del segundo logo.'),
   ));
 
@@ -1438,7 +1438,7 @@ function buildBCForm(item, idx) {
   labelGroup.className = 'field-group';
   labelGroup.appendChild(sectionTitle('Label (hover overlay)'));
   labelGroup.appendChild(textInput(item.label, 'name', 'Nombre', '', 'Nombre visible en el overlay de hover.'));
-  labelGroup.appendChild(imgPicker(item.label, 'src', 'Logo', imgCatalog.logos, true, 'Logo que aparece en el overlay de hover.'));
+  labelGroup.appendChild(imgPicker(item.label, 'src', 'Logo', imgCatalog.productDesign, true, 'Logo que aparece en el overlay de hover.'));
   labelGroup.appendChild(numberInput(item.label, 'logoSize', 'Logo size', 'Tamaño del logo en el overlay de hover.'));
   labelGroup.appendChild(toggle(item.label, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro.'));
   if (!item.label.es) item.label.es = { industry: '', workType: '' };
