@@ -1299,11 +1299,11 @@ function buildGeneralForm(data) {
       const aLabel = document.createElement('label');
       aLabel.textContent = 'Autor';
       aWrap.appendChild(aLabel);
-      const aTa = document.createElement('textarea');
+      const aTa = document.createElement('input');
+      aTa.type = 'text';
       aTa.className = 'bi-input';
       aTa.value = q && q.author ? q.author : '';
       aTa.placeholder = 'Autor';
-      aTa.rows = 1;
       aTa.addEventListener('input', () => {
         if (!q) return;
         q.author = aTa.value;
