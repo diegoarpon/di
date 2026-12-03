@@ -176,9 +176,11 @@ function updateFooter(category, keepCurrent = false) {
     } while (pool.length > 1 && idx === _lastFooterIndex[category]);
     _lastFooterIndex[category] = idx;
   }
-  const data = pool[_lastFooterIndex[category]][currentLang] || pool[_lastFooterIndex[category]].es;
+  const entry = pool[_lastFooterIndex[category]];
+  const data = entry[currentLang] || entry.es;
   q.textContent = `\u201c${data.quote}\u201d`;
-  const _aDoc = new DOMParser().parseFromString(`\u2014 ${data.author}`, 'text/html');
+  const authorText = entry.author || data.author;
+  const _aDoc = new DOMParser().parseFromString(`\u2014 ${authorText}`, 'text/html');
   a.innerHTML = '';
   [..._aDoc.body.childNodes].forEach(n => a.appendChild(document.importNode(n, true)));
 }

@@ -1293,29 +1293,23 @@ function buildGeneralForm(data) {
       numLabel.textContent = `Entrada ${n}`;
       entry.appendChild(numLabel);
 
-      // Autor (es/en)
+      // Autor (único, no varía por idioma)
       const aWrap = document.createElement('div');
       aWrap.className = 'field';
       const aLabel = document.createElement('label');
       aLabel.textContent = 'Autor';
       aWrap.appendChild(aLabel);
-      const aRow = document.createElement('div');
-      aRow.className = 'bi-row';
-      ['es', 'en'].forEach((lang) => {
-        const ta = document.createElement('textarea');
-        ta.className = 'bi-input';
-        ta.value = (q && q[lang] && q[lang].author) || '';
-        ta.placeholder = lang.toUpperCase();
-        ta.rows = 1;
-        ta.addEventListener('input', () => {
-          if (!q) return;
-          if (!q[lang]) q[lang] = {};
-          q[lang].author = ta.value;
-          markDirty();
-        });
-        aRow.appendChild(ta);
+      const aTa = document.createElement('textarea');
+      aTa.className = 'bi-input';
+      aTa.value = q && q.author ? q.author : '';
+      aTa.placeholder = 'Autor';
+      aTa.rows = 1;
+      aTa.addEventListener('input', () => {
+        if (!q) return;
+        q.author = aTa.value;
+        markDirty();
       });
-      aWrap.appendChild(aRow);
+      aWrap.appendChild(aTa);
       entry.appendChild(aWrap);
 
       // Frase (es/en)
