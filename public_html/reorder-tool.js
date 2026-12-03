@@ -1414,9 +1414,8 @@ function buildBCForm(item, idx) {
     textInput(item, 'bgPosition', 'BG position', 'center', 'Posición CSS del fondo. Ej: center, top, 50% 20%.'),
   ));
 
-  const productLogos = imgCatalog.productDesign.filter(p => p.includes('/product/logos/'));
   frag.appendChild(group('Logo principal',
-    imgPicker(item, 'src', 'Logo src', productLogos, false, 'Logo principal del tile.'),
+    imgPicker(item, 'src', 'Logo src', imgCatalog.productDesign, false, 'Logo principal del tile.'),
     imgPicker(item, 'darkSrc', 'Logo dark src', imgCatalog.logos, false, 'Versión alternativa del logo para dark mode.'),
     textInput(item, 'alt', 'Alt text', '', 'Texto alternativo del logo. Usado por lectores de pantalla.', onChangeRoot),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
