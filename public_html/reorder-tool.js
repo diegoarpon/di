@@ -1278,20 +1278,13 @@ function buildGeneralForm(data) {
   const footerFieldsWrap = document.createElement('div');
   footerFieldsWrap.className = 'field-group__fields field-group__fields--three-col';
 
-  let n = 0;
   ['brand-collection', 'featured-projects', 'product-design'].forEach((cat) => {
     const quotes = texts.footerQuotes[cat] || [];
     quotes.forEach((q) => {
-      n++;
 
       // Entrada: Autor y Frase en el mismo grupo visual
       const entry = document.createElement('div');
       entry.className = 'footer-entry';
-
-      const numLabel = document.createElement('div');
-      numLabel.className = 'footer-entry__num';
-      numLabel.textContent = `Entrada ${n}`;
-      entry.appendChild(numLabel);
 
       // Autor (único, no varía por idioma)
       const aWrap = document.createElement('div');
