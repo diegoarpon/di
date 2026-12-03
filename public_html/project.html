@@ -172,7 +172,7 @@
         </div>
       </div>
 
-      <main id="main-content" class="col content-area px-3 fading">
+      <main id="main-content" class="col content-area fading">
         <div class="project-loader dismiss" id="project-loader">
           <div class="project-loader-spinner">
             <div class="project-loader-dot"></div>
@@ -731,8 +731,6 @@
             const gallery = document.getElementById("project-gallery");
             if (gallery) gallery.parentNode.insertBefore(cs, gallery.nextSibling);
 
-            // Rail line: one segment between each pair of consecutive section markers.
-            // The last segment is dashed only when a Brand work section exists.
             // Espera a que TODO el contenido de la página esté descargado (imágenes, fuentes, CSS, etc.)
             // antes de dibujar el rail, para evitar que quede a mitad de camino cuando el layout
             // aún no se ha estabilizado.
@@ -760,72 +758,57 @@
             (async function positionRailLine() {
               try {
                 const railArea = cs.querySelector('.cs-rail-area');
-              const markers = cs.querySelectorAll('.cs-section-marker');
-              if (!railArea || markers.length < 2) {
-                await waitForPageReady();
-                hideLoader();
-                return;
-              }
+                const markers = cs.querySelectorAll('.cs-section-marker');
+                if (!railArea || markers.length < 2) {
+                  hideLoader();
+                  await waitForPageReady();
+                  return;
+                }
 
-              // Remove any previously drawn segments (e.g. on language switch / re-render).
-              railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
-
-              const positions = Array.from(markers).map(m => {
-                const rect = m.getBoundingClientRect();
-                return rect.top + rect.height / 2;
-              });
-
-              const update = () => {
-                const r = railArea.getBoundingClientRect();
-                // recompute positions on resize (layout may shift)
-                positions.forEach((_, i) => {
-                  const rect = markers[i].getBoundingClientRect();
-                  positions[i] = rect.top + rect.height / 2;
-                });
-
+                // Remove any previously drawn segments (e.g. on language switch / re-render).
                 railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
 
-                const hasBrandExtension = Boolean(beText || beImages.length);
-                for (let i = 0; i < positions.length - 1; i++) {
-                  const seg = document.createElement('div');
-                  seg.className = 'cs-rail-segment' +
-                    (hasBrandExtension && i === positions.length - 2 ? ' cs-rail-segment--dashed' : '');
-                  const start = positions[i] - r.top;
-                  const end = positions[i + 1] - r.top;
-                  seg.style.top = Math.min(start, end) + 'px';
-                  seg.style.height = Math.abs(end - start) + 'px';
-                  railArea.appendChild(seg);
-                }
-              };
-
-              const drawRail = () => {
-                update();
-                // Recalcular en varios momentos para dar tiempo al layout a estabilizarse
-                // (fuentes, imágenes de fondo, contenedores que se muestran, cambios de idioma, etc.)
-                requestAnimationFrame(() => {
-                  update();
-                  setTimeout(update, 300);
-                  setTimeout(update, 800);
+                const positions = Array.from(markers).map(m => {
+                  const rect = m.getBoundingClientRect();
+                  return rect.top + rect.height / 2;
                 });
-              };
 
-              await waitForPageReady();
+                const update = () => {
+                  const r = railArea.getBoundingClientRect();
+                  positions.forEach((_, i) => {
+                    const rect = markers[i].getBoundingClientRect();
+                    positions[i] = rect.top + rect.height / 2;
+                  });
 
-              // Pequeña pausa adicional para asegurar que el layout esté totalmente estable
-              await new Promise(resolve => setTimeout(resolve, 100));
+                  railArea.querySelectorAll('.cs-rail-segment').forEach(s => s.remove());
 
-              drawRail();
-              window.addEventListener('resize', update);
+                  const hasBrandExtension = Boolean(beText || beImages.length);
+                  for (let i = 0; i < positions.length - 1; i++) {
+                    const seg = document.createElement('div');
+                    seg.className = 'cs-rail-segment' +
+                      (hasBrandExtension && i === positions.length - 2 ? ' cs-rail-segment--dashed' : '');
+                    const start = positions[i] - r.top;
+                    const end = positions[i + 1] - r.top;
+                    seg.style.top = Math.min(start, end) + 'px';
+                    seg.style.height = Math.abs(end - start) + 'px';
+                    railArea.appendChild(seg);
+                  }
+                };
 
-              // Ocultar loader y mostrar contenido una vez que el rail esté estabilizado
-              // (después de los 800ms de estabilización final del rail)
-              setTimeout(() => {
+                const ro = new ResizeObserver(() => requestAnimationFrame(update));
+                ro.observe(railArea);
+
+                setTimeout(hideLoader, 500);
+                requestAnimationFrame(update);
+                await waitForPageReady();
+                ro.disconnect();
+                requestAnimationFrame(update);
+                window.addEventListener('resize', update);
+              } catch (err) {
+                console.error('Error dibujando rail:', err);
                 hideLoader();
-              }, 500);
-            } catch (err) {
-              console.error("Error dibujando rail:", err);
-              hideLoader();
-            }}());
+              }
+            }());
           };
         }
 
