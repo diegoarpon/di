@@ -1287,10 +1287,9 @@ function buildGeneralForm(data) {
       // Entrada: Autor y Frase en el mismo grupo visual
       const entry = document.createElement('div');
       entry.className = 'footer-entry';
-      entry.style.cssText = 'grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 12px; background: var(--bg-secondary, #f5f5f5);';
 
       const numLabel = document.createElement('div');
-      numLabel.style.cssText = 'font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);';
+      numLabel.className = 'footer-entry__num';
       numLabel.textContent = `Entrada ${n}`;
       entry.appendChild(numLabel);
 
