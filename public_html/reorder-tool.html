@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Editor — estudio.d</title>
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Fira+Code:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap"
@@ -729,9 +730,11 @@
     }
 
     .field textarea {
-      resize: vertical;
+      resize: none;
       min-height: 64px;
       line-height: 1.5;
+      field-sizing: content;
+      overflow-y: hidden;
     }
 
     .field select,
@@ -1713,6 +1716,10 @@
       flex: 1;
       min-width: 0;
     }
+    .hl-wrap .bi-input {
+      flex: unset;
+      width: 100%;
+    }
 
     #panel-general .field-group__fields--fixed.bi-full {
       grid-template-columns: 1fr;
@@ -1729,6 +1736,45 @@
     padding: 12px;
     margin-bottom: 12px;
   }
+
+    /* ── Syntax highlight en textarea ── */
+    .hl-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .hl-wrap textarea {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      border-color: transparent !important;
+      caret-color: var(--text);
+      color: transparent;
+      width: 100%;
+      resize: none;
+      overflow: hidden;
+    }
+    .hl-back {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      padding: 7px 10px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: hidden;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .hl-back .ht { color: #7ec8e3; }
+    .hl-back .ha { color: #f0a070; }
+    .hl-back .hv { color: #a8d8a8; }
 </style>
 </head>
 

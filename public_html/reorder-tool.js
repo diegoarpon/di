@@ -805,6 +805,16 @@ function textInput(item, key, label, placeholder, hint, changeFn) {
   return field(label, inp, hint);
 }
 
+function textareaInput(item, key, label, placeholder, hint, rows, changeFn) {
+  const hlWrap = makeHlWrap(
+    () => item[key] || '',
+    v => { (changeFn || onChange)(item, key, v); },
+    rows || 3,
+    placeholder
+  );
+  return field(label, hlWrap, hint);
+}
+
 // Dos campos (es / en) que juntos ocupan el ancho de un solo campo.
 // item es ya el objeto { es, en }; cada input escribe su propia clave.
 function timelineBilingualField(timeline, label, hint) {
@@ -1131,6 +1141,40 @@ function group(title, ...children) {
   return wrap;
 }
 
+// ── HL textarea helper ──────────────────────────────────────────────────────
+
+function makeHlWrap(getValue, setValue, rows, placeholder, taClass) {
+  const ta = document.createElement('textarea');
+  if (taClass) ta.className = taClass;
+  ta.value = getValue();
+  ta.rows = rows || 4;
+  if (placeholder) ta.placeholder = placeholder;
+  const back = document.createElement('div');
+  back.className = 'hl-back';
+  function syncBack() {
+    back.innerHTML = ta.value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '\x00L').replace(/>/g, '\x00G')
+      .replace(/\x00L(\/?)([a-zA-Z][a-zA-Z0-9]*)([^\x00]*)\x00G/g, (_, slash, tag, rest) => {
+        const attrs = rest.replace(/([ \t][a-zA-Z][\w-]*)(?:(=)("[^"]*"|'[^']*'|[^\s\x00]*))?/g,
+          (m, name, eq, v) => eq ? `<span class="ha">${name}</span>=<span class="hv">${v}</span>` : `<span class="ha">${name}</span>`);
+        return `<span class="ht">&lt;${slash}${tag}${attrs}&gt;</span>`;
+      })
+      .replace(/\x00L/g, '&lt;').replace(/\x00G/g, '&gt;') + '\n';
+    back.scrollTop = ta.scrollTop;
+  }
+  ta.addEventListener('input', () => { setValue(ta.value); markDirty(); syncBack(); autoResize(); });
+  ta.addEventListener('scroll', () => { back.scrollTop = ta.scrollTop; });
+  syncBack();
+  function autoResize() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
+  requestAnimationFrame(autoResize);
+  const hlWrap = document.createElement('div');
+  hlWrap.className = 'hl-wrap';
+  hlWrap.appendChild(back);
+  hlWrap.appendChild(ta);
+  return hlWrap;
+}
+
 // ── General tab form ────────────────────────────────────────────────────────
 
 function buildGeneralForm(data) {
@@ -1157,11 +1201,21 @@ function buildGeneralForm(data) {
   if (!resources.primaryColor) resources.primaryColor = '#FF7518';
 
   // Helper: campo bilingüe (input) como .field con ES|EN lado a lado
-  function biInput(obj, key, label, hideLangLabels, fullWidth = false) {
+  function biInput(obj, key, label, hideLangLabels, fullWidth = false, hint) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const lbl = document.createElement('label');
     lbl.textContent = label;
+    if (hint) {
+      const help = document.createElement('span');
+      help.className = 'field-help';
+      help.textContent = '?';
+      const tip = document.createElement('span');
+      tip.className = 'tooltip';
+      tip.textContent = hint;
+      help.appendChild(tip);
+      lbl.appendChild(help);
+    }
     wrap.appendChild(lbl);
     const fields = document.createElement('div');
     fields.className = 'field-group__fields--fixed' + (fullWidth ? ' bi-full' : '');
@@ -1186,22 +1240,32 @@ function buildGeneralForm(data) {
   }
 
   // Helper: campo bilingüe (textarea) como .field con ES|EN lado a lado
-  function biTextarea(obj, key, label, rows) {
+  function biTextarea(obj, key, label, rows, hint) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const lbl = document.createElement('label');
     lbl.textContent = label;
+    if (hint) {
+      const help = document.createElement('span');
+      help.className = 'field-help';
+      help.textContent = '?';
+      const tip = document.createElement('span');
+      tip.className = 'tooltip';
+      tip.textContent = hint;
+      help.appendChild(tip);
+      lbl.appendChild(help);
+    }
     wrap.appendChild(lbl);
     const row = document.createElement('div');
     row.className = 'bi-row';
     ['es', 'en'].forEach(lang => {
-      const ta = document.createElement('textarea');
-      ta.className = 'bi-input';
-      ta.value = obj[key]?.[lang] || '';
-      ta.rows = rows || 4;
-      ta.placeholder = lang.toUpperCase();
-      ta.addEventListener('input', () => { obj[key][lang] = ta.value; markDirty(); });
-      row.appendChild(ta);
+      row.appendChild(makeHlWrap(
+        () => obj[key]?.[lang] || '',
+        v => { obj[key][lang] = v; },
+        rows,
+        lang.toUpperCase(),
+        'bi-input'
+      ));
     });
     wrap.appendChild(row);
     return wrap;
@@ -1219,11 +1283,21 @@ function buildGeneralForm(data) {
 
   // ── Grupo 2: Enlaces y CV ──
   // Input único para enlaces (mismo valor en es y en)
-  function linkInput(obj, key, label, placeholder) {
+  function linkInput(obj, key, label, placeholder, hint) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     const lbl = document.createElement('label');
     lbl.textContent = label;
+    if (hint) {
+      const help = document.createElement('span');
+      help.className = 'field-help';
+      help.textContent = '?';
+      const tip = document.createElement('span');
+      tip.className = 'tooltip';
+      tip.textContent = hint;
+      help.appendChild(tip);
+      lbl.appendChild(help);
+    }
     wrap.appendChild(lbl);
     const inp = document.createElement('input');
     inp.type = 'text';
@@ -1240,9 +1314,9 @@ function buildGeneralForm(data) {
   }
 
   const g2 = group('Enlaces y CV',
-    linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp'),
-    linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn'),
-    biInput(texts, 'cv', 'CV', true, true),
+    linkInput(texts, 'whatsapp', 'WhatsApp', 'Enlace WhatsApp', 'URL completa del chat de WhatsApp. Ej: https://wa.me/549...'),
+    linkInput(texts, 'linkedin', 'LinkedIn', 'Enlace LinkedIn', 'URL del perfil de LinkedIn.'),
+    biInput(texts, 'cv', 'CV', true, true, 'Ruta al PDF del CV. Puede variar por idioma (es/en).'),
     { twoCols: 'fixed' },
   );
   g2.classList.add('panel');
@@ -1250,17 +1324,17 @@ function buildGeneralForm(data) {
 
   // ── Grupo 3: Textos principales ──
   const g1 = group('Textos principales',
-    biTextarea(texts, 'intro', 'Intro (página de inicio)', 5),
-    biTextarea(texts, 'featuredProjectsIntro', 'Intro – Featured Projects', 3),
-    biTextarea(texts, 'productDesignIntro', 'Intro – Product Design', 3),
+    biTextarea(texts, 'intro', 'Intro (página de inicio)', 5, 'Texto de presentación que aparece en la página principal, debajo del nombre.'),
+    biTextarea(texts, 'featuredProjectsIntro', 'Intro – Featured Projects', 3, 'Texto introductorio del tab Featured Projects.'),
+    biTextarea(texts, 'productDesignIntro', 'Intro – Product Design', 3, 'Texto introductorio del tab Product Design.'),
   );
   g1.classList.add('panel');
 
   // ── Grupo: Navegación ──
   const gNav = group('Navegación',
-    biInput(texts, 'brandCollection', 'Brand Collection', true),
-    biInput(texts, 'featuredProjects', 'Featured Projects', true),
-    biInput(texts, 'productDesign', 'Product Design', true),
+    biInput(texts, 'brandCollection', 'Brand Collection', true, false, 'Etiqueta del tab Brand Collection en la navegación.'),
+    biInput(texts, 'featuredProjects', 'Featured Projects', true, false, 'Etiqueta del tab Featured Projects en la navegación.'),
+    biInput(texts, 'productDesign', 'Product Design', true, false, 'Etiqueta del tab Product Design en la navegación.'),
   );
   gNav.classList.add('panel');
 
@@ -1314,18 +1388,11 @@ function buildGeneralForm(data) {
       const qRow = document.createElement('div');
       qRow.className = 'bi-row';
       ['es', 'en'].forEach((lang) => {
-        const ta = document.createElement('textarea');
-        ta.className = 'bi-input';
-        ta.value = (q && q[lang] && q[lang].quote) || '';
-        ta.placeholder = lang.toUpperCase();
-        ta.rows = 2;
-        ta.addEventListener('input', () => {
-          if (!q) return;
-          if (!q[lang]) q[lang] = {};
-          q[lang].quote = ta.value;
-          markDirty();
-        });
-        qRow.appendChild(ta);
+        qRow.appendChild(makeHlWrap(
+          () => (q && q[lang] && q[lang].quote) || '',
+          v => { if (!q) return; if (!q[lang]) q[lang] = {}; q[lang].quote = v; },
+          2, lang.toUpperCase(), 'bi-input'
+        ));
       });
       qWrap.appendChild(qRow);
       entry.appendChild(qWrap);
@@ -1415,8 +1482,8 @@ function buildBCForm(item, idx) {
   ));
 
   frag.appendChild(group('Logo principal',
-    imgPicker(item, 'src', 'Logo src', imgCatalog.productDesign, false, 'Logo principal del tile.'),
-    imgPicker(item, 'darkSrc', 'Logo dark src', imgCatalog.productDesign, false, 'Versión alternativa del logo para dark mode.'),
+    imgPicker(item, 'src', 'Logo src', imgCatalog.logos, false, 'Logo principal del tile.'),
+    imgPicker(item, 'darkSrc', 'Logo dark src', imgCatalog.logos, false, 'Versión alternativa del logo para dark mode.'),
     textInput(item, 'alt', 'Alt text', '', 'Texto alternativo del logo. Usado por lectores de pantalla.', onChangeRoot),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
     toggle(item, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro. En dark mode se invierte a blanco automáticamente.'),
@@ -1424,7 +1491,7 @@ function buildBCForm(item, idx) {
   ));
 
   frag.appendChild(group('Logo secundario',
-    imgPicker(item, 'multi', 'Multi logo src', imgCatalog.productDesign, false, 'Segundo logo para tiles con dos marcas.'),
+    imgPicker(item, 'multi', 'Multi logo src', imgCatalog.logos, false, 'Segundo logo para tiles con dos marcas.'),
     numberInput(item, 'multiLogoSize', 'Multi logo size (px)', 'Ancho máximo del segundo logo.'),
   ));
 
@@ -1438,7 +1505,7 @@ function buildBCForm(item, idx) {
   labelGroup.className = 'field-group';
   labelGroup.appendChild(sectionTitle('Label (hover overlay)'));
   labelGroup.appendChild(textInput(item.label, 'name', 'Nombre', '', 'Nombre visible en el overlay de hover.'));
-  labelGroup.appendChild(imgPicker(item.label, 'src', 'Logo', imgCatalog.productDesign, true, 'Logo que aparece en el overlay de hover.'));
+  labelGroup.appendChild(imgPicker(item.label, 'src', 'Logo', imgCatalog.logos, true, 'Logo que aparece en el overlay de hover.'));
   labelGroup.appendChild(numberInput(item.label, 'logoSize', 'Logo size', 'Tamaño del logo en el overlay de hover.'));
   labelGroup.appendChild(toggle(item.label, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro.'));
   if (!item.label.es) item.label.es = { industry: '', workType: '' };
@@ -1458,7 +1525,7 @@ function buildBDForm(item, idx) {
   const frag = document.createDocumentFragment();
   const bgImgs = [...imgCatalog.backgrounds, ...imgCatalog.videos].sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
 
-  frag.appendChild(group('General',
+  frag.appendChild(group('Tile — General',
     textInput(item, 'alt', 'Alt text', '', 'Texto alternativo del logo. Usado por lectores de pantalla.'),
     textInput(item, 'project', 'Project ID', '', 'ID del proyecto. Se usa para navegar a project.html?p=ID.'),
     textInput(item, 'projectName', 'Project name', '', 'Nombre del proyecto. Se muestra en el detalle del proyecto.'),
@@ -1467,16 +1534,9 @@ function buildBDForm(item, idx) {
     { twoCols: true },
   ));
 
-  // Bajada / subtítulo (i18n)
-  if (typeof item.subtitle === 'string') item.subtitle = { es: item.subtitle, en: item.subtitle || '' };
-  if (!item.subtitle) item.subtitle = { es: '', en: '' };
-  frag.appendChild(group('Bajada',
-    textInput(item.subtitle, 'es', 'Español', '', 'Bajada / subtítulo en español. Aparece debajo del nombre del proyecto.'),
-    textInput(item.subtitle, 'en', 'Inglés', '', 'Bajada / subtítulo en inglés. Aparece debajo del nombre del proyecto.'),
-    { twoCols: 'fixed' },
-  ));
+  frag.appendChild(i18nField(item, 'title', 'Tile — Título (tipo de trabajo)'));
 
-  frag.appendChild(group('Tamaño',
+  frag.appendChild(group('Tile — Tamaño',
     (() => {
       const sel = document.createElement('select');
       ['tile-xl', 'tile'].forEach(v => {
@@ -1500,36 +1560,52 @@ function buildBDForm(item, idx) {
     { twoCols: true },
   ));
 
-  frag.appendChild(group('Fondo',
+  frag.appendChild(group('Tile — Fondo',
     imgPicker(item, 'bgImage', 'Background image', bgImgs, false, 'Imagen de fondo del tile.'),
-    textInput(item, 'bgColor', 'BG color', '#000000', 'Color de fondo del tile. Acepta hex, rgb() o var(--variable).'),
-    { twoCols: true },
   ));
 
-  frag.appendChild(group('Logo',
+  frag.appendChild(group('Tile — Logo',
     imgPicker(item, 'src', 'Logo src', imgCatalog.logos, false, 'Logo principal del tile.'),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
     toggle(item, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro.'),
     { twoCols: true },
   ));
 
-  frag.appendChild(i18nField(item, 'title', 'Título (tipo de trabajo)'));
+  // Description
+  if (!item.description) item.description = { es: '', en: '' };
+  frag.appendChild(group('Descripción',
+    (() => {
+      const wrap = document.createElement('div');
+      wrap.className = 'field';
+      const lbl = document.createElement('label');
+      lbl.textContent = 'ES / EN';
+      wrap.appendChild(lbl);
+      const row = document.createElement('div');
+      row.className = 'bi-row';
+      ['es', 'en'].forEach(lang => {
+        row.appendChild(makeHlWrap(
+          () => item.description[lang] || '',
+          v => { item.description[lang] = v; },
+          6, lang.toUpperCase(), 'bi-input'
+        ));
+      });
+      wrap.appendChild(row);
+      return wrap;
+    })(),
+  ));
 
-  // Label
+  // Label — sin campo Nombre (se toma de projectName)
   if (!item.label) item.label = { es: { name: '', industry: '' }, en: { name: '', industry: '' } };
-  const labelFields = [];
-  // Agrupar por campo: Nombre (es/en juntos), luego Industry (es/en juntos)
-  ['name', 'industry'].forEach(fieldKey => {
-    const fieldLabel = fieldKey === 'name' ? 'Nombre' : 'Industry';
-    ['es', 'en'].forEach(lang => {
-      if (!item.label[lang]) item.label[lang] = { name: '', industry: '' };
-      const hint = fieldKey === 'name'
-        ? 'Nombre del proyecto. Aparece en el detalle.'
-        : 'Industria del proyecto. Aparece en el detalle.';
-      labelFields.push(textInput(item.label[lang], fieldKey, fieldLabel + ' (' + lang + ')', '', hint));
-    });
+  ['es', 'en'].forEach(lang => {
+    if (!item.label[lang]) item.label[lang] = { name: '', industry: '' };
+    // Sincronizar name con projectName silenciosamente
+    if (!item.label[lang].name) item.label[lang].name = item.projectName || '';
   });
-  frag.appendChild(group('Label', ...labelFields, { twoCols: 'fixed' }));
+  frag.appendChild(group('Label',
+    textInput(item.label.es, 'industry', 'Industry (es)', '', 'Industria del proyecto en español. Aparece en el detalle.'),
+    textInput(item.label.en, 'industry', 'Industry (en)', '', 'Industry description in English. Appears in the detail.'),
+    { twoCols: 'fixed' },
+  ));
 
   // Gallery editor
   frag.appendChild(buildGalleryEditor(item));
@@ -1544,7 +1620,7 @@ function buildPDForm(item, idx) {
   const projectImgs = imgsForProject(item.project);
   const bgImgs = [...projectImgs, ...imgCatalog.videos].sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop()));
 
-  frag.appendChild(group('General',
+  frag.appendChild(group('tile — General',
     textInput(item, 'alt', 'Alt text', '', 'Texto alternativo del logo. Usado por lectores de pantalla.'),
     textInput(item, 'project', 'Project ID', '', 'ID del proyecto. Se usa para navegar a project.html?p=ID.'),
     textInput(item, 'projectName', 'Project name', '', 'Nombre del proyecto. Se muestra en el detalle del proyecto.'),
@@ -1557,13 +1633,13 @@ function buildPDForm(item, idx) {
   // Bajada / subtítulo (i18n)
   if (typeof item.subtitle === 'string') item.subtitle = { es: item.subtitle, en: item.subtitle || '' };
   if (!item.subtitle) item.subtitle = { es: '', en: '' };
-  frag.appendChild(group('Bajada',
+  frag.appendChild(group('tile — Bajada',
     textInput(item.subtitle, 'es', 'Español', '', 'Bajada / subtítulo en español. Aparece debajo del nombre del proyecto.'),
     textInput(item.subtitle, 'en', 'Inglés', '', 'Bajada / subtítulo en inglés. Aparece debajo del nombre del proyecto.'),
     { twoCols: 'fixed' },
   ));
 
-  frag.appendChild(group('Tamaño',
+  frag.appendChild(group('tile — Tamaño',
     (() => {
       const sel = document.createElement('select');
       ['tile-xl', 'tile'].forEach(v => {
@@ -1587,15 +1663,17 @@ function buildPDForm(item, idx) {
     { twoCols: true },
   ));
 
-  frag.appendChild(group('Logo principal',
-    imgPicker(item, 'src', 'Logo src', imgCatalog.logos, false, 'Logo principal del tile.'),
+  const pdLogos = imgCatalog.productDesign.filter(p => p.includes('/product/logos/'));
+
+  frag.appendChild(group('tile — Logo principal',
+    imgPicker(item, 'src', 'Logo src', pdLogos, false, 'Logo principal del tile.'),
     numberInput(item, 'logoSize', 'Logo size (px)', 'Ancho máximo del logo en píxeles.'),
     toggle(item, 'invertLogo', 'Invertir logo', 'Aplica filter: brightness(0) al logo, convirtiéndolo en negro.'),
     { twoCols: true },
   ));
 
-  frag.appendChild(group('Logo secundario',
-    imgPicker(item, 'secondaryLogo', 'Logo secundario', imgCatalog.logos, false, 'Segundo logo para tiles con dos marcas.'),
+  frag.appendChild(group('tile — Logo secundario',
+    imgPicker(item, 'secondaryLogo', 'Logo secundario', pdLogos, false, 'Segundo logo para tiles con dos marcas.'),
     numberInput(item, 'secondaryLogoSize', 'Logo secundario size (px)', 'Ancho máximo del segundo logo.'),
     { twoCols: true },
   ));
@@ -1616,7 +1694,7 @@ function buildPDForm(item, idx) {
       if (typeof item.scope === 'string') item.scope = { es: item.scope, en: item.scope || '' };
       if (!item.scope) item.scope = { es: '', en: '' };
     })(),
-    imgPicker(item, 'clientLogo', 'Logo del cliente', imgCatalog.logos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
+    imgPicker(item, 'clientLogo', 'Logo del cliente', pdLogos, false, 'Logo del cliente que se muestra en Project Snapshot.'),
     (() => {
       const wrap = document.createElement('div');
       wrap.appendChild(numberInput(item, 'clientLogoSize', 'Logo client size (px)', 'Alto máximo del logo del cliente en píxeles.'));
@@ -1643,10 +1721,10 @@ function buildPDForm(item, idx) {
       if (typeof item.designQuestion === 'string') item.designQuestion = { es: item.designQuestion, en: item.designQuestion || '' };
       if (!item.designQuestion) item.designQuestion = { es: '', en: '' };
     })(),
-    textInput(item.challenge, 'es', 'Desafío (ES)', '', 'Descripción del desafío en español.'),
-    textInput(item.challenge, 'en', 'Challenge (EN)', '', 'Challenge description in English.'),
-    textInput(item.designQuestion, 'es', 'Pregunta de diseño (ES)', '', 'Pregunta de diseño en español.'),
-    textInput(item.designQuestion, 'en', 'Design Question (EN)', '', 'Design question in English.'),
+    textareaInput(item.challenge, 'es', 'Desafío (ES)', '', 'Descripción del desafío en español.'),
+    textareaInput(item.challenge, 'en', 'Challenge (EN)', '', 'Challenge description in English.'),
+    textareaInput(item.designQuestion, 'es', 'Pregunta de diseño (ES)', '', 'Pregunta de diseño en español.'),
+    textareaInput(item.designQuestion, 'en', 'Design Question (EN)', '', 'Design question in English.'),
     { twoCols: 'fixed' },
   ));
 
@@ -1655,8 +1733,8 @@ function buildPDForm(item, idx) {
       if (typeof item.productDirection === 'string') item.productDirection = { es: item.productDirection, en: item.productDirection || '' };
       if (!item.productDirection) item.productDirection = { es: '', en: '' };
     })(),
-    textInput(item.productDirection, 'es', 'Product Direction (ES)', '', 'Dirección del producto en español.'),
-    textInput(item.productDirection, 'en', 'Product Direction (EN)', '', 'Product direction in English.'),
+    textareaInput(item.productDirection, 'es', 'Product Direction (ES)', '', 'Dirección del producto en español.'),
+    textareaInput(item.productDirection, 'en', 'Product Direction (EN)', '', 'Product direction in English.'),
     { twoCols: 'fixed' },
   ));
 
@@ -1669,8 +1747,8 @@ function buildPDForm(item, idx) {
       if (typeof item.delivery === 'string') item.delivery = { es: item.delivery, en: '' };
       if (!item.delivery) item.delivery = { es: '', en: '' };
     })(),
-    textInput(item.delivery, 'es', 'Español', '', 'Texto de entrega en español.'),
-    textInput(item.delivery, 'en', 'Inglés', '', 'Delivery text in English.'),
+    textareaInput(item.delivery, 'es', 'Español', '', 'Texto de entrega en español.'),
+    textareaInput(item.delivery, 'en', 'Inglés', '', 'Delivery text in English.'),
     { twoCols: 'fixed' }
   ));
 
@@ -1679,8 +1757,8 @@ function buildPDForm(item, idx) {
       if (typeof item.outcome === 'string') item.outcome = { es: item.outcome, en: '' };
       if (!item.outcome) item.outcome = { es: '', en: '' };
     })(),
-    textInput(item.outcome, 'es', 'Español', '', 'Resultado del proyecto en español.'),
-    textInput(item.outcome, 'en', 'Inglés', '', 'Outcome in English.'),
+    textareaInput(item.outcome, 'es', 'Español', '', 'Resultado del proyecto en español.'),
+    textareaInput(item.outcome, 'en', 'Inglés', '', 'Outcome in English.'),
     { twoCols: 'fixed' }
   ));
 
@@ -1689,8 +1767,8 @@ function buildPDForm(item, idx) {
       if (typeof item.brandExtension === 'string') item.brandExtension = { es: item.brandExtension, en: '' };
       if (!item.brandExtension) item.brandExtension = { es: '', en: '' };
     })(),
-    textInput(item.brandExtension, 'es', 'Español', '', 'Trabajo de marca en español.'),
-    textInput(item.brandExtension, 'en', 'Inglés', '', 'Brand work in English.'),
+    textareaInput(item.brandExtension, 'es', 'Español', '', 'Trabajo de marca en español.'),
+    textareaInput(item.brandExtension, 'en', 'Inglés', '', 'Brand work in English.'),
     { twoCols: 'fixed' }
   ));
   frag.appendChild(renderBeImageField(item));
@@ -2046,22 +2124,10 @@ function buildDecisionsEditor(item) {
     titleRow.appendChild(decisionFieldCell('Título (EN)', titleEnInput));
     fields.appendChild(titleRow);
 
-    const textoEsInput = document.createElement('textarea');
-    textoEsInput.value = d.description.es;
-    textoEsInput.rows = 3;
-    textoEsInput.placeholder = 'Descripción';
-    textoEsInput.addEventListener('input', (e) => { d.description.es = e.target.value; markDirty(); });
-
-    const textoEnInput = document.createElement('textarea');
-    textoEnInput.value = d.description.en;
-    textoEnInput.rows = 3;
-    textoEnInput.placeholder = 'Descripción';
-    textoEnInput.addEventListener('input', (e) => { d.description.en = e.target.value; markDirty(); });
-
     const textoRow = document.createElement('div');
     textoRow.className = 'field';
-    textoRow.appendChild(decisionFieldCell('Texto (ES)', textoEsInput));
-    textoRow.appendChild(decisionFieldCell('Texto (EN)', textoEnInput));
+    textoRow.appendChild(decisionFieldCell('Texto (ES)', makeHlWrap(() => d.description.es || '', v => { d.description.es = v; }, 3, 'Descripción')));
+    textoRow.appendChild(decisionFieldCell('Texto (EN)', makeHlWrap(() => d.description.en || '', v => { d.description.en = v; }, 3, 'Descripción')));
     fields.appendChild(textoRow);
 
     itemEl.appendChild(header);
@@ -2126,20 +2192,8 @@ function buildVisualLanguageEditor(item) {
   introWrap.className = 'field-group__fields--fixed';
   introWrap.style.marginBottom = '24px';
 
-  const esInput = document.createElement('input');
-  esInput.type = 'text';
-  esInput.value = item.visualLanguage.es || '';
-  esInput.placeholder = 'Español';
-  esInput.addEventListener('input', (e) => { item.visualLanguage.es = e.target.value; markDirty(); });
-
-  const enInput = document.createElement('input');
-  enInput.type = 'text';
-  enInput.value = item.visualLanguage.en || '';
-  enInput.placeholder = 'Inglés';
-  enInput.addEventListener('input', (e) => { item.visualLanguage.en = e.target.value; markDirty(); });
-
-  introWrap.appendChild(createField('Texto principal (ES)', esInput));
-  introWrap.appendChild(createField('Main text (EN)', enInput));
+  introWrap.appendChild(createField('Texto principal (ES)', makeHlWrap(() => item.visualLanguage.es || '', v => { item.visualLanguage.es = v; }, 3, 'Español')));
+  introWrap.appendChild(createField('Main text (EN)', makeHlWrap(() => item.visualLanguage.en || '', v => { item.visualLanguage.en = v; }, 3, 'Inglés')));
   wrap.appendChild(introWrap);
 
   const bulletsList = document.createElement('div');
@@ -2393,11 +2447,20 @@ function buildGalleryEditor(item) {
       rowWrap.appendChild(createField('Tamaño texto', sizeSelect));
       fields.appendChild(rowWrap);
 
-      // Text es (full width)
-      fields.appendChild(createField('Texto (es)', document.createElement('textarea'), gItem.text.es || '', 4, (val) => { gItem.text.es = val; }));
+      // Text es/en (full width, with hl overlay)
+      const esWrap = document.createElement('div');
+      esWrap.className = 'field';
+      const esLbl = document.createElement('label'); esLbl.textContent = 'Texto (es)';
+      esWrap.appendChild(esLbl);
+      esWrap.appendChild(makeHlWrap(() => gItem.text.es || '', v => { gItem.text.es = v; }, 4));
+      fields.appendChild(esWrap);
 
-      // Text en (full width)
-      fields.appendChild(createField('Texto (en)', document.createElement('textarea'), gItem.text.en || '', 4, (val) => { gItem.text.en = val; }));
+      const enWrap = document.createElement('div');
+      enWrap.className = 'field';
+      const enLbl = document.createElement('label'); enLbl.textContent = 'Texto (en)';
+      enWrap.appendChild(enLbl);
+      enWrap.appendChild(makeHlWrap(() => gItem.text.en || '', v => { gItem.text.en = v; }, 4));
+      fields.appendChild(enWrap);
 
     } else {
       // IMAGE item - 3 columns
