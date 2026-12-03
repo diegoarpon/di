@@ -35,6 +35,7 @@
   }
 
   window.addEventListener('mousemove', e => {
+    if (e.clientX === 0 && e.clientY === 0) return;
     mx = e.clientX;
     my = e.clientY;
     scheduleUpdate();
