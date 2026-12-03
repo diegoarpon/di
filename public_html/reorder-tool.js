@@ -1276,7 +1276,7 @@ function buildGeneralForm(data) {
   gFooter.classList.add('panel');
 
   const footerFieldsWrap = document.createElement('div');
-  footerFieldsWrap.className = 'field-group__fields';
+  footerFieldsWrap.className = 'field-group__fields field-group__fields--three-col';
 
   let n = 0;
   ['brand-collection', 'featured-projects', 'product-design'].forEach((cat) => {
