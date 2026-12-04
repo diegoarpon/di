@@ -131,7 +131,7 @@ const _footerQuotes = {
 
 window.generalTextsPromise = (async () => {
   try {
-    const response = await fetch("general.json");
+    const response = await fetch("data/general.json");
     if (!response.ok) return;
     const data = await response.json();
     const texts = data.texts || {};

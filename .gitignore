@@ -4,3 +4,9 @@ package-lock.json
 backup/
 .vercel
 .env*
+.playwright-mcp/
+.impeccable/
+*.playwright.json
+reorder-tool-tabs.json
+project-quikforms-app.json
+reorder-pd-tiles.json

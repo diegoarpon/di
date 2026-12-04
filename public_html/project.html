@@ -312,8 +312,8 @@
       // Fetch both featured-projects and product-design JSON with no-cache
       const fetchOpts = { cache: 'no-cache' };
       Promise.all([
-        fetch("featured-projects.json", fetchOpts).then(r => r.json()),
-        fetch("product-design.json", fetchOpts).then(r => r.json())
+        fetch("data/featured-projects.json", fetchOpts).then(r => r.json()),
+        fetch("data/product-design.json", fetchOpts).then(r => r.json())
       ]).then(([bdData, pdData]) => {
         // Search in featuredProjects first
         let project = (bdData.featuredProjects || []).find(p => p.project === projectId);

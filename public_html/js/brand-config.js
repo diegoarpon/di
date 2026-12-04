@@ -70,9 +70,9 @@ let featuredProjectsItems = [];
 let brandPdItems = [];
 
 Promise.allSettled([
-    fetch("brand-collection.json").then(r => r.json()),
-    fetch("featured-projects.json").then(r => r.json()),
-    fetch("product-design.json").then(r => r.json())
+    fetch("data/brand-collection.json").then(r => r.json()),
+    fetch("data/featured-projects.json").then(r => r.json()),
+    fetch("data/product-design.json").then(r => r.json())
 ]).then(([creationResult, devResult, pdResult]) => {
     const errorMsg = '<p style="padding:2rem;opacity:0.5">Error al cargar los proyectos. Recargá la página.</p>';
 
