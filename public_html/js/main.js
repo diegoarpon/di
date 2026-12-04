@@ -29,6 +29,7 @@ const _videoObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     const video = entry.target;
     if (entry.isIntersecting) {
+      if (video.preload === 'none') video.preload = 'metadata';
       video.play().catch(() => {});
       _videoObserver.unobserve(video);
     }
@@ -510,7 +511,7 @@ function createBrandTile(tileConfig) {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = tileConfig.aboveTheFold ? "metadata" : "none";
     video.src = _safeSrc(tileConfig.bgVideo);
     video.className = "tile-bg-video";
     tile.appendChild(video);
@@ -699,10 +700,22 @@ function renderBrandCollectionGrid(items, containerId = "brand-collection-grid")
     const container = document.getElementById(containerId);
     if (!container) return;
     container.innerHTML = "";
-    items.forEach((item) => {
-        const element = item.layout === "stacked"
-            ? createBrandStackedItem(item)
-            : createBrandSingleItem(item);
+    items.forEach((item, index) => {
+        const aboveTheFold = index < 4;
+        const itemWithPriority = aboveTheFold ? { ...item, aboveTheFold: true } : item;
+        const element = itemWithPriority.layout === "stacked"
+            ? createBrandStackedItem(itemWithPriority)
+            : createBrandSingleItem(itemWithPriority);
+        if (aboveTheFold) {
+            element.querySelectorAll('.tile-bg-image').forEach(tile => {
+                tile.classList.add('tile-bg-loaded');
+                _bgObserver.unobserve(tile);
+            });
+            element.querySelectorAll('img').forEach(img => {
+                img.loading = 'eager';
+                img.fetchPriority = 'high';
+            });
+        }
         container.appendChild(element);
     });
     requestAnimationFrame(() => applyDarkSrcSwap());
