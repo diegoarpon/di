@@ -42,7 +42,7 @@ const _bgObserver = new IntersectionObserver((entries) => {
       _bgObserver.unobserve(entry.target);
     }
   });
-}, { rootMargin: "800px" });
+}, { rootMargin: "200px" });
 
 document.addEventListener("DOMContentLoaded", async function () {
   const overlay = document.getElementById("menu-overlay");
@@ -705,16 +705,7 @@ function renderBrandCollectionGrid(items, containerId = "brand-collection-grid")
             : createBrandSingleItem(item);
         container.appendChild(element);
     });
-    requestAnimationFrame(() => {
-        container.querySelectorAll(".tile-bg-image").forEach(tile => {
-            const rect = tile.getBoundingClientRect();
-            if (rect.top < window.innerHeight + 800) {
-                tile.classList.add("tile-bg-loaded");
-                _bgObserver.unobserve(tile);
-            }
-        });
-        applyDarkSrcSwap();
-    });
+    requestAnimationFrame(() => applyDarkSrcSwap());
 }
 
 
