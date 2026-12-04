@@ -171,306 +171,6 @@
     },
     {
       "order": 2,
-      "project": "quikforms-app",
-      "projectName": "QuikForms App",
-      "slug": "quikforms-app",
-      "title": "QuikForms App",
-      "category": "Desktop Application",
-      "year": "2024",
-      "subtitle": {
-        "es": "Desktop App para gestión de formularios digitales",
-        "en": "Desktop application for managing digital forms"
-      },
-      "summary": {
-        "es": "QuikForms App es una solución de escritorio para la gestión completa de formularios digitales. Ofrece herramientas para crear, editar, distribuir y analizar formularios con una experiencia de usuario fluida y sin fricción.",
-        "en": "QuikForms App is a desktop solution for complete digital form management. It provides tools to create, edit, distribute, and analyze forms with a smooth, frictionless user experience."
-      },
-      "roles": [
-        "Product Design",
-        "UX Research",
-        "Design System"
-      ],
-      "team": "Product Designer / UX-UI Designer / Front-end developer",
-      "timeline": {
-        "es": "1 Año - Lanzado en 2024",
-        "en": "1 Year - Launched 2024"
-      },
-      "heroImage": "img/product/quikforms-app/hero-2.webp",
-      "challenge": {
-        "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una <strong>experiencia unificada</strong> que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
-        "en": "As the platform grew, <strong>onboarding</strong>, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a <strong>unified experience</strong> that could support those needs while staying clear and scalable."
-      },
-      "objectives": [
-        {
-          "title": {
-            "es": "Editor visual sin código",
-            "en": "No-Code Visual Editor"
-          },
-          "description": {
-            "es": "Interfaz de arrastrar y soltar para construir formularios complejos sin escribir una línea de código.",
-            "en": "Drag-and-drop interface to build complex forms without writing a single line of code."
-          }
-        },
-        {
-          "title": {
-            "es": "Lógica condicional visual",
-            "en": "Visual Conditional Logic"
-          },
-          "description": {
-            "es": "Representar ramificaciones y dependencias entre campos de forma comprensible para cualquiera.",
-            "en": "Represent branching and field dependencies in a way anyone can understand."
-          }
-        },
-        {
-          "title": {
-            "es": "Vista previa en tiempo real",
-            "en": "Live Preview"
-          },
-          "description": {
-            "es": "Ver exactamente cómo se verá y comportará el formulario para el usuario final mientras se edita.",
-            "en": "See exactly how the form will look and behave for the end user while editing."
-          }
-        }
-      ],
-      "decisions": [
-        {
-          "title": {
-            "es": "Guiar el registro paso a paso",
-            "en": "Turn sign-up into a guided sequence"
-          },
-          "description": {
-            "es": "El flujo divide la <strong>creación de la cuenta en etapas</strong>, desde la carga de los datos del perfil hasta la <strong>confirmación de que el registro se completó</strong>.",
-            "en": "The onboarding flow breaks <strong>account creation into steps</strong>, including profile information and a <strong>completion state</strong>."
-          },
-          "composition": "A",
-          "image": "img/product/quikforms-app/qfa-1.webp",
-          "caption": {
-            "es": "Editor visual y vista previa sincronizados",
-            "en": "Synchronized visual editor and live preview"
-          }
-        },
-        {
-          "title": {
-            "es": "Crear un espacio de trabajo compartido",
-            "en": "Give users a shared operational workspace"
-          },
-          "description": {
-            "es": "Un <strong>panel central</strong> y una <strong>navegación consistente</strong> reúnen las principales tareas de gestión de clientes y formularios en un solo lugar.",
-            "en": "A <strong>centralized dashboard</strong> and <strong>consistent navigation</strong> bring core client and form workflows into one product experience."
-          },
-          "composition": "B",
-          "image": "img/product/quikforms-app/qfa-2.webp",
-          "caption": {
-            "es": "Constructor de lógica condicional visual",
-            "en": "Visual conditional logic builder"
-          }
-        },
-        {
-          "title": {
-            "es": "Conectar CRMs y fuentes de datos",
-            "en": "Connect CRMs and data sources"
-          },
-          "description": {
-            "es": "<strong>CRMs & Data Sources</strong> integra sistemas externos al flujo de trabajo de QuikForms y <strong>conecta la información de clientes con la gestión de formularios</strong>.",
-            "en": "<strong>CRMs & Data Sources</strong> brings external systems into the QuikForms workflow, helping teams <strong>connect client information with form operations</strong>."
-          },
-          "composition": "D",
-          "image": "img/product/quikforms-app/qfa-3.webp",
-          "caption": {
-            "es": "Biblioteca de componentes de formulario",
-            "en": "Form component library"
-          }
-        }
-      ],
-      "walkthrough": [
-        {
-          "number": "01",
-          "title": {
-            "es": "Crear nuevo formulario",
-            "en": "Create New Form"
-          },
-          "description": {
-            "es": "Asistente para definir título, descripción, configuraciones base y plantilla inicial.",
-            "en": "Wizard to define title, description, base settings, and starting template."
-          },
-          "image": "img/product/quikforms-app/qfa-1.webp",
-          "caption": {
-            "es": "Asistente de creación de formulario",
-            "en": "Form creation wizard"
-          }
-        },
-        {
-          "number": "02",
-          "title": {
-            "es": "Diseñar con arrastrar y soltar",
-            "en": "Design with Drag & Drop"
-          },
-          "description": {
-            "es": "Construir el formulario arrastrando componentes al canvas, configurando propiedades en el panel lateral.",
-            "en": "Build the form by dragging components to the canvas, configuring properties in the side panel."
-          },
-          "image": "img/product/quikforms-app/qfa-2.webp",
-          "caption": {
-            "es": "Diseño visual del formulario",
-            "en": "Visual form design"
-          }
-        },
-        {
-          "number": "03",
-          "title": {
-            "es": "Configurar lógica y publicar",
-            "en": "Configure Logic & Publish"
-          },
-          "description": {
-            "es": "Agregar reglas condicionales, probar en vista previa, publicar y compartir enlace o embeber.",
-            "en": "Add conditional rules, test in preview, publish, and share link or embed."
-          },
-          "image": "img/product/quikforms-app/qfa-3.webp",
-          "caption": {
-            "es": "Configuración de lógica y publicación",
-            "en": "Logic configuration and publishing"
-          }
-        }
-      ],
-      "outcome": {
-        "es": "El proyecto dio lugar a una <strong>plataforma centralizada y modular</strong> para gestionar clientes, formularios, integraciones y cuentas.",
-        "en": "The project delivered a <strong>centralized, modular platform</strong> for client workflows, forms, integrations, and account operations."
-      },
-      "nextProject": {
-        "slug": "quikforms-manager",
-        "title": {
-          "es": "QuikForms Manager",
-          "en": "QuikForms Manager"
-        }
-      },
-      "URLFigma": "https://www.figma.com/design/qClxhCM5sw3a75jYehioIn/QuikForms-App?node-id=0-1&t=Q5eXmxda6XNNtZun-1",
-      "hoverColor": "var(--mint)",
-      "src": "img/product/logos/qu-logo.svg",
-      "logoSize": 100,
-      "invertLogo": false,
-      "span": 6,
-      "enabled": true,
-      "label": {
-        "es": {
-          "name": "",
-          "industry": ""
-        },
-        "en": {
-          "name": "",
-          "industry": ""
-        }
-      },
-      "alt": "QuikForms App",
-      "snapshotTitle": {
-        "es": "Resumen del proyecto",
-        "en": "Project Snapshot"
-      },
-      "heroCaption": {
-        "es": "Pantalla principal del producto",
-        "en": "Main product screen"
-      },
-      "client": "Quik!",
-      "teamMembers": "4 DEVS + 1 QA",
-      "scope": {
-        "es": "Definición de producto, flujos de usuario, UX, UI e implementación frontend.",
-        "en": "Product definition, user flows, UX, UI, and front-end implementation"
-      },
-      "challengeTitle": {
-        "es": "Desafío",
-        "en": "Challenge"
-      },
-      "designQuestionTitle": {
-        "es": "Pregunta de diseño",
-        "en": "Design Question"
-      },
-      "designQuestion": {
-        "es": "¿Cómo pueden los equipos pasar de configurar cuentas a gestionar clientes y trabajar con formularios sin perder el contexto?",
-        "en": "How might teams move between account setup, client workflows, and form operations without losing context?"
-      },
-      "productDirectionTitle": {
-        "es": "Dirección del producto",
-        "en": "Product Direction"
-      },
-      "productDirection": {
-        "es": "Conectar el <strong>alta de usuarios</strong>, la configuración de cuentas y la gestión de formularios dentro de una <strong>estructura de producto consistente</strong>.",
-        "en": "Connect <strong>onboarding</strong>, account setup, and form-related operations within a <strong>consistent product structure</strong>."
-      },
-      "decisionsTitle": {
-        "es": "Decisiones de diseño",
-        "en": "Design Decisions"
-      },
-      "deliveryTitle": {
-        "es": "Entrega",
-        "en": "Delivery"
-      },
-      "delivery": {
-        "es": "<strong>Definí la estructura del producto</strong> y los flujos de usuario, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la <strong>implementación frontend</strong> en colaboración con distintas áreas.",
-        "en": "<strong>I defined the product structure</strong> and user flows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> with cross-functional collaborators."
-      },
-      "outcomeTitle": {
-        "es": "Resultado",
-        "en": "Outcome"
-      },
-      "introduction": {
-        "es": "QuikForms App reúne procesos vinculados a clientes, formularios digitales, integraciones y tareas operativas en una <strong>plataforma empresarial centralizada</strong>.",
-        "en": ""
-      },
-      "decisionsIntro": {
-        "es": "",
-        "en": ""
-      },
-      "visualLanguage": {
-        "es": "El sistema visual extiende el ecosistema Quik! mediante un <strong>lenguaje de interfaz limpio</strong> y orientado a entornos empresariales, construido alrededor de la usabilidad y la claridad de la información. <br><br>El resultado es una plataforma diseñada para sentirse <strong>estructurada, confiable y accesible</strong>, aun frente a la complejidad de los flujos involucrados.",
-        "en": "The visual system extends the Quik! ecosystem through a <strong>clean enterprise-focused interface language</strong> built around usability and information clarity.<br><br>The result is a platform designed to feel <strong>structured, reliable and approachable</strong> despite the complexity of the workflows involved.",
-        "bullets": [
-          {
-            "es": "Uso contenido y funcional del color",
-            "en": "Restrained and functional color usage"
-          },
-          {
-            "es": "Jerarquía visual sólida",
-            "en": "Strong visual hierarchy"
-          },
-          {
-            "es": "Sistemas de layout escalables",
-            "en": "Scalable layout systems"
-          },
-          {
-            "es": "Alta legibilidad",
-            "en": "High readability"
-          },
-          {
-            "es": "Componentes de interfaz modulares",
-            "en": "Modular Ul components"
-          },
-          {
-            "es": "Feedback de interacción ligero",
-            "en": "Lightweight interaction feedback"
-          },
-          {
-            "es": "Patrones operativos consistentes",
-            "en": "Consistent operational patterns"
-          }
-        ]
-      },
-      "brandExtension": {
-        "es": "A partir de la identidad existente de Quik!, <strong>formalicé el nombre</strong> Forms App y apliqué la identidad en la app.",
-        "en": "Building on Quik!’s established identity, <strong>I formalized the Forms App name</strong>, and applied the identity across the app."
-      },
-      "clientLogo": "img/product/logos/qu-logo.svg",
-      "brandExtensionImages": [
-        {
-          "src": "img/product/logos/qfa-logo-full.svg",
-          "span": 8
-        },
-        {
-          "src": "img/product/logos/qfa-colors.webp",
-          "span": 8
-        }
-      ]
-    },
-    {
-      "order": 3,
       "project": "quikforms-manager",
       "projectName": "QuikForms Manager",
       "slug": "quikforms-manager",
@@ -788,6 +488,125 @@
       "clientLogo": "img/product/logos/qu-logo.svg"
     },
     {
+      "order": 3,
+      "src": "img/brands/logos/logo-estudio-d-alt.svg",
+      "span": 6,
+      "logoSize": 100,
+      "hoverColor": "var(--main-color)",
+      "title": {
+        "es": "",
+        "en": ""
+      },
+      "subtitle": {
+        "es": "Portfolio Content & Publishing Workspace",
+        "en": "Portfolio Content & Publishing Workspace"
+      },
+      "enabled": true,
+      "year": "2026",
+      "URLFigma": "",
+      "secondaryLogo": "",
+      "secondaryLogoSize": 60,
+      "brandExtension": {
+        "es": "",
+        "en": ""
+      },
+      "introduction": {
+        "es": "Diseñé y desarrollé una <strong>herramienta de escritorio</strong> para gestionar el contenido, los assets y la publicación de mi portfolio. Reemplaza ediciones dispersas de archivos por un sistema visual para <strong>ordenar proyectos, preparar imágenes, actualizar contenido bilingüe y publicar cambios</strong> desde un mismo lugar.",
+        "en": "I designed and developed a <strong>desktop workspace</strong> to manage the content, assets, and publishing flow of my portfolio. It replaces scattered file edits with a visual system for <strong>organizing projects, preparing images, updating bilingual content, and publishing changes</strong> from one place."
+      },
+      "scope": {
+        "es": "Definición de producto, diseño UX/UI, modelo de contenidos, gestión de assets, conversión a WebP y flujo de publicación.",
+        "en": "Product definition, UX/UI design, content model, asset management, WebP conversion, and publishing workflow"
+      },
+      "timeline": {
+        "es": "1 mes",
+        "en": "1 month"
+      },
+      "challenge": {
+        "es": "Actualizar el portfolio implicaba alternar entre datos de proyecto, archivos de imagen, formatos y estructura del sitio. El proceso era <strong>fragmentado, repetitivo y difícil de revisar</strong> antes de publicar.",
+        "en": "Updating the portfolio involved moving between project data, image files, formats, and site structure. The process was <strong>fragmented, repetitive, and difficult to review</strong> before publishing."
+      },
+      "designQuestion": {
+        "es": "¿Cómo gestionar un portfolio en crecimiento sin editar archivos fuente ni preparar assets manualmente en cada actualización?",
+        "en": "How might I manage a growing portfolio without editing source files and preparing assets manually with every update?"
+      },
+      "productDirection": {
+        "es": "Planteé el portfolio como una <strong>colección estructurada de proyectos, assets y bloques de contenido reutilizables</strong>, en lugar de un conjunto de páginas aisladas. La interfaz combina <strong>organización visual y edición contextual</strong>, manteniendo el foco en el proyecto seleccionado.",
+        "en": "I treated the portfolio as a <strong>structured collection of projects, assets, and reusable content blocks</strong> instead of a set of individual pages. The interface combines <strong>visual organization with contextual editing</strong>, keeping the work focused on the selected project."
+      },
+      "decisionsIntro": {
+        "es": "",
+        "en": ""
+      },
+      "visualLanguage": {
+        "es": "",
+        "en": "",
+        "bullets": []
+      },
+      "delivery": {
+        "es": "",
+        "en": ""
+      },
+      "outcome": {
+        "es": "El resultado es un <strong>workspace enfocado</strong> que reúne el mantenimiento del portfolio en un flujo visual: <strong>organizar proyectos, actualizar contenido, preparar assets y publicar cambios</strong>.",
+        "en": "The result is a <strong>focused workspace</strong> that centralizes portfolio maintenance into one visual flow: <strong>organize projects, update content, prepare assets, and publish changes</strong>."
+      },
+      "projectName": "Portfolio Editor",
+      "alt": "Portfolio Editor",
+      "project": "portfolio-editor",
+      "clientLogo": "",
+      "team": "Product Designer & Developer",
+      "teamMembers": "Claude, Codex & Me  ",
+      "decisions": [
+        {
+          "title": {
+            "es": "Organizar proyectos como colecciones visuales",
+            "en": "Organize projects as visual collections"
+          },
+          "description": {
+            "es": "Los proyectos se agrupan en Brand Collection, Featured Projects y Product Design. Los <strong>tiles reordenables</strong> vuelven visible la estructura del portfolio y <strong>facilitan su mantenimiento</strong>.",
+            "en": "Projects are grouped into Brand Collection, Featured Projects, and Product Design. <strong>Reorderable tiles</strong> make the portfolio structure visible and <strong>easy to maintain</strong>."
+          },
+          "image": "img/product/editor/editor-1.webp"
+        },
+        {
+          "title": {
+            "es": "Editar contenido en contexto",
+            "en": "Edit content in context"
+          },
+          "description": {
+            "es": "Un <strong>inspector contextual</strong> centraliza metadatos, contenido bilingüe, logos, imágenes, fondos y ajustes de layout. Esto evita <strong>alternar entre múltiples archivos fuente</strong> para actualizar un solo proyecto.",
+            "en": "A <strong>contextual inspector</strong> centralizes project metadata, bilingual copy, logos, images, backgrounds, and layout settings. This avoids <strong>switching between multiple source files</strong> to update a single project."
+          },
+          "image": "img/product/editor/editor-2.webp"
+        },
+        {
+          "title": {
+            "es": "Preparar assets antes de publicar",
+            "en": "Prepare assets before publishing"
+          },
+          "description": {
+            "es": "La <strong>conversión integrada a WebP</strong> muestra imágenes pendientes, peso de archivo y estado de procesamiento. La conexión con la carpeta, el <strong>estado de guardado y los controles de publicación</strong> mantienen los cambios vinculados al sitio.",
+            "en": "<strong>Built-in WebP conversion</strong> surfaces pending images, file sizes, and processing status. Folder connection, <strong>save-state feedback, and publishing controls</strong> keep content changes tied to the portfolio source."
+          },
+          "image": "img/product/editor/editor-3.webp"
+        },
+        {
+          "title": {
+            "es": "Centralizar configuraciones compartidas",
+            "en": "Centralize shared settings"
+          },
+          "description": {
+            "es": "Un <strong>área de configuración general</strong> reúne recursos de marca, navegación, enlaces de contacto, CV y textos bilingües. Esto mantiene <strong>consistente el contenido compartido del sitio</strong> sin editar cada página por separado.",
+            "en": "A <strong>dedicated general settings area</strong> brings brand assets, navigation, contact links, CV files, and bilingual copy into one place. This keeps <strong>shared site content consistent</strong> without editing individual pages separately."
+          },
+          "image": "img/product/editor/editor-4.webp"
+        }
+      ],
+      "clientLogoSize": 50,
+      "heroImage": "img/product/editor/editor-hero-1.webp"
+    },
+    {
       "order": 4,
       "project": "trio-rewards",
       "projectName": "Trio Rewards",
@@ -1091,122 +910,303 @@
     },
     {
       "order": 5,
-      "src": "img/brands/logos/logo-estudio-d-alt.svg",
-      "span": 6,
-      "logoSize": 100,
-      "hoverColor": "var(--main-color)",
-      "title": {
-        "es": "",
-        "en": ""
-      },
+      "project": "quikforms-app",
+      "projectName": "QuikForms App",
+      "slug": "quikforms-app",
+      "title": "QuikForms App",
+      "category": "Desktop Application",
+      "year": "2024",
       "subtitle": {
-        "es": "Portfolio Content & Publishing Workspace",
-        "en": "Portfolio Content & Publishing Workspace"
+        "es": "Desktop App para gestión de formularios digitales",
+        "en": "Desktop application for managing digital forms"
       },
-      "enabled": true,
-      "year": "2026",
-      "URLFigma": "",
-      "secondaryLogo": "",
-      "secondaryLogoSize": 60,
-      "brandExtension": {
-        "es": "",
-        "en": ""
+      "summary": {
+        "es": "QuikForms App es una solución de escritorio para la gestión completa de formularios digitales. Ofrece herramientas para crear, editar, distribuir y analizar formularios con una experiencia de usuario fluida y sin fricción.",
+        "en": "QuikForms App is a desktop solution for complete digital form management. It provides tools to create, edit, distribute, and analyze forms with a smooth, frictionless user experience."
       },
-      "introduction": {
-        "es": "Diseñé y desarrollé una <strong>herramienta de escritorio</strong> para gestionar el contenido, los assets y la publicación de mi portfolio. Reemplaza ediciones dispersas de archivos por un sistema visual para <strong>ordenar proyectos, preparar imágenes, actualizar contenido bilingüe y publicar cambios</strong> desde un mismo lugar.",
-        "en": "I designed and developed a <strong>desktop workspace</strong> to manage the content, assets, and publishing flow of my portfolio. It replaces scattered file edits with a visual system for <strong>organizing projects, preparing images, updating bilingual content, and publishing changes</strong> from one place."
-      },
-      "scope": {
-        "es": "Definición de producto, diseño UX/UI, modelo de contenidos, gestión de assets, conversión a WebP y flujo de publicación.",
-        "en": "Product definition, UX/UI design, content model, asset management, WebP conversion, and publishing workflow"
-      },
+      "roles": [
+        "Product Design",
+        "UX Research",
+        "Design System"
+      ],
+      "team": "Product Designer / UX-UI Designer / Front-end developer",
       "timeline": {
-        "es": "1 mes",
-        "en": "1 month"
+        "es": "1 Año - Lanzado en 2024",
+        "en": "1 Year - Launched 2024"
       },
+      "heroImage": "img/product/quikforms-app/hero-2.webp",
       "challenge": {
-        "es": "Actualizar el portfolio implicaba alternar entre datos de proyecto, archivos de imagen, formatos y estructura del sitio. El proceso era <strong>fragmentado, repetitivo y difícil de revisar</strong> antes de publicar.",
-        "en": "Updating the portfolio involved moving between project data, image files, formats, and site structure. The process was <strong>fragmented, repetitive, and difficult to review</strong> before publishing."
+        "es": "A medida que la plataforma crecía, el alta de usuarios, la administración de cuentas, las integraciones, las aprobaciones y los flujos de formularios se volvían más difíciles de gestionar por separado. El desafío era crear una <strong>experiencia unificada</strong> que cubriera esas necesidades, mantuviera la claridad y pudiera seguir creciendo.",
+        "en": "As the platform grew, <strong>onboarding</strong>, account administration, integrations, approvals, and form workflows became harder to manage across separate operational tasks. The challenge was to create a <strong>unified experience</strong> that could support those needs while staying clear and scalable."
+      },
+      "objectives": [
+        {
+          "title": {
+            "es": "Editor visual sin código",
+            "en": "No-Code Visual Editor"
+          },
+          "description": {
+            "es": "Interfaz de arrastrar y soltar para construir formularios complejos sin escribir una línea de código.",
+            "en": "Drag-and-drop interface to build complex forms without writing a single line of code."
+          }
+        },
+        {
+          "title": {
+            "es": "Lógica condicional visual",
+            "en": "Visual Conditional Logic"
+          },
+          "description": {
+            "es": "Representar ramificaciones y dependencias entre campos de forma comprensible para cualquiera.",
+            "en": "Represent branching and field dependencies in a way anyone can understand."
+          }
+        },
+        {
+          "title": {
+            "es": "Vista previa en tiempo real",
+            "en": "Live Preview"
+          },
+          "description": {
+            "es": "Ver exactamente cómo se verá y comportará el formulario para el usuario final mientras se edita.",
+            "en": "See exactly how the form will look and behave for the end user while editing."
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "title": {
+            "es": "Guiar el registro paso a paso",
+            "en": "Turn sign-up into a guided sequence"
+          },
+          "description": {
+            "es": "El flujo divide la <strong>creación de la cuenta en etapas</strong>, desde la carga de los datos del perfil hasta la <strong>confirmación de que el registro se completó</strong>.",
+            "en": "The onboarding flow breaks <strong>account creation into steps</strong>, including profile information and a <strong>completion state</strong>."
+          },
+          "composition": "A",
+          "image": "img/product/quikforms-app/qfa-1.webp",
+          "caption": {
+            "es": "Editor visual y vista previa sincronizados",
+            "en": "Synchronized visual editor and live preview"
+          }
+        },
+        {
+          "title": {
+            "es": "Crear un espacio de trabajo compartido",
+            "en": "Give users a shared operational workspace"
+          },
+          "description": {
+            "es": "Un <strong>panel central</strong> y una <strong>navegación consistente</strong> reúnen las principales tareas de gestión de clientes y formularios en un solo lugar.",
+            "en": "A <strong>centralized dashboard</strong> and <strong>consistent navigation</strong> bring core client and form workflows into one product experience."
+          },
+          "composition": "B",
+          "image": "img/product/quikforms-app/qfa-2.webp",
+          "caption": {
+            "es": "Constructor de lógica condicional visual",
+            "en": "Visual conditional logic builder"
+          }
+        },
+        {
+          "title": {
+            "es": "Conectar CRMs y fuentes de datos",
+            "en": "Connect CRMs and data sources"
+          },
+          "description": {
+            "es": "<strong>CRMs & Data Sources</strong> integra sistemas externos al flujo de trabajo de QuikForms y <strong>conecta la información de clientes con la gestión de formularios</strong>.",
+            "en": "<strong>CRMs & Data Sources</strong> brings external systems into the QuikForms workflow, helping teams <strong>connect client information with form operations</strong>."
+          },
+          "composition": "D",
+          "image": "img/product/quikforms-app/qfa-3.webp",
+          "caption": {
+            "es": "Biblioteca de componentes de formulario",
+            "en": "Form component library"
+          }
+        }
+      ],
+      "walkthrough": [
+        {
+          "number": "01",
+          "title": {
+            "es": "Crear nuevo formulario",
+            "en": "Create New Form"
+          },
+          "description": {
+            "es": "Asistente para definir título, descripción, configuraciones base y plantilla inicial.",
+            "en": "Wizard to define title, description, base settings, and starting template."
+          },
+          "image": "img/product/quikforms-app/qfa-1.webp",
+          "caption": {
+            "es": "Asistente de creación de formulario",
+            "en": "Form creation wizard"
+          }
+        },
+        {
+          "number": "02",
+          "title": {
+            "es": "Diseñar con arrastrar y soltar",
+            "en": "Design with Drag & Drop"
+          },
+          "description": {
+            "es": "Construir el formulario arrastrando componentes al canvas, configurando propiedades en el panel lateral.",
+            "en": "Build the form by dragging components to the canvas, configuring properties in the side panel."
+          },
+          "image": "img/product/quikforms-app/qfa-2.webp",
+          "caption": {
+            "es": "Diseño visual del formulario",
+            "en": "Visual form design"
+          }
+        },
+        {
+          "number": "03",
+          "title": {
+            "es": "Configurar lógica y publicar",
+            "en": "Configure Logic & Publish"
+          },
+          "description": {
+            "es": "Agregar reglas condicionales, probar en vista previa, publicar y compartir enlace o embeber.",
+            "en": "Add conditional rules, test in preview, publish, and share link or embed."
+          },
+          "image": "img/product/quikforms-app/qfa-3.webp",
+          "caption": {
+            "es": "Configuración de lógica y publicación",
+            "en": "Logic configuration and publishing"
+          }
+        }
+      ],
+      "outcome": {
+        "es": "El proyecto dio lugar a una <strong>plataforma centralizada y modular</strong> para gestionar clientes, formularios, integraciones y cuentas.",
+        "en": "The project delivered a <strong>centralized, modular platform</strong> for client workflows, forms, integrations, and account operations."
+      },
+      "nextProject": {
+        "slug": "quikforms-manager",
+        "title": {
+          "es": "QuikForms Manager",
+          "en": "QuikForms Manager"
+        }
+      },
+      "URLFigma": "https://www.figma.com/design/qClxhCM5sw3a75jYehioIn/QuikForms-App?node-id=0-1&t=Q5eXmxda6XNNtZun-1",
+      "hoverColor": "var(--mint)",
+      "src": "img/product/logos/qu-logo.svg",
+      "logoSize": 100,
+      "invertLogo": false,
+      "span": 6,
+      "enabled": true,
+      "label": {
+        "es": {
+          "name": "",
+          "industry": ""
+        },
+        "en": {
+          "name": "",
+          "industry": ""
+        }
+      },
+      "alt": "QuikForms App",
+      "snapshotTitle": {
+        "es": "Resumen del proyecto",
+        "en": "Project Snapshot"
+      },
+      "heroCaption": {
+        "es": "Pantalla principal del producto",
+        "en": "Main product screen"
+      },
+      "client": "Quik!",
+      "teamMembers": "4 DEVS + 1 QA",
+      "scope": {
+        "es": "Definición de producto, flujos de usuario, UX, UI e implementación frontend.",
+        "en": "Product definition, user flows, UX, UI, and front-end implementation"
+      },
+      "challengeTitle": {
+        "es": "Desafío",
+        "en": "Challenge"
+      },
+      "designQuestionTitle": {
+        "es": "Pregunta de diseño",
+        "en": "Design Question"
       },
       "designQuestion": {
-        "es": "¿Cómo gestionar un portfolio en crecimiento sin editar archivos fuente ni preparar assets manualmente en cada actualización?",
-        "en": "How might I manage a growing portfolio without editing source files and preparing assets manually with every update?"
+        "es": "¿Cómo pueden los equipos pasar de configurar cuentas a gestionar clientes y trabajar con formularios sin perder el contexto?",
+        "en": "How might teams move between account setup, client workflows, and form operations without losing context?"
+      },
+      "productDirectionTitle": {
+        "es": "Dirección del producto",
+        "en": "Product Direction"
       },
       "productDirection": {
-        "es": "Planteé el portfolio como una <strong>colección estructurada de proyectos, assets y bloques de contenido reutilizables</strong>, en lugar de un conjunto de páginas aisladas. La interfaz combina <strong>organización visual y edición contextual</strong>, manteniendo el foco en el proyecto seleccionado.",
-        "en": "I treated the portfolio as a <strong>structured collection of projects, assets, and reusable content blocks</strong> instead of a set of individual pages. The interface combines <strong>visual organization with contextual editing</strong>, keeping the work focused on the selected project."
+        "es": "Conectar el <strong>alta de usuarios</strong>, la configuración de cuentas y la gestión de formularios dentro de una <strong>estructura de producto consistente</strong>.",
+        "en": "Connect <strong>onboarding</strong>, account setup, and form-related operations within a <strong>consistent product structure</strong>."
+      },
+      "decisionsTitle": {
+        "es": "Decisiones de diseño",
+        "en": "Design Decisions"
+      },
+      "deliveryTitle": {
+        "es": "Entrega",
+        "en": "Delivery"
+      },
+      "delivery": {
+        "es": "<strong>Definí la estructura del producto</strong> y los flujos de usuario, diseñé la experiencia y la interfaz, y llevé el trabajo hasta la <strong>implementación frontend</strong> en colaboración con distintas áreas.",
+        "en": "<strong>I defined the product structure</strong> and user flows, designed the UX and UI, and carried the work through <strong>front-end implementation</strong> with cross-functional collaborators."
+      },
+      "outcomeTitle": {
+        "es": "Resultado",
+        "en": "Outcome"
+      },
+      "introduction": {
+        "es": "QuikForms App reúne procesos vinculados a clientes, formularios digitales, integraciones y tareas operativas en una <strong>plataforma empresarial centralizada</strong>.",
+        "en": ""
       },
       "decisionsIntro": {
         "es": "",
         "en": ""
       },
       "visualLanguage": {
-        "es": "",
-        "en": "",
-        "bullets": []
+        "es": "El sistema visual extiende el ecosistema Quik! mediante un <strong>lenguaje de interfaz limpio</strong> y orientado a entornos empresariales, construido alrededor de la usabilidad y la claridad de la información. <br><br>El resultado es una plataforma diseñada para sentirse <strong>estructurada, confiable y accesible</strong>, aun frente a la complejidad de los flujos involucrados.",
+        "en": "The visual system extends the Quik! ecosystem through a <strong>clean enterprise-focused interface language</strong> built around usability and information clarity.<br><br>The result is a platform designed to feel <strong>structured, reliable and approachable</strong> despite the complexity of the workflows involved.",
+        "bullets": [
+          {
+            "es": "Uso contenido y funcional del color",
+            "en": "Restrained and functional color usage"
+          },
+          {
+            "es": "Jerarquía visual sólida",
+            "en": "Strong visual hierarchy"
+          },
+          {
+            "es": "Sistemas de layout escalables",
+            "en": "Scalable layout systems"
+          },
+          {
+            "es": "Alta legibilidad",
+            "en": "High readability"
+          },
+          {
+            "es": "Componentes de interfaz modulares",
+            "en": "Modular Ul components"
+          },
+          {
+            "es": "Feedback de interacción ligero",
+            "en": "Lightweight interaction feedback"
+          },
+          {
+            "es": "Patrones operativos consistentes",
+            "en": "Consistent operational patterns"
+          }
+        ]
       },
-      "delivery": {
-        "es": "",
-        "en": ""
+      "brandExtension": {
+        "es": "A partir de la identidad existente de Quik!, <strong>formalicé el nombre</strong> Forms App y apliqué la identidad en la app.",
+        "en": "Building on Quik!’s established identity, <strong>I formalized the Forms App name</strong>, and applied the identity across the app."
       },
-      "outcome": {
-        "es": "El resultado es un <strong>workspace enfocado</strong> que reúne el mantenimiento del portfolio en un flujo visual: <strong>organizar proyectos, actualizar contenido, preparar assets y publicar cambios</strong>.",
-        "en": "The result is a <strong>focused workspace</strong> that centralizes portfolio maintenance into one visual flow: <strong>organize projects, update content, prepare assets, and publish changes</strong>."
-      },
-      "projectName": "Portfolio Editor",
-      "alt": "Portfolio Editor",
-      "project": "portfolio-editor",
-      "clientLogo": "",
-      "team": "Product Designer & Developer",
-      "teamMembers": "Claude, Codex & Me  ",
-      "decisions": [
+      "clientLogo": "img/product/logos/qu-logo.svg",
+      "brandExtensionImages": [
         {
-          "title": {
-            "es": "Organizar proyectos como colecciones visuales",
-            "en": "Organize projects as visual collections"
-          },
-          "description": {
-            "es": "Los proyectos se agrupan en Brand Collection, Featured Projects y Product Design. Los <strong>tiles reordenables</strong> vuelven visible la estructura del portfolio y <strong>facilitan su mantenimiento</strong>.",
-            "en": "Projects are grouped into Brand Collection, Featured Projects, and Product Design. <strong>Reorderable tiles</strong> make the portfolio structure visible and <strong>easy to maintain</strong>."
-          },
-          "image": "img/product/editor/editor-1.webp"
+          "src": "img/product/logos/qfa-logo-full.svg",
+          "span": 8
         },
         {
-          "title": {
-            "es": "Editar contenido en contexto",
-            "en": "Edit content in context"
-          },
-          "description": {
-            "es": "Un <strong>inspector contextual</strong> centraliza metadatos, contenido bilingüe, logos, imágenes, fondos y ajustes de layout. Esto evita <strong>alternar entre múltiples archivos fuente</strong> para actualizar un solo proyecto.",
-            "en": "A <strong>contextual inspector</strong> centralizes project metadata, bilingual copy, logos, images, backgrounds, and layout settings. This avoids <strong>switching between multiple source files</strong> to update a single project."
-          },
-          "image": "img/product/editor/editor-2.webp"
-        },
-        {
-          "title": {
-            "es": "Preparar assets antes de publicar",
-            "en": "Prepare assets before publishing"
-          },
-          "description": {
-            "es": "La <strong>conversión integrada a WebP</strong> muestra imágenes pendientes, peso de archivo y estado de procesamiento. La conexión con la carpeta, el <strong>estado de guardado y los controles de publicación</strong> mantienen los cambios vinculados al sitio.",
-            "en": "<strong>Built-in WebP conversion</strong> surfaces pending images, file sizes, and processing status. Folder connection, <strong>save-state feedback, and publishing controls</strong> keep content changes tied to the portfolio source."
-          },
-          "image": "img/product/editor/editor-3.webp"
-        },
-        {
-          "title": {
-            "es": "Centralizar configuraciones compartidas",
-            "en": "Centralize shared settings"
-          },
-          "description": {
-            "es": "Un <strong>área de configuración general</strong> reúne recursos de marca, navegación, enlaces de contacto, CV y textos bilingües. Esto mantiene <strong>consistente el contenido compartido del sitio</strong> sin editar cada página por separado.",
-            "en": "A <strong>dedicated general settings area</strong> brings brand assets, navigation, contact links, CV files, and bilingual copy into one place. This keeps <strong>shared site content consistent</strong> without editing individual pages separately."
-          },
-          "image": "img/product/editor/editor-4.webp"
+          "src": "img/product/logos/qfa-colors.webp",
+          "span": 8
         }
-      ],
-      "clientLogoSize": 50,
-      "heroImage": "img/product/editor/editor-hero-1.webp"
+      ]
     }
   ],
   "tiles": [],

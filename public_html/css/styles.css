@@ -1785,7 +1785,6 @@ body.scroll-lock {
   pointer-events: none;
   z-index: 99999;
   will-change: transform;
-  transform: translateZ(0);
 }
 
 @media (hover: hover) and (pointer: fine) {
