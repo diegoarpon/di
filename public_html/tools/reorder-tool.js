@@ -175,7 +175,6 @@ function imgsForProject(projectId) {
 // ── Restore on load ───────────────────────────────────────────────────────────
 
 window.addEventListener('load', async () => {
-  console.log('LOAD fired, dirHandle:', dirHandle);
   if (dirHandle) return;
   const saved = await dbGet('dir');
   if (!saved) return;

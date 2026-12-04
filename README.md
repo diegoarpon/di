@@ -25,22 +25,29 @@ public_html/
 │   └── styles.css              # Todos los estilos
 ├── js/
 │   ├── translations.js         # Strings ES/EN + footer quotes + updateVersionLabel()
-│   ├── brand-config.js         # Fetch de JSONs + buildBrandCreationItems()
+│   ├── brand-config.js         # Fetch de JSONs + buildBrandCollectionItems()
 │   ├── main.js                 # Lógica principal
 │   ├── hover-gsap.js           # Animaciones pixel hover con GSAP
 │   └── cursor.js               # Cursor personalizado (solo desktop)
-├── brand-creation.json         # Datos de tiles — Brand Creation
-├── brand-development.json      # Datos de tiles — Brand Development + galerías
-├── product-design.json         # Datos de tiles — Product Design
+├── data/
+│   ├── brand-collection.json   # Datos de tiles — Brand Collection
+│   ├── featured-projects.json  # Datos de tiles — Featured Projects + galerías
+│   ├── product-design.json     # Datos de tiles — Product Design
+│   └── general.json            # Recursos globales: textos, favicon, color primario
 ├── img/
-│   ├── backgrounds/            # Fondos de tiles (.webp, .mp4)
-│   ├── logos/                  # Logos de clientes (.svg, .webp)
-│   ├── visuals/                # Imágenes de galería por proyecto
-│   └── new_visuals/            # Imágenes nuevas pendientes de integrar
+│   ├── brands/
+│   │   ├── backgrounds/        # Fondos de tiles brand collection (.webp, .mp4)
+│   │   └── logos/              # Logos de clientes (.svg, .webp)
+│   ├── featured/               # Imágenes de galería por proyecto (featured projects)
+│   └── product/                # Imágenes y logos de product design
+├── cv/                         # CVs descargables (ES/EN)
 ├── fonts/                      # FG Futurist TRIAL (OTF, WOFF, WOFF2)
 ├── design-kit/                 # Design kit de Virtualmind (embebido via iframe)
-├── admin/                      # Decap CMS (solo entorno test)
-├── api/                        # Auth handlers para Decap CMS
+├── tools/
+│   ├── reorder-tool.html       # Herramienta de reordenamiento de tiles (local)
+│   └── reorder-tool.js         # Lógica del reorder tool (File System Access API)
+├── sitemap.xml
+├── robots.txt
 └── vercel.json                 # Headers de seguridad (CSP, X-Frame-Options, etc.)
 ```
 
@@ -48,13 +55,15 @@ public_html/
 
 ```html
 <script src="js/translations.js" defer></script>   <!-- 1. currentLang, t(), translations -->
-<script src="js/brand-config.js" defer></script>   <!-- 2. fetch JSONs, buildBrandCreationItems() -->
+<script src="js/brand-config.js" defer></script>   <!-- 2. fetch JSONs, buildBrandCollectionItems() -->
 <script src="js/main.js" defer></script>           <!-- 3. render, tabs, tema, idioma -->
 <script src="js/hover-gsap.js" defer></script>     <!-- 4. initGsapHovers() -->
 <script src="js/cursor.js" defer></script>         <!-- 5. cursor gooey -->
 ```
 
 El orden importa: `translations.js` define `currentLang` y `t()` que usan todos los demás.
+
+En `project.html` solo se cargan `translations.js`, `main.js` y `cursor.js` — no `brand-config.js` ni `hover-gsap.js`.
 
 ---
 
@@ -65,7 +74,6 @@ El orden importa: `translations.js` define `currentLang` y `t()` que usan todos 
 | `main` | — | Producción estable |
 | `test` | `main` | Rama de trabajo principal |
 | `dev` | `test` | Desarrollo activo, en sync con `test` |
-| `hybrid` | `main` | Experimento separado — **no mezclar con `test`/`dev`** |
 
 **Nunca pushear directamente a `main`.**
 
@@ -92,13 +100,14 @@ git checkout dev && git merge test && git push origin dev && git checkout test
 
 Se carga primero. Define:
 
-- `currentLang` — lee `localStorage.getItem('language')` o default `'en'`
-- `APP_VERSION` — string de versión (ej. `"7.2"`)
-- `translations` — objeto con claves `en` y `es`, cada una con los strings de la UI
+- `currentLang` — lee `localStorage.getItem('language')`. Si no existe, detecta el idioma del browser (`navigator.language`), default `'en'`
+- `APP_VERSION` — string de versión (ej. `"7.4"`)
+- `translations` — objeto con claves `en` y `es`, cada una con los strings de la UI. Se fusiona con `data/general.json` al cargar
 - `t(key)` — helper que devuelve el string traducido para `currentLang`
-- `updateVersionLabel()` — escribe `v7.2 — mes año` en `#version-label`
-- `updateFooter(category, keepCurrent?)` — rota quotes del footer por tab
-- `_footerQuotes` — pool de citas por categoría (`brand-creation`, `brand-development`, `product-design`)
+- `updateVersionLabel()` — escribe `v7.4 — mes año` en `#version-label`
+- `updateFooter(category, keepCurrent?)` — rota quotes del footer por tab. Usa `window.__footerQuotes` (de `general.json`) con fallback a `_footerQuotes` hardcodeado
+- `_footerQuotes` — pool de citas por categoría (`brand-collection`, `featured-projects`, `product-design`)
+- `window.generalTextsPromise` — Promise que resuelve cuando `general.json` terminó de cargar. `main.js` hace `await` sobre ella antes de renderizar
 
 Los strings se aplican en el HTML via atributos `data-i18n`. `switchLanguage()` en `main.js` los actualiza.
 
@@ -106,23 +115,25 @@ Los strings se aplican en el HTML via atributos `data-i18n`. `switchLanguage()` 
 
 ### `brand-config.js`
 
-Hace `Promise.all` con tres `fetch()` en paralelo:
+Hace `Promise.allSettled` con tres `fetch()` en paralelo desde `data/`:
 
 ```
-brand-creation.json   → brandCreationItems  → renderBrandCreationGrid() + addCol4Panels()
-brand-development.json → brandDevItems      → renderBrandCreationGrid('brand-development-grid')
-product-design.json   → brandPdItems        → renderProductDesignGrid()
+brand-collection.json   → brandCollectionItems   → renderBrandCollectionGrid() + addCol4Panels()
+featured-projects.json  → featuredProjectsItems  → renderBrandCollectionGrid('featured-projects-grid')
+product-design.json     → brandPdItems           → renderProductDesignGrid()
 ```
 
-Cuando termina llama `window.signalDataReady()`, que resuelve `dataReadyPromise` en `main.js` y dispara el reveal inicial.
+Tiene un timeout de 8s: si los fetches no terminan, llama `window.signalDataReady()` igual para evitar que la página quede en loading infinito. El timeout se cancela con `clearTimeout` cuando los fetches terminan normalmente.
 
-**`buildBrandCreationItems(logos)`** — transforma los entries del JSON en objetos que `createBrandTile()` entiende:
+Cuando termina llama `window.initGsapHovers()` una sola vez y luego `window.signalDataReady()`, que resuelve `dataReadyPromise` en `main.js` y dispara el reveal inicial.
+
+**`buildBrandCollectionItems(logos)`** — transforma los entries del JSON en objetos que `createBrandTile()` entiende:
 
 - Si `entry.type === "text"` → tile de texto
 - Si `entry.stack` → layout `"stacked"` (columna con dos tiles apilados)
 - Si no → layout `"single"` (tile normal)
 
-Los tiles de brand development se pasan con `showLabel: true` forzado, lo que activa el layout interno con título e industria.
+Los tiles de featured projects se pasan con `showLabel: true` forzado, lo que activa el layout interno con título e industria.
 
 ---
 
@@ -130,28 +141,40 @@ Los tiles de brand development se pasan con `showLabel: true` forzado, lo que ac
 
 Todo el código de UI. Funciones principales:
 
+#### Seguridad (definidas al inicio, usadas en todo el archivo)
+
+- **`sanitizeHTML(html)`** — limpia HTML antes de inyectarlo al DOM. Solo permite tags: `a`, `br`, `img`, `span`, `strong`, `em`. **Siempre usar antes de `innerHTML`.**
+- **`_safeSrc(src)`** — valida paths de imágenes: acepta `[a-zA-Z0-9_\-./]+` o `https?://`. Retorna `''` si inválido
+- **`_safeSize(val)`** — valida valores numéricos de tamaño. Retorna `null` si inválido
+- **`_safeCSSValue(val, pattern)`** — valida valores CSS contra un regex
+
+#### Fade in de imágenes
+
+- **`initImgFade(img)`** — aplica `opacity:0` + `transition: opacity 0.4s` a imágenes no-SVG. Guard `data-fade-init` evita doble inicialización. Se llama en `createBrandLogo`, `renderBrandCollectionGrid`, `renderProductDesignGrid`, y desde un `MutationObserver` global que cubre imágenes dinámicas
+
 #### Render
 
-- **`renderBrandCreationGrid(items, containerId?)`** — renderiza brand creation y brand development. `containerId` default: `"brand-creation-grid"`
+- **`renderBrandCollectionGrid(items, containerId?)`** — renderiza brand collection y featured projects. `containerId` default: `"brand-collection-grid"`
 - **`renderProductDesignGrid(items)`** — renderiza product design con layout distinto (usa `createDevInner`)
-- **`createBrandTile(config)`** — crea un tile individual. Maneja: bgImage lazy, bgVideo, logos, label, project link, pixel colors
+- **`createBrandTile(config)`** — crea un tile individual. Maneja: bgImage lazy (`_bgObserver`), bgVideo (`_videoObserver`), logos, label, project link, pixel colors
 - **`createBrandWrapper(item)`** — crea el `<article>` con guides y shell
 - **`createBrandSingleItem(item)`** / **`createBrandStackedItem(item)`** — wrappers para cada layout
-- **`createBrandLogo(logo)`** — crea un `<img>` con soporte para `darkSrc`, `logoSize`, `invertLogo`, `noFilterDark`
-- **`createDevInner(logos, title, metaText, arrowText, bottomLogos, showTool)`** — layout interno de tiles brand development y product design
+- **`createBrandLogo(logo)`** — crea un `<img>` con soporte para `darkSrc`, `logoSize`, `invertLogo`, `noFilterDark`. Llama `initImgFade`
+- **`createDevInner(logos, title, metaText, arrowText, bottomLogos, showTool)`** — layout interno de tiles featured projects y product design
 
-#### Hover overlay (brand creation)
+#### Hover overlay (brand collection)
 
-- **`addCol4Panels()`** — recorre todos los tiles de `#brand-creation` y les inyecta el `.brand-hover-text` con nombre, año, industria, logo y flecha `↗`. Al final llama `initGsapHovers()`. Se llama después de cada render y cambio de idioma.
+- **`addCol4Panels()`** — recorre todos los tiles de `#brand-collection` y les inyecta el `.brand-hover-text` con nombre, año, industria, logo y flecha. Al final llama `initGsapHovers()`. Se llama después de cada render y cambio de idioma, siempre dentro de `requestAnimationFrame`
 
 #### Tabs
 
-- **`showContent(category, isInitial?)`** — cambia de tab. Categorías válidas: `brand-creation`, `brand-development`, `product-design`. Si `isInitial`, espera `dataReadyPromise` antes de mostrar. Persiste en `localStorage('activeTab')`.
+- **`showContent(category, isInitial?, skipUrlUpdate?)`** — cambia de tab. Categorías válidas: `brand-collection`, `featured-projects`, `product-design`. Si `isInitial`, espera `dataReadyPromise` antes de mostrar. Persiste en `localStorage('activeTab')`. Actualiza la URL con `history.replaceState`
+- **`goHome()`** — navega a `brand-collection` limpiando el param `?tab` de la URL
 
 #### Idioma y tema
 
 - **`switchLanguage(lang)`** — actualiza todos los `[data-i18n]`, el link del CV, llama `_onSwitchLanguage` si existe (usado en `project.html`), re-renderiza el grid activo
-- **`switchTheme(theme)`** — aplica `data-theme` en `<html>`, swapea logos dark/light, actualiza pixel grids activos, actualiza íconos de tema
+- **`switchTheme(theme)`** — aplica `data-theme` en `<html>`, swapea logos dark/light, actualiza íconos de tema
 - **`applyDarkSrcSwap()`** — swapea `img[data-light-src]` / `img[data-dark-src]` según tema actual
 
 #### Navegación
@@ -159,13 +182,6 @@ Todo el código de UI. Funciones principales:
 - **`toggleSidebar()`** — abre/cierra sidebar en mobile/tablet con animación de items
 - **`initScrollToggle()`** — agrega clase `.scrolled` al toggle cuando el body scrollea >200px
 - **`initSwipeClose()`** — cierra sidebar con swipe left en touch
-
-#### Seguridad
-
-- **`sanitizeHTML(html)`** — limpia HTML antes de inyectarlo al DOM. Solo permite tags: `a`, `br`, `img`, `span`, `strong`, `em`. Siempre usar antes de `innerHTML`.
-- **`_safeSrc(src)`** — valida paths de imágenes (solo caracteres seguros)
-- **`_safeSize(val)`** — valida valores numéricos de tamaño
-- **`_safeCSSValue(val, pattern)`** — valida valores CSS contra un regex
 
 #### Navegación a proyectos
 
@@ -186,7 +202,7 @@ El fade dura 500ms via `.content-area.fading { opacity: 0 }`.
 
 Tres funciones de hover, cada una para una sección distinta:
 
-#### `initPixelHover(tile)` — Brand Creation
+#### `initPixelHover(tile)` — Brand Collection
 
 Hover con pixel fill animado + texto overlay. Requiere que el tile ya tenga `.brand-hover-text` (lo agrega `addCol4Panels()`).
 
@@ -195,9 +211,9 @@ Hover con pixel fill animado + texto overlay. Requiere que el tile ya tenga `.br
 
 El color del pixel grid se determina en runtime según el tema: `var(--manteca)` en light, `var(--blackest)` en dark.
 
-**Importante**: `initPixelHover` no tiene guard (`_pixelHoverInit`). Si se llama múltiples veces sobre el mismo tile (por re-renders), acumula listeners. Esto es inofensivo pero hay que tenerlo en cuenta.
+**Importante**: `initPixelHover` no tiene guard (`_pixelHoverInit`). Si se llama múltiples veces sobre el mismo tile acumula listeners. Inofensivo en la práctica porque `addCol4Panels()` elimina y recrea el `.brand-hover-text` antes de llamarlo.
 
-#### `initPixelHoverVariant(tile, variant)` — Brand Development
+#### `initPixelHoverVariant(tile, variant)` — Featured Projects
 
 Tiene guard `tile._pixelHoverInit`. Variantes disponibles:
 
@@ -211,21 +227,21 @@ Tiene guard `tile._pixelHoverInit`. Variantes disponibles:
 
 Si el tile tiene `data-hover-color` o `data-pixel-color`, sobreescribe el color de la variante.
 
-Brand development usa `dissolve` en desktop. En mobile no se inicializa (solo el pixel grid locked de product design).
+Featured projects usa `dissolve` en desktop. En mobile no se inicializa.
 
 #### `initPixelHoverSimple(tile, locked)` — Product Design
 
-Tiene guard `tile._pixelHoverInit`. Si `locked: true`, aplica el pixel grid estático al 95% de opacidad sin hover. Si `locked: false`, hover normal.
+Tiene guard `tile._pixelHoverInit`. Si `locked: true`, aplica el pixel grid estático al 95% de opacidad sin hover (mobile). Si `locked: false`, hover normal (desktop).
 
 #### `initGsapHovers()`
 
-Función global que inicializa los tres tipos. Se llama desde `addCol4Panels()` y desde `brand-config.js` después del render.
+Función global que inicializa los tres tipos. Se llama **una sola vez** desde `brand-config.js` al terminar todos los fetches, y también desde `addCol4Panels()` después de cada re-render de brand collection.
 
 ```js
 function initGsapHovers() {
-  // brand creation: initPixelHover en todos los tiles
-  // brand development: initPixelHoverVariant('dissolve') solo en desktop
-  // product design: initPixelHoverSimple(locked) en mobile, initPixelHoverVariant en desktop
+  // brand collection: initPixelHover en todos los tiles
+  // featured projects: initPixelHoverVariant('dissolve') solo en desktop
+  // product design: initPixelHoverSimple(locked=true) en mobile, initPixelHoverVariant en desktop
 }
 window.initGsapHovers = initGsapHovers;
 ```
@@ -235,8 +251,21 @@ window.initGsapHovers = initGsapHovers;
 ### `cursor.js`
 
 Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` con `◆` rotado 45° en hover sobre elementos interactivos. El color cambia según contexto:
-- Tiles de brand creation: `var(--main-color)`
+- Tiles de brand collection: `var(--main-color)`
 - Otros tiles: `var(--whitest)`
+
+El `cursor: none` se aplica solo via CSS (`@media (hover: hover) and (pointer: fine)`), nunca hardcodeado en el HTML.
+
+---
+
+### `reorder-tool` (local)
+
+Herramienta de desarrollo en `tools/reorder-tool.html`. Permite reordenar tiles de los tres JSONs con drag & drop y guardar directamente al filesystem via **File System Access API** (solo Chrome/Edge).
+
+- Requiere seleccionar la carpeta `public_html/data/` al abrir
+- Persiste el `dirHandle` en IndexedDB para no pedirlo en cada recarga
+- `saveAll()` verifica permisos antes de escribir (`queryPermission` / `requestPermission`)
+- No funciona en Firefox ni Safari (API no soportada)
 
 ---
 
@@ -261,7 +290,7 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
 --fs-nav-mobile             /* sidebar mobile */
 --fs-nav-tablet             /* sidebar tablet */
 --fs-heading                /* h1 de tabs y project */
---fs-heading-tile           /* h2 dentro de tiles brand dev */
+--fs-heading-tile           /* h2 dentro de tiles featured projects */
 --fs-hover-name             /* nombre en hover overlay */
 --fs-tile-text              /* texto en overlays, tags, footer */
 --fs-tile-body              /* texto largo en tiles tipo texto */
@@ -300,16 +329,16 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
 - `.active` — tab activo, botón de idioma/tema activo
 - `.open` — sidebar abierta
 - `.fading` — content-area con `opacity: 0` (transición de página)
-- `.pixel-active` — tile con hover activo en brand creation
+- `.pixel-active` — tile con hover activo en brand collection
 - `.tile-bg-loaded` — tile con bgImage cargada (activa el `::before` con la imagen)
 - `.theme-transitioning` — fuerza transiciones de color en todo el DOM durante el cambio de tema
-- `.safari-browser` — clase en `<html>` para fixes específicos de Safari
+- `.scroll-lock` — bloquea scroll durante fade in/out en `project.html`
 
 ---
 
 ## Estructura de datos
 
-### `brand-creation.json`
+### `data/brand-collection.json`
 
 ```json
 {
@@ -318,7 +347,7 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
       "order": 1,
       "size": "tile-xl",
       "span": 4,
-      "src": "img/logos/nombre-logo.svg",
+      "src": "img/brands/logos/nombre-logo.svg",
       "alt": "Nombre del cliente",
       "logoSize": 200,
       "invertLogo": false,
@@ -326,7 +355,7 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
       "noFilterDark": false,
       "multi": "",
       "multiLogoSize": 0,
-      "bgImage": "img/backgrounds/nombre.webp",
+      "bgImage": "img/brands/backgrounds/nombre.webp",
       "bgPosition": "center",
       "bgVideo": "",
       "workType": "Branding",
@@ -337,7 +366,7 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
       "hoverColor": "",
       "label": {
         "name": "Nombre visible",
-        "src": "img/logos/nombre-logo.svg",
+        "src": "img/brands/logos/nombre-logo.svg",
         "invertLogo": false,
         "logoSize": 80,
         "es": { "industry": "Industria", "workType": "Tipo de trabajo" },
@@ -356,15 +385,16 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
 | `size` | `"tile-xl"` o `"tile"` |
 | `span` | Columnas del grid: `4` = mitad, `6` = dos tercios, `8` = completo |
 | `project` | ID del proyecto — activa click y navegación a `project.html?p=ID` |
-| `projectLink` | URL directa — muestra la flecha `↗` en el hover overlay |
+| `projectLink` | URL directa — muestra la flecha en el hover overlay |
 | `label` | Datos del overlay de hover (nombre, logo, industria, tipo de trabajo) |
 | `pixelColor` | Color del pixel grid, sobreescribe el default por tema |
-| `hoverColor` | Color alternativo para el hover (brand development) |
-| `invertLogo` | Aplica `filter: brightness(0)` al logo (para logos negros sobre fondo oscuro) |
+| `hoverColor` | Color alternativo para el hover |
+| `invertLogo` | Aplica `filter: brightness(0)` al logo |
 | `noFilterDark` | Evita la inversión automática en dark mode |
 | `darkSrc` | Versión alternativa del logo para dark mode |
 | `multi` | Segunda imagen de logo (para tiles con dos logos) |
 | `bgVideo` | Path a `.mp4` — se reproduce en loop, muted, lazy |
+| `enabled` | `false` oculta el tile sin eliminarlo del JSON |
 
 **Tile de texto** (tipo especial):
 
@@ -383,28 +413,28 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
 {
   "span": 4,
   "stack": [
-    { "size": "tile-xl", "src": "...", ... },
-    { "size": "tile-xl", "src": "...", ... }
+    { "size": "tile-xl", "src": "...", "bgImage": "..." },
+    { "size": "tile-xl", "src": "...", "bgImage": "..." }
   ]
 }
 ```
 
 ---
 
-### `brand-development.json`
+### `data/featured-projects.json`
 
 ```json
 {
-  "brandDevelopment": [
+  "featuredProjects": [
     {
       "order": 1,
-      "src": "img/logos/nombre-logo.svg",
+      "src": "img/brands/logos/nombre-logo.svg",
       "alt": "Nombre",
       "size": "tile-xl",
       "span": 6,
       "logoSize": 250,
       "invertLogo": true,
-      "bgImage": "img/backgrounds/nombre-dev.webp",
+      "bgImage": "img/featured/nombre/bg.webp",
       "hoverColor": "var(--main-color)",
       "project": "nombre-proyecto",
       "projectName": "Nombre completo del proyecto",
@@ -419,18 +449,18 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
       },
       "hideProjectMeta": false,
       "gallery": [
-        { "src": "img/visuals/nombre/imagen.webp", "cols": 3 },
-        { "src": "img/visuals/nombre/imagen2.webp", "cols": 3, "caption": { "es": "Pie de foto", "en": "Caption" } },
+        { "src": "img/featured/nombre/imagen.webp", "cols": 3 },
+        { "src": "img/featured/nombre/imagen2.webp", "cols": 3, "caption": { "es": "Pie de foto", "en": "Caption" } },
         {
           "type": "text",
           "cols": 1,
           "bg": "#color",
           "text": { "es": "Texto", "en": "Text" },
           "textSize": "1.25rem",
-          "logo": "img/logos/nombre-logo.svg",
+          "logo": "img/brands/logos/nombre-logo.svg",
           "logoSize": 60
         },
-        { "src": "img/visuals/nombre/video.mp4", "cols": 4, "loop": true }
+        { "src": "img/featured/nombre/video.mp4", "cols": 4, "loop": true }
       ]
     }
   ]
@@ -450,29 +480,64 @@ Cursor gooey animado solo en desktop (`pointer: fine`). Elemento `#cursor-dot` c
 
 ---
 
-### `product-design.json`
+### `data/product-design.json`
 
 ```json
 {
   "productDesign": [
     {
       "order": 1,
-      "src": "img/visuals/logos/nombre-logo.svg",
+      "src": "img/product/logos/nombre-logo.svg",
       "span": 6,
       "logoSize": 100,
-      "hoverColor": "var(--mint)",
+      "hoverColor": "var(--main-color)",
       "title": { "es": "Nombre del proyecto", "en": "Project name" },
       "subtitle": { "es": "Descripción corta", "en": "Short description" },
       "year": "2024",
+      "project": "nombre-proyecto",
       "URLFigma": "https://www.figma.com/...",
-      "secondaryLogo": "img/logos/otro-logo.svg",
-      "secondaryLogoSize": 60
+      "secondaryLogo": "img/brands/logos/otro-logo.svg",
+      "secondaryLogoSize": 60,
+      "enabled": true
     }
   ]
 }
 ```
 
-Los tiles de product design no tienen galería. El click abre `URLFigma` en nueva pestaña.
+Los tiles de product design con `project` definido navegan a `project.html` donde se renderiza el case study completo. Los que solo tienen `URLFigma` abren Figma en nueva pestaña.
+
+---
+
+### `data/general.json`
+
+Configuración global del sitio. Se carga en `translations.js` via `window.generalTextsPromise`.
+
+```json
+{
+  "texts": {
+    "intro": { "es": "...", "en": "..." },
+    "featuredProjectsIntro": { "es": "...", "en": "..." },
+    "productDesignIntro": { "es": "...", "en": "..." },
+    "brandCollection": { "es": "...", "en": "..." },
+    "featuredProjects": { "es": "...", "en": "..." },
+    "productDesign": { "es": "...", "en": "..." },
+    "cv": { "es": "cv/cv_es.pdf", "en": "cv/cv_en.pdf" },
+    "footerQuotes": {
+      "brand-collection": [ { "es": { "quote": "...", "author": "..." }, "en": { ... } } ],
+      "featured-projects": [ ... ],
+      "product-design": [ ... ]
+    }
+  },
+  "resources": {
+    "favicon": "img/square.svg",
+    "logo": "img/logo-estudio-d-alt.svg",
+    "logoDark": "img/logo-estudio-d-dark-alt.svg",
+    "primaryColor": "#ff7518"
+  }
+}
+```
+
+Si `general.json` no carga, el sitio usa los valores hardcodeados en `translations.js` como fallback.
 
 ---
 
@@ -480,7 +545,7 @@ Los tiles de product design no tienen galería. El click abre `URLFigma` en nuev
 
 ```
 index.html  →  project.html?p=ID   (click en tile con `project` definido)
-project.html  →  index.html?tab=brand-development   (botón volver)
+project.html  →  index.html?tab=featured-projects   (botón volver)
 ```
 
 Todas las navegaciones usan fade de 500ms:
@@ -491,11 +556,13 @@ Todas las navegaciones usan fade de 500ms:
 
 En `project.html`, `pageshow` con `e.persisted` (bfcache) remueve `.fading` y recarga si el grid está vacío.
 
+`project.html` tiene un safety net: si algo falla y `.fading` no se remueve en 8s, se remueve igual.
+
 ---
 
 ## Idioma y tema
 
-- **Idioma**: `localStorage.getItem('language')` → `'es'` o `'en'`. Default: `'en'`
+- **Idioma**: `localStorage.getItem('language')` → `'es'` o `'en'`. Si no existe, se detecta del browser. Default: `'en'`
 - **Tema**: `localStorage.getItem('theme')` → `'light'` o `'dark'`. Default: `'light'`
 - El tema se aplica en `<html data-theme="...">` via script inline antes del render para evitar flash
 - Los logos con versión dark usan `data-light-src` / `data-dark-src` en el `<img>`, swapeados por `applyDarkSrcSwap()`
@@ -521,10 +588,11 @@ Para agregar una rama al deploy de Vercel, configurarla desde el dashboard.
 ## Reglas importantes
 
 - **No pushear a `main` directamente** — siempre via `test` → `dev`
-- **No mezclar `hybrid` con `test`/`dev`** — son líneas de desarrollo separadas
 - **No agregar dependencias JS** — el stack es intencional: HTML + CSS + Vanilla JS
 - **Siempre usar `sanitizeHTML()` antes de `innerHTML`** — nunca inyectar strings externos sin sanitizar
 - **Siempre usar `_safeSrc()` para paths de imágenes** — evita XSS via URLs maliciosas
 - **El orden de los scripts importa** — `translations.js` debe cargarse antes que `brand-config.js` y `main.js`
-- **`addCol4Panels()` debe llamarse después de `renderBrandCreationGrid()`** — y siempre dentro de un `requestAnimationFrame` para que el DOM esté listo
-- **`initPixelHover` no tiene guard** — si se llama múltiples veces acumula listeners. No es un bug crítico pero hay que saberlo
+- **`addCol4Panels()` debe llamarse después de `renderBrandCollectionGrid()`** — siempre dentro de `requestAnimationFrame`
+- **`initGsapHovers()` se llama una sola vez** — desde `brand-config.js` al terminar los fetches. Llamadas adicionales desde `addCol4Panels()` son seguras porque `initPixelHoverVariant` e `initPixelHoverSimple` tienen guard `_pixelHoverInit`
+- **`initPixelHover` no tiene guard** — acumula listeners si se llama múltiples veces. Inofensivo porque `addCol4Panels()` recrea el DOM del tile antes de llamarlo
+- **`og:image` debe ser JPG o PNG** — webp no es soportado por Facebook/LinkedIn/WhatsApp

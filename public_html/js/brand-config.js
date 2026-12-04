@@ -69,11 +69,16 @@ let brandCollectionItems = [];
 let featuredProjectsItems = [];
 let brandPdItems = [];
 
+const _dataTimeout = setTimeout(() => {
+    if (typeof window.signalDataReady === "function") window.signalDataReady();
+}, 8000);
+
 Promise.allSettled([
     fetch("data/brand-collection.json").then(r => r.json()),
     fetch("data/featured-projects.json").then(r => r.json()),
     fetch("data/product-design.json").then(r => r.json())
 ]).then(([creationResult, devResult, pdResult]) => {
+    clearTimeout(_dataTimeout);
     const errorMsg = '<p style="padding:2rem;opacity:0.5">Error al cargar los proyectos. Recargá la página.</p>';
 
     if (creationResult.status === 'fulfilled') {
@@ -95,7 +100,6 @@ Promise.allSettled([
             const sortedDev = [...devData.featuredProjects].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
             featuredProjectsItems = buildBrandCollectionItems(sortedDev.map(e => ({ ...e, showLabel: true })));
             renderBrandCollectionGrid(featuredProjectsItems, "featured-projects-grid");
-            if (typeof window.initGsapHovers === "function") window.initGsapHovers();
         }
     } else {
         console.error("Error loading featured-projects.json:", devResult.reason);
@@ -109,7 +113,6 @@ Promise.allSettled([
             brandPdItems = [...pdData.productDesign].filter(item => item.enabled !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
             if (document.getElementById("product-design-grid")) {
                 renderProductDesignGrid(brandPdItems);
-                if (typeof window.initGsapHovers === "function") window.initGsapHovers();
             }
         }
     } else {

@@ -18,6 +18,21 @@ function sanitizeHTML(html) {
   return doc.body.innerHTML;
 }
 
+function initImgFade(img) {
+  if (!img || img.src.endsWith('.svg') || img.dataset.fadeInit) return;
+  img.dataset.fadeInit = '1';
+  img.style.opacity = '0';
+  img.style.transition = 'opacity 0.4s ease-in-out';
+  if (img.complete && img.naturalWidth > 0) {
+    img.style.opacity = '1';
+  } else {
+    img.addEventListener('load', () => { img.style.opacity = '1'; }, { once: true });
+    img.addEventListener('error', () => { img.style.opacity = '1'; }, { once: true });
+  }
+}
+
+window.initImgFade = initImgFade;
+
 let _resolveData;
 const dataReadyPromise = new Promise(r => { _resolveData = r; });
 window.signalDataReady = () => { _resolveData(); };
@@ -474,6 +489,7 @@ function createBrandLogo(logo) {
     }
     if (logo.invertLogo) img.style.filter = "brightness(0) invert(1)";
     if (logo.noFilterDark) img.classList.add("logo-no-filter-dark");
+    initImgFade(img);
     return img;
 }
 
@@ -683,6 +699,7 @@ function renderProductDesignGrid(items) {
         }
         wrapper.appendChild(tile);
         container.appendChild(wrapper);
+        wrapper.querySelectorAll('img').forEach(initImgFade);
     });
 }
 
@@ -718,9 +735,26 @@ function renderBrandCollectionGrid(items, containerId = "brand-collection-grid")
             });
         }
         container.appendChild(element);
+        element.querySelectorAll('img').forEach(initImgFade);
     });
     requestAnimationFrame(() => applyDarkSrcSwap());
 }
 
 
 window.addCol4Panels = addCol4Panels;
+
+// ── Fade in para todas las imágenes no-SVG ────────────────────────────────────
+new MutationObserver(mutations => {
+  for (const m of mutations) {
+    for (const node of m.addedNodes) {
+      if (node.nodeType !== 1) continue;
+      if (node.tagName === 'IMG') initImgFade(node);
+      else node.querySelectorAll('img').forEach(initImgFade);
+    }
+  }
+}).observe(document.documentElement, { childList: true, subtree: true });
+
+// imágenes ya presentes al cargar
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('img').forEach(initImgFade);
+});

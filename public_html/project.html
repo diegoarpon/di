@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" style="cursor:none">
+<html lang="es" id="html-root">
 
 <head>
   <script>
@@ -561,7 +561,7 @@
             <p class="cs-decision-desc">${decDesc}</p>
           </div>
           <div class="cs-decision-screen position-relative">
-            ${d.image ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${d.image}" alt="${d.caption || decTitle || 'Pantalla de decisión'}" loading="lazy" decoding="async" />` : ''}
+            ${d.image ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(d.image)}" alt="${(d.caption || decTitle || 'Pantalla de decisión').replace(/"/g,'&quot;')}" loading="lazy" decoding="async" />` : ''}
           </div>
         </div>
       </div>
@@ -599,7 +599,7 @@
             const beImagesHtml = beImages.map(img => {
               const src = typeof img === 'string' ? img : (img && img.src) || '';
               const span = typeof img === 'string' ? 6 : (img && img.span) || 6;
-              return `<div class="cs-be-tile be-span-${span}"><div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${src}" alt="${currentLang === 'es' ? 'Trabajo de marca' : 'Brand work'}" class="cs-be-image" /></div>`;
+              return `<div class="cs-be-tile be-span-${Number.isInteger(span) && span > 0 ? span : 6}"><div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(src)}" alt="${currentLang === 'es' ? 'Trabajo de marca' : 'Brand work'}" class="cs-be-image" /></div>`;
             }).join('');
             let beSection = '';
             if (beText || beImages.length) {
@@ -635,7 +635,7 @@
         <p class="cs-hero-subtitle">${get("subtitle", "Enterprise Form Experience Platform")}</p>
         <p class="cs-hero-desc">${get("introduction", "")}</p>
         <div class="cs-screen-panel cs-screen-panel--hero">
-          ${get("heroImage") ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${get("heroImage")}" alt="${get("heroCaption", "Hero screen")}" style="max-width:100%;height:auto;display:block;margin:0 auto;" loading="lazy" decoding="async" />` : ''}
+          ${get("heroImage") ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(get("heroImage"))}" alt="${(get("heroCaption", "Hero screen")).replace(/"/g,'&quot;')}" style="max-width:100%;height:auto;display:block;margin:0 auto;" loading="lazy" decoding="async" />` : ''}
         </div>
       </div>
 
@@ -672,7 +672,7 @@
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">Link</span>
-                <a href="${get("URLFigma")}" class="cs-snapshot-link" target="_blank" rel="noopener">↗ Figma</a>
+                <a href="${_safeSrc(get("URLFigma"))}" class="cs-snapshot-link" target="_blank" rel="noopener">↗ Figma</a>
               </div>
             </div>` : ''}
           </div>

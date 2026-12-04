@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" id="html-root" style="cursor:none">
+<html lang="es" id="html-root">
 
 <head>
     <script>
@@ -26,17 +26,16 @@
     <meta property="og:title" content="estudio.d | Branding, Visual Identity & Web Design" />
     <meta property="og:description"
         content="Strategic branding and web design by Diego Fabbri Arpon. 20 years shaping brands and visual identities." />
-    <meta property="og:image" content="https://estudiod.site/img/og-image.webp" />
+    <meta property="og:image" content="https://estudiod.site/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/webp" />
 
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://estudiod.site/" />
     <meta property="twitter:title" content="estudio.d | Branding, Visual Identity & Web Design" />
     <meta property="twitter:description"
         content="Strategic branding and web design by Diego Fabbri Arpon. 20 years shaping brands and visual identities." />
-    <meta property="twitter:image" content="https://estudiod.site/img/og-image.webp" />
+    <meta property="twitter:image" content="https://estudiod.site/img/og-image.jpg" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="img/square.svg" />
@@ -159,7 +158,7 @@
                             <div class="col-auto position-relative">
                                 <img src="img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high"
                                     loading="eager" id="logo-sidebar" />
-                                <script>(function () { var i = document.getElementById('logo-sidebar'); if (i && localStorage.getItem('theme') === 'dark') i.src = 'img/logo-estudio-d-dark-alt.svg'; })();</script>
+                                <script>(function(){var d=localStorage.getItem('theme')==='dark';['logo-sidebar','logo-mobile'].forEach(function(id){var i=document.getElementById(id);if(i&&d)i.src='img/logo-estudio-d-dark-alt.svg';});})();</script>
                                 <div class="guide-v-short"></div>
                             </div>
                         </div>
@@ -235,7 +234,6 @@
                             <div class="col-auto position-relative">
                                 <img src="img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high"
                                     loading="eager" id="logo-mobile" />
-                                <script>(function () { var i = document.getElementById('logo-mobile'); if (i && localStorage.getItem('theme') === 'dark') i.src = 'img/logo-estudio-d-dark-alt.svg'; })();</script>
                                 <div class="guide-v-short"></div>
                             </div>
                         </div>
