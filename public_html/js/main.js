@@ -107,7 +107,14 @@ document.addEventListener("DOMContentLoaded", async function () {
   const hasGridTabs = document.getElementById("brand-collection");
   if (hasGridTabs) {
     const urlTab = new URLSearchParams(window.location.search).get("tab");
-    showContent(urlTab || "brand-collection", true);
+    // Limpia el parámetro ?tab= de la URL al entrar, para que la entrada sea siempre limpia
+    if (urlTab) {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("tab");
+      history.replaceState(null, document.title, cleanUrl.toString());
+    }
+    // skipUrlUpdate=true: no agrega ?tab= a la URL en la carga inicial
+    showContent(urlTab || "brand-collection", true, true);
   }
 });
 
