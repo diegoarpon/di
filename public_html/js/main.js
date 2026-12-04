@@ -528,11 +528,16 @@ function createBrandTile(tileConfig) {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
+    video.setAttribute("webkit-playsinline", "");
     video.preload = tileConfig.aboveTheFold ? "metadata" : "none";
-    video.src = _safeSrc(tileConfig.bgVideo);
+    const src = _safeSrc(tileConfig.bgVideo);
+    video.src = src;
     video.className = "tile-bg-video";
     tile.appendChild(video);
     _videoObserver.observe(video);
+
+    const tryPlay = () => video.play().catch(() => {});
+    video.addEventListener("canplay", tryPlay, { once: true });
   }
   if (tileConfig.overlay) {
     tile.classList.add('tile-overlay');

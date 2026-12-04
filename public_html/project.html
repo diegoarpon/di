@@ -496,6 +496,7 @@
               media.autoplay = true;
               media.muted = true;
               media.playsInline = true;
+              media.setAttribute("webkit-playsinline", "");
               media.loop = item.loop ?? true;
               media.preload = "metadata";
               media.className = "gallery-video";
@@ -847,6 +848,20 @@
       });
     }
   </script>
+  // Reintento de reproducción de videos de la galería tras el primer toque:
+  // iOS bloquea el autoplay hasta que hay interacción del usuario.
+  (function () {
+    document.addEventListener(
+      "touchstart",
+      function retryGalleryVideos() {
+        document.querySelectorAll(".gallery-video").forEach(function (v) {
+          if (v.paused) v.play().catch(function () {});
+        });
+        document.removeEventListener("touchstart", retryGalleryVideos);
+      },
+      { once: true, passive: true }
+    );
+  })();
 </body>
 
 </html>

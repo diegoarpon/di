@@ -1,6 +1,19 @@
 {
   "headers": [
     {
+      "source": "/img/brands/backgrounds/*.mp4",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        },
+        {
+          "key": "Accept-Ranges",
+          "value": "bytes"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
