@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/img/brands/backgrounds/*.mp4",
+      "source": "/img/brands/backgrounds/:path*",
       "headers": [
         {
           "key": "Cache-Control",
