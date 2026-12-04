@@ -34,7 +34,7 @@ const _videoObserver = new IntersectionObserver((entries) => {
       _videoObserver.unobserve(video);
     }
   });
-}, { rootMargin: "200px" });
+}, { rootMargin: "600px" });
 
 const _bgObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -43,7 +43,7 @@ const _bgObserver = new IntersectionObserver((entries) => {
       _bgObserver.unobserve(entry.target);
     }
   });
-}, { rootMargin: "200px" });
+}, { rootMargin: "600px" });
 
 document.addEventListener("DOMContentLoaded", async function () {
   const overlay = document.getElementById("menu-overlay");
