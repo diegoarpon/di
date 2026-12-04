@@ -148,7 +148,7 @@ window.switchLanguage = function (lang) {
   });
 
   const cvLink = document.getElementById("cv-link");
-  if (cvLink) cvLink.href = translations[currentLang]?.cv || (currentLang === "en" ? "cv_diego_fabbri_arpon_en_2026.pdf" : "cv_diego_fabbri_arpon_es_2026.pdf");
+  if (cvLink) cvLink.href = translations[currentLang]?.cv || (currentLang === "en" ? "cv/cv_diego_fabbri_arpon_en_2026.pdf" : "cv/cv_diego_fabbri_arpon_es_2026.pdf");
 
   if (typeof window._onSwitchLanguage === "function") {
     window._onSwitchLanguage(lang);

@@ -134,8 +134,8 @@
           "type": "text",
           "cols": 2,
           "text": {
-            "es": "  Diseño de un <strong>sistema visual</strong> para el Curso y la Diplomatura en Dermatología Funcional y PNIE, aplicado en <strong>piezas web, materiales impresos y customización de la plataforma Moodle</strong>. La propuesta organiza contenidos médicos complejos mediante texturas orgánicas, colores vibrantes, jerarquías tipográficas sólidas y layouts flexibles multiformato.<br> <br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi\" target=\"_blank\">Landing Curso</a><br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi-diplomatura\" target=\"_blank\">Landing Diplomatura</a>",
-            "en": "  Design of a <strong>visual system</strong> for the Course and Diploma Program in Functional Dermatology and PNIE, applied across <strong>web assets, printed materials and Moodle platform customization</strong>. The proposal organizes complex medical content through organic textures, vibrant colors, strong typographic hierarchies and flexible layouts adapted to different formats.<br> <br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi\" target=\"_blank\">Landing Course</a><br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi-diplomatura\" target=\"_blank\">Landing Postgraduate Diploma</a>"
+            "es": "Diseño de un <strong>sistema visual</strong> para el Curso y la Diplomatura en Dermatología Funcional y PNIE, aplicado en <strong>piezas web, materiales impresos y customización de la plataforma Moodle</strong>. La propuesta organiza contenidos médicos complejos mediante texturas orgánicas, colores vibrantes, jerarquías tipográficas sólidas y layouts flexibles multiformato.<br> <br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi\" target=\"_blank\">Landing Curso</a><br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi-diplomatura\" target=\"_blank\">Landing Diplomatura</a>",
+            "en": " Design of a <strong>visual system</strong> for the Course and Diploma Program in Functional Dermatology and PNIE, applied across <strong>web assets, printed materials and Moodle platform customization</strong>. The proposal organizes complex medical content through organic textures, vibrant colors, strong typographic hierarchies and flexible layouts adapted to different formats.<br> <br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi\" target=\"_blank\">Landing Course</a><br> <span class=\"fw-bold\">↗</span> <a class=\"link\" href=\"https://egmarketing.com.ar/ponti-tosi-diplomatura\" target=\"_blank\">Landing Postgraduate Diploma</a>"
           }
         },
         {
@@ -270,7 +270,7 @@
           "cols": 4,
           "text": {
             "es": "<strong>Sistema de piezas impresas</strong>, desarrollado para acompañar la experiencia del evento en distintos momentos: desde el <strong>pitch comercial</strong> y la <strong>presentación a sponsors</strong> hasta la acreditación, orientación e información para participantes, mediante materiales consistentes y funcionales.",
-            "en": "  <strong>Print system</strong> developed to support the event experience across different touchpoints: from the <strong>commercial pitch</strong> and <strong>sponsor presentations</strong> to accreditation, wayfinding and participant information, through consistent and functional materials."
+            "en": "<strong>Print system</strong> developed to support the event experience across different touchpoints: from the <strong>commercial pitch</strong> and <strong>sponsor presentations</strong> to accreditation, wayfinding and participant information, through consistent and functional materials."
           }
         },
         {
@@ -385,8 +385,8 @@
           "type": "text",
           "cols": 4,
           "text": {
-            "es": "  Diseño de un <strong>sistema cohesivo de piezas impresas</strong> para marketing inmobiliario premium, incluyendo brochures de propiedades, fichas comerciales, tarjetas de presentación para brokers e invitaciones privadas. El sistema acompañó distintas etapas del <strong>proceso comercial</strong> mediante fotografía de alto impacto, jerarquía clara de información y detalles de producción refinados, reforzando el <strong>posicionamiento de lujo</strong> de la marca.",
-            "en": "  Design of a <strong>cohesive print system</strong> for premium real estate marketing, including property brochures, listing sheets, broker presentation cards and private invitations. The system supported different stages of the <strong>sales process</strong> through high-impact photography, clear information hierarchy and refined production details, reinforcing the brand’s <strong>luxury positioning</strong> without losing clarity, functionality or commercial effectiveness."
+            "es": "Diseño de un <strong>sistema cohesivo de piezas impresas</strong> para marketing inmobiliario premium, incluyendo brochures de propiedades, fichas comerciales, tarjetas de presentación para brokers e invitaciones privadas. El sistema acompañó distintas etapas del <strong>proceso comercial</strong> mediante fotografía de alto impacto, jerarquía clara de información y detalles de producción refinados, reforzando el <strong>posicionamiento de lujo</strong> de la marca.",
+            "en": "Design of a <strong>cohesive print system</strong> for premium real estate marketing, including property brochures, listing sheets, broker presentation cards and private invitations. The system supported different stages of the <strong>sales process</strong> through high-impact photography, clear information hierarchy and refined production details, reinforcing the brand’s <strong>luxury positioning</strong> without losing clarity, functionality or commercial effectiveness."
           }
         },
         {
@@ -447,63 +447,78 @@
       "gallery": [
         {
           "src": "img/featured/insolito/insolit-story-especiales-medialuna.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolit-story-especiales-edit.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolit-story-especiales-pan-leche.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolit-story-especiales-luna.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-autumn-poster-medialunas.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-autumn-poster-croissant-medialuna.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-autumn-poster-soup.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/1.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/2.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-ig-kuki-1.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-ig-kuki-2.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-ig-painauchocolat-2.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-ig-painauchocolat-1.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/steeeel.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-street-sign.webp",
-          "cols": 2
+          "cols": 2,
+          "type": "image"
         },
         {
           "type": "text",
@@ -515,27 +530,33 @@
         },
         {
           "src": "img/featured/insolito/insolito-leutthe-poster.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-leutthe-poster-alternative.webp",
-          "cols": 3
+          "cols": 3,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-blur-2.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-blur-3.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-blur-1.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-leutthe-stickers.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "type": "text",
@@ -547,15 +568,18 @@
         },
         {
           "src": "img/featured/insolito/insolito-sessions-spring.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/inolito-integra-coffee-rave.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         },
         {
           "src": "img/featured/insolito/insolito-cava.webp",
-          "cols": 1
+          "cols": 1,
+          "type": "image"
         }
       ]
     },
