@@ -529,15 +529,28 @@ function createBrandTile(tileConfig) {
     video.loop = true;
     video.playsInline = true;
     video.setAttribute("webkit-playsinline", "");
-    video.preload = tileConfig.aboveTheFold ? "metadata" : "none";
     const src = _safeSrc(tileConfig.bgVideo);
     video.src = src;
+    // metadata en vez de none: el navegador descarga el encabezado (pocos KB) de
+    // inmediato y el video se puede mostrar sin esperar a descargar todo el archivo.
+    video.preload = "metadata";
     video.className = "tile-bg-video";
     tile.appendChild(video);
     _videoObserver.observe(video);
 
     const tryPlay = () => video.play().catch(() => {});
     video.addEventListener("canplay", tryPlay, { once: true });
+    // Reintento tras 1 s por si el primer play() falló (iOS sin gesto previo).
+    setTimeout(tryPlay, 1000);
+    // Muestra el video tan pronto como tiene los metadatos, no solo cuando
+    // empieza a reproducirse. Así no queda un tile en blanco para siempre.
+    video.addEventListener(
+      "loadedmetadata",
+      () => {
+        video.style.opacity = "1";
+      },
+      { once: true }
+    );
   }
   if (tileConfig.overlay) {
     tile.classList.add('tile-overlay');

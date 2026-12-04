@@ -851,16 +851,18 @@
   // Reintento de reproducción de videos de la galería tras el primer toque:
   // iOS bloquea el autoplay hasta que hay interacción del usuario.
   (function () {
+    function retryGalleryVideos() {
+      document.querySelectorAll(".gallery-video").forEach(function (v) {
+        if (v.paused) v.play().catch(function () {});
+      });
+    }
     document.addEventListener(
       "touchstart",
-      function retryGalleryVideos() {
-        document.querySelectorAll(".gallery-video").forEach(function (v) {
-          if (v.paused) v.play().catch(function () {});
-        });
-        document.removeEventListener("touchstart", retryGalleryVideos);
-      },
+      retryGalleryVideos,
       { once: true, passive: true }
     );
+    // Segundo reintento tras 1 s por si el primer play() falló.
+    setTimeout(retryGalleryVideos, 1000);
   })();
 </body>
 
