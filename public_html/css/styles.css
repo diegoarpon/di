@@ -1786,6 +1786,16 @@ body.scroll-lock {
   font-size: var(--fs-heading-tile);
 }
 
+#product-design-grid h2,
+#product-design-grid .d-flex.gap-2 {
+  position: relative;
+  z-index: var(--z-tile-text);
+}
+
+#product-design-grid h2 {
+  font-size: var(--fs-heading-tile);
+}
+
 /* Gooey cursor */
 #cursor-dot {
   position: fixed;
