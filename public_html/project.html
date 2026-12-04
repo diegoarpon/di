@@ -232,6 +232,12 @@
   <script src="js/main.js" defer></script>
   <script src="js/cursor.js" defer></script>
   <script>
+    function _safeSrc(src) {
+      if (typeof src !== 'string') return '';
+      const s = src.trim();
+      return (/^[a-zA-Z0-9_\-.\/]+$|^https?:\/\//.test(s)) ? s : '';
+    }
+
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("p");
 
@@ -345,7 +351,8 @@
         // Set back link based on section
         const backLinkMap = { featuredProjects: 'featured-projects', productDesign: 'product-design' };
         const backTab = backLinkMap[section] || 'featured-projects';
-        document.getElementById('project-back-link').onclick = (event) => {
+        const backLink = document.getElementById('project-back-link');
+        if (backLink) backLink.onclick = (event) => {
           event.preventDefault();
           fadeNavigate(`index.html?tab=${backTab}`);
         };
@@ -561,7 +568,7 @@
             <p class="cs-decision-desc">${decDesc}</p>
           </div>
           <div class="cs-decision-screen position-relative">
-            ${d.image ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(d.image)}" alt="${(d.caption || decTitle || 'Pantalla de decisión').replace(/"/g,'&quot;')}" loading="lazy" decoding="async" />` : ''}
+            ${d.image ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(d.image)}" alt="${((typeof d.caption === 'object' ? (d.caption[currentLang] || d.caption.es) : d.caption) || decTitle || 'Pantalla de decisión').replace(/"/g,'&quot;')}" loading="lazy" decoding="async" />` : ''}
           </div>
         </div>
       </div>
