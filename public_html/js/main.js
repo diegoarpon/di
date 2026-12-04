@@ -503,7 +503,7 @@ function createBrandTile(tileConfig) {
     }
     const safeBgImage = _safeSrc(tileConfig.bgImage);
     const bgPos = _safeCSSValue(tileConfig.bgPosition || '', /^(top|bottom|left|right|center)(\s+(top|bottom|left|right|center))?$/) || 'center';
-    if (safeBgImage) sheet.sheet.insertRule(`.${uid}.tile-bg-loaded::before { background-image: url(${safeBgImage}); background-position: ${bgPos}; }`, sheet.sheet.cssRules.length);
+    if (safeBgImage) sheet.sheet.insertRule(`.${uid}::before { background-image: url(${safeBgImage}); background-position: ${bgPos}; }`, sheet.sheet.cssRules.length);
     _bgObserver.observe(tile);
   }
   if (tileConfig.bgVideo) {
