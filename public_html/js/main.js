@@ -31,6 +31,7 @@ const _videoObserver = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       if (video.preload === 'none') video.preload = 'metadata';
       video.play().catch(() => {});
+      video.addEventListener('playing', () => video.classList.add('video-loaded'), { once: true });
       _videoObserver.unobserve(video);
     }
   });

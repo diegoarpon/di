@@ -1515,6 +1515,12 @@ body.scroll-lock {
   border-radius: .75rem;
   z-index: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.tile-bg-video.video-loaded {
+  opacity: 1;
 }
 
 .tile-overlay {
@@ -1547,6 +1553,12 @@ body.scroll-lock {
   background-repeat: no-repeat;
   border-radius: .75rem;
   z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.tile-bg-image.tile-bg-loaded::before {
+  opacity: 1;
 }
 
 .tile-bg-image .brand-grid-logo-wrap,
