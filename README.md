@@ -75,7 +75,7 @@ En `project.html` solo se cargan `translations.js`, `main.js` y `cursor.js` — 
 | `test` | `main` | Rama de trabajo principal |
 | `dev` | `test` | Desarrollo activo, en sync con `test` |
 
-**Nunca pushear directamente a `main`.**
+**Solo se pushea a `main` cuando se recibe la señal `CODE RED push main`.**
 
 ### Flujo de trabajo
 
@@ -90,6 +90,9 @@ git push origin test
 
 # pasar a dev
 git checkout dev && git merge test && git push origin dev && git checkout test
+
+# push a main — SOLO cuando se recibe "CODE RED push main"
+git checkout main && git merge test && git push origin main && git checkout test
 ```
 
 ---
