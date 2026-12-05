@@ -68,7 +68,7 @@ function initPixelHover(tile) {
     tile.addEventListener("mouseenter", () => { activate(); tile.classList.add("pixel-active"); });
     tile.addEventListener("mouseleave", () => { deactivate(); tile.classList.remove("pixel-active"); });
   } else {
-    tile.addEventListener("click", () => {
+    tile.addEventListener("click", (e) => {
       if (active) {
         deactivate(); tile.classList.remove("pixel-active");
       } else {
