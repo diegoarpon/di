@@ -68,10 +68,13 @@ function initPixelHover(tile) {
     tile.addEventListener("mouseenter", () => { activate(); tile.classList.add("pixel-active"); });
     tile.addEventListener("mouseleave", () => { deactivate(); tile.classList.remove("pixel-active"); });
   } else {
-    tile.addEventListener("click", () => {
+    tile.addEventListener("click", (e) => {
       if (active) {
+        // Si el click viene del botón "más", dejar que navegue
+        if (e.target.closest('.brand-hover-project-arrow')) return;
         deactivate(); tile.classList.remove("pixel-active");
       } else {
+        e.stopImmediatePropagation();
         document.querySelectorAll("#brand-collection-grid .tile.pixel-active").forEach(t => {
           if (t !== tile) t.click();
         });
