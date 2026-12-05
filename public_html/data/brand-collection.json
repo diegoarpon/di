@@ -6,6 +6,40 @@
       "span": 4,
       "src": "",
       "alt": "",
+      "logoSize": 250,
+      "invertLogo": false,
+      "darkSrc": "",
+      "noFilterDark": false,
+      "multi": "",
+      "multiLogoSize": 0,
+      "bgImage": "img/brands/backgrounds/molde-animate.gif",
+      "bgPosition": "center",
+      "bgVideo": "",
+      "workType": "Branding",
+      "year": "2026",
+      "project": "",
+      "projectLink": "",
+      "label": {
+        "name": "Molde",
+        "src": "img/brands/logos/molde-logo.svg",
+        "invertLogo": true,
+        "logoSize": 80,
+        "es": {
+          "industry": "App para organizar y expandir proyectos gastronómicos",
+          "workType": "Branding"
+        },
+        "en": {
+          "industry": "App for organizing and expanding gastronomic projects",
+          "workType": "Branding"
+        }
+      }
+    },
+    {
+      "order": 2,
+      "size": "tile-xl",
+      "span": 4,
+      "src": "",
+      "alt": "",
       "logoSize": 0,
       "invertLogo": false,
       "darkSrc": "",
@@ -32,48 +66,6 @@
           "industry": "Gastronomía / Panadería",
           "workType": "Rebranding"
         }
-      },
-      "subtitle": {
-        "es": "",
-        "en": ""
-      }
-    },
-    {
-      "order": 2,
-      "size": "tile-xl",
-      "span": 4,
-      "src": "",
-      "alt": "",
-      "logoSize": 250,
-      "invertLogo": true,
-      "darkSrc": "",
-      "noFilterDark": false,
-      "multi": "",
-      "multiLogoSize": 0,
-      "bgImage": "",
-      "bgPosition": "center",
-      "bgVideo": "img/brands/backgrounds/molde-animate.mp4",
-      "workType": "Branding",
-      "year": "2026",
-      "project": "",
-      "projectLink": "",
-      "label": {
-        "name": "Molde",
-        "src": "img/brands/logos/molde-logo.svg",
-        "invertLogo": true,
-        "logoSize": 80,
-        "es": {
-          "industry": "App para organizar y expandir proyectos gastronómicos",
-          "workType": "Branding"
-        },
-        "en": {
-          "industry": "App for organizing and expanding gastronomic projects",
-          "workType": "Branding"
-        }
-      },
-      "subtitle": {
-        "es": "",
-        "en": ""
       }
     },
     {
@@ -108,10 +100,6 @@
           "industry": "International conference bringing together cutting-edge innovation, technology, and trends in aesthetic medicine and anti-aging.",
           "workType": "Branding"
         }
-      },
-      "subtitle": {
-        "es": "",
-        "en": ""
       }
     },
     {
@@ -582,9 +570,9 @@
       "noFilterDark": false,
       "multi": "",
       "multiLogoSize": 0,
-      "bgImage": "",
+      "bgImage": "img/brands/backgrounds/virtualmind.gif",
       "bgPosition": "center",
-      "bgVideo": "img/brands/backgrounds/virtualmind.mp4",
+      "bgVideo": "",
       "workType": "Rebranding",
       "year": "2012",
       "project": "virtualmind",
@@ -603,11 +591,7 @@
           "workType": "Rebranding"
         }
       },
-      "bgColor": "",
-      "subtitle": {
-        "es": "",
-        "en": ""
-      }
+      "bgColor": "#ffffff"
     },
     {
       "order": 18,
