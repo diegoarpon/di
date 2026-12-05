@@ -508,8 +508,8 @@ function createBrandLogo(logo) {
 }
 
 function createBrandTile(tileConfig) {
-  const isClickable = false;
-  const tile = document.createElement("div");
+  const isClickable = !!tileConfig.project && !!tileConfig.showLabel;
+  const tile = document.createElement(isClickable ? "button" : "div");
   tile.className = tileConfig.tileClass || tileConfig.size || "tile";
   if (tileConfig.bgColor) {
     if (tileConfig.bgColor.startsWith('#') || tileConfig.bgColor.startsWith('rgb') || tileConfig.bgColor.startsWith('var(')) {
@@ -580,7 +580,22 @@ function createBrandTile(tileConfig) {
   if (tileConfig.src) tile.dataset.logoSrc = tileConfig.src;
   if (tileConfig.logoSize) tile.dataset.logoSize = tileConfig.logoSize;
   if (tileConfig.projectLink) tile.dataset.projectLink = tileConfig.projectLink;
-  if (tileConfig.project) tile.dataset.project = tileConfig.project;
+  if (tileConfig.project) {
+    tile.dataset.project = tileConfig.project;
+    if (isClickable) {
+      tile.type = "button";
+      tile.classList.add("cursor-pointer");
+      tile.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const ca = document.querySelector('.content-area');
+        if (ca) ca.classList.add('fading');
+        setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
+      });
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
+      });
+    }
+  }
 
   if (tileConfig.pixelColor) tile.dataset.pixelColor = tileConfig.pixelColor;
   if (tileConfig.hoverColor) tile.dataset.hoverColor = tileConfig.hoverColor;
