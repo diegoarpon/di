@@ -70,7 +70,6 @@ function initPixelHover(tile) {
   } else {
     tile.addEventListener("click", (e) => {
       if (active) {
-        if (e.target.closest('.brand-hover-project-arrow')) return;
         deactivate(); tile.classList.remove("pixel-active");
       } else {
         document.querySelectorAll("#brand-collection-grid .tile.pixel-active").forEach(t => {

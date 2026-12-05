@@ -263,6 +263,13 @@ function addCol4Panels() {
         more.href = tile.dataset.projectLink;
         more.textContent = currentLang === 'es' ? 'más' : 'more';
         more.style.cssText = 'font-size: var(--fs-meta-label); text-transform: uppercase; color: var(--main-color); font-weight: 500;';
+        more.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const ca = document.querySelector('.content-area');
+          if (ca) ca.classList.add('fading');
+          setTimeout(() => { window.location.href = more.href; }, 500);
+        });
         text.appendChild(more);
       }
       tile.appendChild(text);
@@ -481,10 +488,9 @@ function createBrandLogo(logo) {
 }
 
 function createBrandTile(tileConfig) {
-  const isClickable = !!tileConfig.project;
-  const tile = document.createElement(isClickable ? "button" : "div");
+  const isClickable = false;
+  const tile = document.createElement("div");
   tile.className = tileConfig.tileClass || tileConfig.size || "tile";
-  if (isClickable) tile.type = "button";
   if (tileConfig.bgColor) {
     if (tileConfig.bgColor.startsWith('#') || tileConfig.bgColor.startsWith('rgb') || tileConfig.bgColor.startsWith('var(')) {
       tile.style.backgroundColor = _safeCSSValue(tileConfig.bgColor, /^(#[0-9a-fA-F]{3,8}|rgb\([\d,\s.%]+\)|rgba\([\d,\s.%]+\)|var\(--[\w-]+\))$/);
@@ -536,27 +542,7 @@ function createBrandTile(tileConfig) {
   if (tileConfig.src) tile.dataset.logoSrc = tileConfig.src;
   if (tileConfig.logoSize) tile.dataset.logoSize = tileConfig.logoSize;
   if (tileConfig.projectLink) tile.dataset.projectLink = tileConfig.projectLink;
-  if (tileConfig.project) {
-    tile.dataset.project = tileConfig.project;
-    tile.classList.add("cursor-pointer");
-    const labelData = tileConfig.label;
-    const name = labelData?.name || tileConfig.name || tileConfig.alt || '';
-    if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
-    tile.addEventListener('click', (e) => {
-      const isMobile = !window.matchMedia('(pointer: fine) and (min-width: 1025px)').matches;
-      if (isMobile && !tile.classList.contains('pixel-active')) return;
-      if (e.target.closest('.brand-hover-project-arrow')) return;
-      const ca = document.querySelector('.content-area');
-      if (ca) ca.classList.add('fading');
-      setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
-    });
-    tile.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        tile.click();
-      }
-    });
-  }
+  if (tileConfig.project) tile.dataset.project = tileConfig.project;
 
   if (tileConfig.pixelColor) tile.dataset.pixelColor = tileConfig.pixelColor;
   if (tileConfig.hoverColor) tile.dataset.hoverColor = tileConfig.hoverColor;
