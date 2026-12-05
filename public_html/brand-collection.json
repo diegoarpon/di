@@ -6,40 +6,6 @@
       "span": 4,
       "src": "",
       "alt": "",
-      "logoSize": 0,
-      "invertLogo": false,
-      "darkSrc": "",
-      "noFilterDark": false,
-      "multi": "",
-      "multiLogoSize": 0,
-      "bgImage": "img/brands/backgrounds/lapanaderi.webp",
-      "bgPosition": "center",
-      "bgVideo": "",
-      "workType": "",
-      "year": "2026",
-      "project": "lapanaderi",
-      "projectLink": "project.html?p=lapanaderi",
-      "label": {
-        "name": "Lapanaderi",
-        "src": "img/brands/logos/lapanaderi-solo-logo.svg",
-        "invertLogo": true,
-        "logoSize": 80,
-        "es": {
-          "industry": "Gastronomy / Bakery",
-          "workType": "Rebranding"
-        },
-        "en": {
-          "industry": "Gastronomía / Panadería",
-          "workType": "Rebranding"
-        }
-      }
-    },
-    {
-      "order": 2,
-      "size": "tile-xl",
-      "span": 4,
-      "src": "",
-      "alt": "",
       "logoSize": 250,
       "invertLogo": false,
       "darkSrc": "",
@@ -65,6 +31,40 @@
         "en": {
           "industry": "App for organizing and expanding gastronomic projects",
           "workType": "Branding"
+        }
+      }
+    },
+    {
+      "order": 2,
+      "size": "tile-xl",
+      "span": 4,
+      "src": "",
+      "alt": "",
+      "logoSize": 0,
+      "invertLogo": false,
+      "darkSrc": "",
+      "noFilterDark": false,
+      "multi": "",
+      "multiLogoSize": 0,
+      "bgImage": "img/brands/backgrounds/lapanaderi.webp",
+      "bgPosition": "center",
+      "bgVideo": "",
+      "workType": "",
+      "year": "2026",
+      "project": "lapanaderi",
+      "projectLink": "project.html?p=lapanaderi",
+      "label": {
+        "name": "Lapanaderi",
+        "src": "img/brands/logos/lapanaderi-solo-logo.svg",
+        "invertLogo": true,
+        "logoSize": 80,
+        "es": {
+          "industry": "Gastronomy / Bakery",
+          "workType": "Rebranding"
+        },
+        "en": {
+          "industry": "Gastronomía / Panadería",
+          "workType": "Rebranding"
         }
       }
     },
