@@ -542,7 +542,10 @@ function createBrandTile(tileConfig) {
     const labelData = tileConfig.label;
     const name = labelData?.name || tileConfig.name || tileConfig.alt || '';
     if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
-    tile.addEventListener('click', () => {
+    tile.addEventListener('click', (e) => {
+      const isMobile = !window.matchMedia('(pointer: fine) and (min-width: 1025px)').matches;
+      if (isMobile && !tile.classList.contains('pixel-active')) return;
+      if (e.target.closest('.brand-hover-project-arrow')) return;
       const ca = document.querySelector('.content-area');
       if (ca) ca.classList.add('fading');
       setTimeout(() => { window.location.href = `project.html?p=${encodeURIComponent(tileConfig.project)}`; }, 500);
