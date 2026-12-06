@@ -102,10 +102,6 @@
   color: var(--manteca);
 }
 
-[data-theme="dark"] .brand-hover-project-arrow {
-  color: var(--manteca);
-}
-
 .theme-transitioning,
 .theme-transitioning *,
 .theme-transitioning *::before,
@@ -1234,15 +1230,6 @@ body.scroll-lock {
   transition: transform 0.5s ease-in-out;
 }
 
-.brand-hover-overlay {
-  position: absolute;
-  inset: 0;
-  opacity: 0.95;
-  clip-path: circle(0% at 0% 0%);
-  transition: clip-path 0.5s ease-in-out;
-  z-index: var(--z-tile-overlay);
-  pointer-events: none;
-}
 
 .brand-hover-text {
   position: absolute;
@@ -1335,11 +1322,6 @@ body.scroll-lock {
 
 #brand-collection .tile-xl .brand-hover-text {
   font-size: var(--fs-tile-text);
-}
-
-#brand-collection .tile:hover .brand-hover-overlay,
-#brand-collection .tile-xl:hover .brand-hover-overlay {
-  clip-path: circle(150% at 0% 0%);
 }
 
 #brand-collection-grid .tile .brand-hover-text,

@@ -179,8 +179,23 @@ function updateFooter(category, keepCurrent = false) {
   const entry = pool[_lastFooterIndex[category]];
   const data = entry[currentLang] || entry.es;
   q.textContent = `\u201c${data.quote}\u201d`;
-  const authorText = entry.author || data.author;
+  const authorText = entry.author || data.author || '';
   const _aDoc = new DOMParser().parseFromString(`\u2014 ${authorText}`, 'text/html');
+  // Walk the parsed nodes and only keep safe content (em, strong, text)
+  const _allowed = new Set(['em', 'strong', 'span']);
+  function _cleanNode(node) {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) return;
+      if (child.nodeType !== Node.ELEMENT_NODE) { child.remove(); return; }
+      if (!_allowed.has(child.tagName.toLowerCase())) {
+        child.replaceWith(...child.childNodes);
+      } else {
+        [...child.attributes].forEach(attr => child.removeAttribute(attr.name));
+        _cleanNode(child);
+      }
+    });
+  }
+  _cleanNode(_aDoc.body);
   a.innerHTML = '';
   [..._aDoc.body.childNodes].forEach(n => a.appendChild(document.importNode(n, true)));
 }

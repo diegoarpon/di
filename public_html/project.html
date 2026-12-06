@@ -299,6 +299,7 @@
 
     const colSpanMap = { 1: 3, 2: 6, 3: 4, 4: 12 };
     let _projectData = null;
+    let _loadAbortController = null;
 
     // Logo del cliente: se adapta al fondo (tema claro/oscuro) igual que
     // los .brand-hover-logo de main.js. Fondo oscuro → logo blanco; fondo
@@ -315,8 +316,12 @@
     function loadProject(noFade) {
       if (!projectId) { window.location.href = "index.html?tab=featured-projects"; return; }
 
-      // Fetch both featured-projects and product-design JSON with no-cache
-      const fetchOpts = { cache: 'no-cache' };
+      // Cancel any in-flight fetch from a previous call (e.g. rapid language switch)
+      if (_loadAbortController) _loadAbortController.abort();
+      _loadAbortController = new AbortController();
+      const signal = _loadAbortController.signal;
+
+      const fetchOpts = { cache: 'no-cache', signal };
       Promise.all([
         fetch("data/featured-projects.json", fetchOpts).then(r => r.json()),
         fetch("data/product-design.json", fetchOpts).then(r => r.json())
@@ -376,7 +381,7 @@
         }
 
         const pageUrl = `https://www.estudiod.site/project/${projectId}/`;
-        const ogImage = project.bgImage ? `https://www.estudiod.site/${project.bgImage}` : `https://www.estudiod.site/img/og-image.jpg`;
+        const ogImage = `https://www.estudiod.site/img/og/${projectId}.jpg`;
         document.getElementById("canonical").href = pageUrl;
         document.getElementById("og-url").content = pageUrl;
         document.getElementById("og-title").content = `${projectName} — estudio.d`;
@@ -556,6 +561,7 @@
         // Rendered once project data is available (project is only in scope inside loadProject).
         if (section === "productDesign") {
           window.renderFormStreamCaseStudy = function (p) {
+            const _s = typeof sanitizeHTML === 'function' ? sanitizeHTML : (x => x);
             document.querySelectorAll('.case-study').forEach(cs => cs.remove());
             const get = (key, fallback, obj = p) => {
               const v = obj[key];
@@ -565,8 +571,8 @@
               return v !== undefined && v !== null ? v : fallback;
             };
             const decisionsHtml = (p.decisions || []).map((d) => {
-              const decTitle = get("title", "", d);
-              const decDesc = get("description", "", d);
+              const decTitle = _s(get("title", "", d));
+              const decDesc = _s(get("description", "", d));
               return `
       <div class="cs-decision-item">
         <div class="cs-section-marker cs-marker--outlined"></div>
@@ -586,9 +592,9 @@
             cs.className = "case-study cs-case-study";
 
             const vl = p.visualLanguage || {};
-            const vlText = ((vl[currentLang] || vl.es || '') || '').trim();
+            const vlText = _s(((vl[currentLang] || vl.es || '') || '').trim());
             const vlBullets = (vl.bullets || [])
-              .map((b) => (b[currentLang] || b.es || '').trim())
+              .map((b) => _s((b[currentLang] || b.es || '').trim()))
               .filter((text) => text);
             let vlSection = '';
             if (vlText || vlBullets.length) {
@@ -597,7 +603,7 @@
         <!-- Visual Language -->
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("visualLanguageTitle", "Visual Language")}</h2>
+          <h2 class="cs-heading--section">${_s(get("visualLanguageTitle", "Visual Language"))}</h2>
           ${vlText ? `<p class="cs-body--lead">${vlText}</p>` : ''}
           <div class="cs-vl-list">
             ${vlBullets.map((text) => `<p class="cs-vl-bullet"><span class="cs-vl-number">${++n}</span> ${text}</p>`).join('')}
@@ -606,7 +612,7 @@
         `;
             }
 
-            const beText = (get("brandExtension", "") || '').trim();
+            const beText = _s((get("brandExtension", "") || '').trim());
             const beImages = (p.brandExtensionImages || []).filter(img => {
               if (typeof img === 'string') return Boolean(img);
               return img && img.src;
@@ -622,7 +628,7 @@
         <!-- Brand work -->
         <div class="cs-section ps-2 cs-section--full">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("brandExtensionTitle", currentLang === 'es' ? 'Trabajo de marca' : 'Brand work')}</h2>
+          <h2 class="cs-heading--section">${_s(get("brandExtensionTitle", currentLang === 'es' ? 'Trabajo de marca' : 'Brand work'))}</h2>
           <div class="cs-be-layout">
             ${beText ? `<p class="cs-body--lead">${beText}</p>` : ''}
             ${beImages.length ? `<div class="cs-be-images">${beImagesHtml}</div>` : ''}
@@ -631,14 +637,14 @@
         `;
             }
 
-            const deliveryText = (get("delivery", "") || '').trim();
+            const deliveryText = _s((get("delivery", "") || '').trim());
             let deliveryHtml = '';
             if (deliveryText) {
               deliveryHtml = `
         <!-- Delivery -->
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("deliveryTitle", "Delivery")}</h2>
+          <h2 class="cs-heading--section">${_s(get("deliveryTitle", "Delivery"))}</h2>
           <p class="cs-body--lead">${deliveryText}</p>
         </div>
         `;
@@ -647,10 +653,10 @@
             cs.innerHTML = `
       <!-- Hero / Screen 01: narrow reading column, shared left edge, no rail -->
       <div class="cs-section cs-hero-section">
-        <p class="cs-hero-subtitle">${get("subtitle", "Enterprise Form Experience Platform")}</p>
-        <p class="cs-hero-desc">${get("introduction", "")}</p>
+        <p class="cs-hero-subtitle">${_s(get("subtitle", "Enterprise Form Experience Platform"))}</p>
+        <p class="cs-hero-desc">${_s(get("introduction", ""))}</p>
         <div class="cs-screen-panel cs-screen-panel--hero">
-          ${get("heroImage") ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(get("heroImage"))}" alt="${(get("heroCaption", "Hero screen")).replace(/"/g,'&quot;')}" style="max-width:100%;height:auto;display:block;margin:0 auto;" loading="lazy" decoding="async" />` : ''}
+          ${get("heroImage") ? `<div class="guide-h-double-product" aria-hidden="true"></div><div class="guide-v-double-product" aria-hidden="true"></div><img src="${_safeSrc(get("heroImage"))}" alt="${(_s(get("heroCaption", "Hero screen"))).replace(/"/g,'&quot;')}" style="max-width:100%;height:auto;display:block;margin:0 auto;" loading="lazy" decoding="async" />` : ''}
         </div>
       </div>
 
@@ -660,27 +666,27 @@
         <!-- Project Snapshot: no line, no circle -->
 
         <div class="cs-section ps-0">
-          <h2 class="cs-heading--section">${get("snapshotTitle", "Project Snapshot")}</h2>
+          <h2 class="cs-heading--section">${_s(get("snapshotTitle", "Project Snapshot"))}</h2>
           <div class="cs-snapshot-grid${get("URLFigma") ? '' : ' cs-snapshot-grid--no-link'}">
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Rol' : 'Role'}</span>
-                <span class="cs-snapshot-value">${get("team", "Product Designer / UX-UI Designer")}</span>
+                <span class="cs-snapshot-value">${_s(get("team", "Product Designer / UX-UI Designer"))}</span>
               </div>
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Alcance' : 'Scope'}</span>
-                <span class="cs-snapshot-value">${get("scope", "")}</span>
+                <span class="cs-snapshot-value">${_s(get("scope", ""))}</span>
               </div>
               
             </div>
             <div class="cs-snapshot-col">
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Cronograma' : 'Timeline'}</span>
-                <span class="cs-snapshot-value">${get("timeline", "3 months")}</span>
+                <span class="cs-snapshot-value">${_s(get("timeline", "3 months"))}</span>
               </div>
               <div class="cs-snapshot-item">
                 <span class="cs-snapshot-label">${currentLang === 'es' ? 'Equipo' : 'Team'}</span>
-                <span class="cs-snapshot-value">${get("teamMembers", "QA + DEV Team")}</span>
+                <span class="cs-snapshot-value">${_s(get("teamMembers", "QA + DEV Team"))}</span>
               </div>
             </div>
             ${get("URLFigma") ? `
@@ -697,8 +703,8 @@
 
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("challengeTitle", "Challenge")}</h2>
-          <p class="cs-body--lead">${get("challenge", "")}</p>
+          <h2 class="cs-heading--section">${_s(get("challengeTitle", "Challenge"))}</h2>
+          <p class="cs-body--lead">${_s(get("challenge", ""))}</p>
         </div>
 
         <!-- Design Question -->
@@ -706,8 +712,8 @@
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--outlined"></div>
           <div class="cs-dq">
-            <p class="cs-dq-label">${get("designQuestionTitle", "Design Question")}</p>
-            <p class="cs-dq-text">${get("designQuestion", "")}</p>
+            <p class="cs-dq-label">${_s(get("designQuestionTitle", "Design Question"))}</p>
+            <p class="cs-dq-text">${_s(get("designQuestion", ""))}</p>
           </div>
         </div>
 
@@ -715,15 +721,15 @@
         
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("productDirectionTitle", "Product Direction")}</h2>
-          <p class="cs-body--lead">${get("productDirection", "")}</p>
+          <h2 class="cs-heading--section">${_s(get("productDirectionTitle", "Product Direction"))}</h2>
+          <p class="cs-body--lead">${_s(get("productDirection", ""))}</p>
         </div>
 
         <!-- Design Decisions: one section marker, shared grid (text left | screens 02-04 right) -->
 
         <div class="cs-section cs-decision-section ps-3">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("decisionsTitle", "Design Decisions")}</h2>
+          <h2 class="cs-heading--section">${_s(get("decisionsTitle", "Design Decisions"))}</h2>
           <div class="cs-decision-grid">
             ${decisionsHtml}
           </div>
@@ -737,8 +743,8 @@
 
         <div class="cs-section ps-2">
           <div class="cs-section-marker cs-marker--filled"></div>
-          <h2 class="cs-heading--section">${get("outcomeTitle", "Outcome")}</h2>
-          <p class="cs-body--lead">${get("outcome", "")}</p>
+          <h2 class="cs-heading--section">${_s(get("outcomeTitle", "Outcome"))}</h2>
+          <p class="cs-body--lead">${_s(get("outcome", ""))}</p>
         </div>
 
         ${beSection}
@@ -819,7 +825,10 @@
                 await waitForPageReady();
                 ro.disconnect();
                 requestAnimationFrame(update);
-                window.addEventListener('resize', update);
+                const _resizeHandler = () => requestAnimationFrame(update);
+                window.addEventListener('resize', _resizeHandler);
+                // Cleanup on next loadProject call via AbortController signal
+                signal.addEventListener('abort', () => window.removeEventListener('resize', _resizeHandler), { once: true });
               } catch (err) {
                 console.error('Error dibujando rail:', err);
                 hideLoader();
@@ -845,6 +854,7 @@
           if (contentArea) document.querySelector(".content-area").classList.remove("fading");
         }, 8000);
       }).catch(err => {
+        if (err.name === 'AbortError') return; // cancelled by newer call
         console.error("Error cargando datos del proyecto:", err);
         const contentArea = document.querySelector(".content-area");
         if (contentArea) {

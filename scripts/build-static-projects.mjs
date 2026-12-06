@@ -94,11 +94,7 @@ function buildStaticPage(project, lang) {
   const outcome = stripHtml(get(project, 'outcome', lang));
   const productDirection = stripHtml(get(project, 'productDirection', lang));
   const designQuestion = stripHtml(get(project, 'designQuestion', lang));
-  const ogImage = project.bgImage
-    ? `https://estudiod.site/${project.bgImage}`
-    : project.heroImage
-      ? `https://estudiod.site/${project.heroImage}`
-      : 'https://estudiod.site/img/og-image.jpg';
+  const ogImage = `https://www.estudiod.site/img/og/${id}.jpg`;
 
   const pageUrl = `https://www.estudiod.site/project/${id}/`;
   const htmlLang = lang === 'es' ? 'es' : 'en';
