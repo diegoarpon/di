@@ -526,14 +526,18 @@ function createBrandTile(tileConfig) {
     }
   }
   if (tileConfig.bgImage) {
-    tile.classList.add("tile-bg-image");
+    const uid = `tbg-${Math.random().toString(36).slice(2, 7)}`;
+    tile.classList.add("tile-bg-image", uid);
     tile.dataset.bgImage = tileConfig.bgImage;
+    let sheet = document.getElementById("tile-bg-styles");
+    if (!sheet) {
+      sheet = document.createElement("style");
+      sheet.id = "tile-bg-styles";
+      document.head.appendChild(sheet);
+    }
     const safeBgImage = _safeSrc(tileConfig.bgImage);
     const bgPos = _safeCSSValue(tileConfig.bgPosition || '', /^(top|bottom|left|right|center)(\s+(top|bottom|left|right|center))?$/) || 'center';
-    if (safeBgImage) {
-      tile.style.setProperty('--tile-bg-src', `url(${safeBgImage})`);
-      tile.style.setProperty('--tile-bg-pos', bgPos);
-    }
+    if (safeBgImage) sheet.sheet.insertRule(`.${uid}::before { background-image: url(${safeBgImage}); background-position: ${bgPos}; }`, sheet.sheet.cssRules.length);
     _bgObserver.observe(tile);
   }
   if (tileConfig.bgVideo) {

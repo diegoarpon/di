@@ -102,6 +102,10 @@
   color: var(--manteca);
 }
 
+[data-theme="dark"] .brand-hover-project-arrow {
+  color: var(--manteca);
+}
+
 .theme-transitioning,
 .theme-transitioning *,
 .theme-transitioning *::before,
@@ -410,19 +414,6 @@ img {
   text-decoration: none;
   font-weight: 500;
   transition: top 0.3s ease-in-out;
-}
-
-/* Crawlable nav links — visually hidden, accessible to search engines and keyboard */
-.sr-only-nav {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .skip-link:focus {
@@ -1211,13 +1202,8 @@ body.scroll-lock {
   /* border: 1px solid var(--graphite); */
   position: relative;
   overflow: hidden;
-  cursor: default;
-  transition: transform 0.5s ease-in-out;
-}
-
-#brand-collection .tile .brand-hover-project-arrow,
-#brand-collection .tile-xl .brand-hover-project-arrow {
   cursor: pointer;
+  transition: transform 0.5s ease-in-out;
 }
 
 #product-design-grid .tile,
@@ -1230,6 +1216,15 @@ body.scroll-lock {
   transition: transform 0.5s ease-in-out;
 }
 
+.brand-hover-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.95;
+  clip-path: circle(0% at 0% 0%);
+  transition: clip-path 0.5s ease-in-out;
+  z-index: var(--z-tile-overlay);
+  pointer-events: none;
+}
 
 .brand-hover-text {
   position: absolute;
@@ -1322,6 +1317,11 @@ body.scroll-lock {
 
 #brand-collection .tile-xl .brand-hover-text {
   font-size: var(--fs-tile-text);
+}
+
+#brand-collection .tile:hover .brand-hover-overlay,
+#brand-collection .tile-xl:hover .brand-hover-overlay {
+  clip-path: circle(150% at 0% 0%);
 }
 
 #brand-collection-grid .tile .brand-hover-text,
@@ -1548,9 +1548,8 @@ body.scroll-lock {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: var(--tile-bg-src);
   background-size: cover;
-  background-position: var(--tile-bg-pos, center);
+  background-position: center;
   background-repeat: no-repeat;
   border-radius: .75rem;
   z-index: 0;
