@@ -1,6 +1,8 @@
 {
   "scripts": {
-    "schema": "node scripts/generate-schema-enums.js"
+    "schema": "node scripts/generate-schema-enums.js",
+    "build:projects": "node scripts/build-static-projects.mjs",
+    "build": "node scripts/build-static-projects.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

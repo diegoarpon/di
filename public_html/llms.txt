@@ -1,0 +1,42 @@
+# estudio.d — Diego Fabbri Arpon
+
+> Independent graphic designer with 20+ years of experience specializing in branding, visual identity, web design, and product design. Based in Buenos Aires, Argentina. Available for freelance work worldwide.
+
+## About
+
+Diego Fabbri Arpon is a graphic designer and creative director who builds clear, scalable, and consistent visual systems. His work spans brand identity, creative direction, web design, and digital product design.
+
+Contact: hola@estudiod.site
+LinkedIn: https://www.linkedin.com/in/diegofabbriarpon/
+Website: https://www.estudiod.site/
+
+## Services
+
+- Brand identity and visual systems
+- Creative direction for events, campaigns, and products
+- Web design and front-end development
+- Digital product design (UX/UI)
+- Art direction and product photography
+
+## Featured Projects
+
+- [EG Marketing — Branding 360](https://www.estudiod.site/project/eg/): Full 360° branding for a medical marketing consultancy. Strategic brand redefinition, complete visual system, and art direction for digital and print.
+- [META Congress — Creative Direction](https://www.estudiod.site/project/meta/): Creative direction and visual identity for the first Aesthetic Medicine Congress of Uruguay. Signage, credentials, print, merchandise, and event website.
+- [Nestseekers — Creative Direction](https://www.estudiod.site/project/nestseekers/): Creative direction for a luxury real estate firm based in NYC. Property brochures, broker cards, private invitations, and logo evolution.
+- [Insólito — Brand Expansion](https://www.estudiod.site/project/insolito/): Ongoing brand expansion for a specialty coffee shop. Visual assets, art direction, product photography, and event campaigns.
+- [Virtualmind — In-house Branding](https://www.estudiod.site/project/virtualmind/): In-house branding for a boutique software house. Logo creation process and brand evolution over a decade.
+- [Lapanaderi — Rebranding](https://www.estudiod.site/project/lapanaderi/): Rebranding for an artisan bakery. Narrative development, visual assets, art direction, and product photography.
+
+## Product Design
+
+- [FormStream](https://www.estudiod.site/project/formstream/): Enterprise form experience platform. Product definition, UX/UI design, and front-end implementation for guided form completion workflows.
+- [QuikForms Manager](https://www.estudiod.site/project/quikforms-manager/): Desktop application for managing and creating digital forms. Admin dashboard, template versioning, permissions, and approval workflows.
+- [Portfolio Editor](https://www.estudiod.site/project/portfolio-editor/): Custom desktop workspace for managing portfolio content, assets, and publishing. Built and designed by Diego.
+- [Trio Rewards](https://www.estudiod.site/project/trio-rewards/): Community marketing platform for local restaurants. Mobile app connecting discovery, payments, and loyalty rewards.
+- [QuikForms App](https://www.estudiod.site/project/quikforms-app/): Desktop application for digital form management. Onboarding, client workflows, integrations, and form operations.
+
+## Optional
+
+- Sitemap: https://www.estudiod.site/sitemap.xml
+- CV (English): https://www.estudiod.site/cv/cv_diego_fabbri_arpon_en_2026.pdf
+- CV (Spanish): https://www.estudiod.site/cv/cv_diego_fabbri_arpon_es_2026.pdf

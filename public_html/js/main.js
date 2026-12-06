@@ -91,6 +91,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   window.switchLanguage(currentLang);
   window.switchTheme(currentTheme);
 
+  // Skip link i18n
+  const skipLink = document.querySelector('.skip-link');
+  if (skipLink) skipLink.textContent = currentLang === 'es' ? 'Saltar al contenido' : 'Skip to content';
+
   // Aplicar recursos de general.json (favicon, color primario)
   const res = window.__generalResources;
   if (res) {
@@ -380,6 +384,7 @@ function toggleSidebar() {
   toggle.classList.toggle("open", isOpen);
   toggle.classList.remove("scrolled");
   toggle.setAttribute("aria-expanded", isOpen);
+  toggle.setAttribute("aria-label", isOpen ? (currentLang === 'es' ? 'Cerrar menú' : 'Close menu') : (currentLang === 'es' ? 'Abrir menú' : 'Open menu'));
   overlay.classList.toggle("active", isOpen);
   document.body.style.overflow = isOpen ? "hidden" : "";
 
@@ -521,18 +526,14 @@ function createBrandTile(tileConfig) {
     }
   }
   if (tileConfig.bgImage) {
-    const uid = `tbg-${Math.random().toString(36).slice(2, 7)}`;
-    tile.classList.add("tile-bg-image", uid);
+    tile.classList.add("tile-bg-image");
     tile.dataset.bgImage = tileConfig.bgImage;
-    let sheet = document.getElementById("tile-bg-styles");
-    if (!sheet) {
-      sheet = document.createElement("style");
-      sheet.id = "tile-bg-styles";
-      document.head.appendChild(sheet);
-    }
     const safeBgImage = _safeSrc(tileConfig.bgImage);
     const bgPos = _safeCSSValue(tileConfig.bgPosition || '', /^(top|bottom|left|right|center)(\s+(top|bottom|left|right|center))?$/) || 'center';
-    if (safeBgImage) sheet.sheet.insertRule(`.${uid}::before { background-image: url(${safeBgImage}); background-position: ${bgPos}; }`, sheet.sheet.cssRules.length);
+    if (safeBgImage) {
+      tile.style.setProperty('--tile-bg-src', `url(${safeBgImage})`);
+      tile.style.setProperty('--tile-bg-pos', bgPos);
+    }
     _bgObserver.observe(tile);
   }
   if (tileConfig.bgVideo) {

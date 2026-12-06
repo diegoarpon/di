@@ -1,0 +1,353 @@
+/**
+ * build-static-projects.mjs
+ * Genera páginas estáticas por proyecto en public_html/project/[id]/index.html
+ * El HTML contiene el contenido real para crawlers; el JS existente toma el control después.
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..', 'public_html');
+
+const fp = JSON.parse(readFileSync(join(ROOT, 'data/featured-projects.json'), 'utf8'));
+const pd = JSON.parse(readFileSync(join(ROOT, 'data/product-design.json'), 'utf8'));
+
+const allProjects = [
+  ...fp.featuredProjects.map(p => ({ ...p, _section: 'featuredProjects' })),
+  ...pd.productDesign.map(p => ({ ...p, _section: 'productDesign' })),
+];
+
+function stripHtml(str) {
+  return (str || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function get(obj, key, lang = 'en') {
+  const v = obj?.[key];
+  if (!v) return '';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'object' && !Array.isArray(v)) return v[lang] || v.es || '';
+  return '';
+}
+
+function buildMetaDescription(project, lang) {
+  const desc = stripHtml(get(project, 'description', lang));
+  if (desc) return desc.slice(0, 155);
+  const intro = stripHtml(get(project, 'introduction', lang));
+  if (intro) return intro.slice(0, 155);
+  const subtitle = stripHtml(get(project, 'subtitle', lang));
+  const name = project.projectName || '';
+  return `${name}${subtitle ? ' — ' + subtitle : ''} · estudio.d`.slice(0, 155);
+}
+
+function buildGalleryHtml(project, lang) {
+  if (!project.gallery || !project.gallery.length) return '';
+  const items = project.gallery.map(item => {
+    if (item.type === 'text') {
+      const text = stripHtml(get(item, 'text', lang));
+      return text ? `<p>${text}</p>` : '';
+    }
+    if (item.src && !/\.(mp4|webm|ogg|mov)$/i.test(item.src)) {
+      const caption = get(item, 'caption', lang);
+      return `<figure><img src="../../${item.src}" alt="${caption || ''}" loading="lazy" />${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+    }
+    return '';
+  }).filter(Boolean).join('\n');
+  return items;
+}
+
+function buildDecisionsHtml(project, lang) {
+  if (!project.decisions || !project.decisions.length) return '';
+  return project.decisions.map(d => {
+    const title = stripHtml(get(d, 'title', lang));
+    const desc = stripHtml(get(d, 'description', lang));
+    return `<div class="cs-decision"><h3>${title}</h3><p>${desc}</p></div>`;
+  }).join('\n');
+}
+
+function buildSnapshotHtml(project, lang) {
+  const parts = [];
+  const role = project.team || '';
+  const timeline = stripHtml(get(project, 'timeline', lang));
+  const scope = stripHtml(get(project, 'scope', lang));
+  const teamMembers = project.teamMembers || '';
+  if (role) parts.push(`<dt>${lang === 'es' ? 'Rol' : 'Role'}</dt><dd>${role}</dd>`);
+  if (scope) parts.push(`<dt>${lang === 'es' ? 'Alcance' : 'Scope'}</dt><dd>${scope}</dd>`);
+  if (timeline) parts.push(`<dt>${lang === 'es' ? 'Cronograma' : 'Timeline'}</dt><dd>${timeline}</dd>`);
+  if (teamMembers) parts.push(`<dt>${lang === 'es' ? 'Equipo' : 'Team'}</dt><dd>${teamMembers}</dd>`);
+  return parts.length ? `<dl>${parts.join('')}</dl>` : '';
+}
+
+function buildStaticPage(project, lang) {
+  const id = project.project;
+  const section = project._section;
+  const backTab = section === 'productDesign' ? 'product-design' : 'featured-projects';
+
+  const projectName = project.projectName || '';
+  const title = get(project, 'title', lang);
+  const labelData = project.label?.[lang] || project.label?.es || {};
+  const industry = labelData.industry || get(project, 'subtitle', lang) || '';
+  const description = stripHtml(get(project, 'description', lang)) || stripHtml(get(project, 'introduction', lang));
+  const metaDesc = buildMetaDescription(project, lang);
+  const challenge = stripHtml(get(project, 'challenge', lang));
+  const outcome = stripHtml(get(project, 'outcome', lang));
+  const productDirection = stripHtml(get(project, 'productDirection', lang));
+  const designQuestion = stripHtml(get(project, 'designQuestion', lang));
+  const ogImage = project.bgImage
+    ? `https://estudiod.site/${project.bgImage}`
+    : project.heroImage
+      ? `https://estudiod.site/${project.heroImage}`
+      : 'https://estudiod.site/img/og-image.jpg';
+
+  const pageUrl = `https://www.estudiod.site/project/${id}/`;
+  const htmlLang = lang === 'es' ? 'es' : 'en';
+  const altLang = lang === 'es' ? 'en' : 'es';
+  const altUrl = lang === 'es'
+    ? `https://www.estudiod.site/project/${id}/`
+    : `https://www.estudiod.site/es/project/${id}/`;
+
+  const galleryHtml = buildGalleryHtml(project, lang);
+  const decisionsHtml = buildDecisionsHtml(project, lang);
+  const snapshotHtml = buildSnapshotHtml(project, lang);
+
+  const pageTitle = `${projectName}${title ? ' — ' + title : ''} · estudio.d`;
+
+  // Schema.org CreativeWork
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": projectName,
+    "description": metaDesc,
+    "url": pageUrl,
+    "creator": {
+      "@type": "Person",
+      "name": "Diego Fabbri Arpon",
+      "url": "https://estudiod.site"
+    },
+    ...(project.bgImage || project.heroImage ? { "image": ogImage } : {}),
+    ...(industry ? { "about": industry } : {}),
+  };
+
+  return `<!doctype html>
+<html lang="${htmlLang}" id="html-root">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>${pageTitle}</title>
+  <meta name="description" content="${metaDesc}" />
+  <meta name="author" content="Diego Fabbri Arpon" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:site_name" content="estudio.d" />
+  <meta property="og:title" content="${pageTitle}" />
+  <meta property="og:description" content="${metaDesc}" />
+  <meta property="og:image" content="${ogImage}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="${pageUrl}" />
+  <meta property="twitter:title" content="${pageTitle}" />
+  <meta property="twitter:description" content="${metaDesc}" />
+  <meta property="twitter:image" content="${ogImage}" />
+
+  <link rel="canonical" href="${pageUrl}" />
+  <link rel="alternate" hreflang="${htmlLang}" href="${pageUrl}" />
+  <link rel="alternate" hreflang="${altLang}" href="${altUrl}" />
+  <link rel="alternate" hreflang="x-default" href="https://www.estudiod.site/project/${id}/" />
+  <link rel="icon" type="image/svg+xml" href="../../img/square.svg" />
+  <meta name="theme-color" content="#FF7518" id="theme-color" />
+
+  <script>(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('language');if(l)document.documentElement.lang=l;})();</script>
+
+  <style>
+    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+  </style>
+  <style>@media (hover:hover) and (pointer:fine){*,*::before,*::after{cursor:none!important}}</style>
+
+  <link href="../../css/styles.css" rel="stylesheet" />
+  <script src="../../js/translations.js" defer></script>
+
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">${lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+  <div class="overlay" id="menu-overlay"></div>
+
+  <div class="d-block mobile-menu-toggle-container">
+    <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-label="${lang === 'es' ? 'Abrir menú' : 'Open menu'}" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span>
+    </button>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-auto sidebar-container" id="sidebar">
+        <div class="d-flex flex-column h-100 pt-5 pb-5">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('../../index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
+            <div class="guide-h-short"></div>
+            <div class="row">
+              <div class="col-auto position-relative">
+                <img src="../../img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-sidebar" />
+                <div class="guide-v-short"></div>
+              </div>
+            </div>
+          </button>
+          <div class="mt-4 mb-2">
+            <div class="d-flex flex-column gap-2">
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button" onclick="fadeNavigate('../../index.html?tab=brand-collection')" data-i18n="brandCollection" data-tab="brand-collection">brand collection</button>
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'featured-projects' ? ' active' : ''}" onclick="fadeNavigate('../../index.html?tab=featured-projects')" data-i18n="featuredProjects" data-tab="featured-projects">featured projects</button>
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'product-design' ? ' active' : ''}" onclick="fadeNavigate('../../index.html?tab=product-design')" data-i18n="productDesign" data-tab="product-design">product design</button>
+            </div>
+          </div>
+          <div class="mt-auto">
+            <div class="mb-3">
+              <div class="d-flex flex-column gap-2">
+                <a href="../../cv/cv_diego_fabbri_arpon_en_2026.pdf" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal" id="cv-link">cv</a>
+                <a href="https://wa.me/+5491134604766" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal">whatsapp</a>
+                <a href="https://www.linkedin.com/in/diegofabbriarpon/" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal">linkedin</a>
+              </div>
+            </div>
+            <div>
+              <div class="d-flex gap-3">
+                <button class="lang-selector fw-normal" onclick="switchLanguage('en')" id="lang-en">en</button>
+                <button class="lang-selector fw-normal" onclick="switchLanguage('es')" id="lang-es">es</button>
+                <span class="lang-theme-divider"></span>
+                <button class="theme-selector fw-normal" onclick="switchTheme('light')" id="theme-light"><img src="../../img/circle-regular-full.svg" alt="light" class="theme-icon"></button>
+                <button class="theme-selector fw-normal" onclick="switchTheme('dark')" id="theme-dark"><img src="../../img/circle-solid-full.svg" alt="dark" class="theme-icon"></button>
+              </div>
+              <div class="mt-4 version-label" id="version-label"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main id="main-content" class="col content-area fading">
+        <div class="project-loader dismiss" id="project-loader">
+          <div class="project-loader-spinner">
+            <div class="project-loader-dot"></div><div class="project-loader-dot"></div><div class="project-loader-dot"></div><div class="project-loader-dot"></div><div class="project-loader-dot"></div>
+          </div>
+        </div>
+
+        <div class="d-block mobile-logo pt-5 px-0">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('../../index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
+            <div class="guide-h-double-100"></div>
+            <div class="row">
+              <div class="col-auto position-relative">
+                <img src="../../img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-mobile" />
+                <div class="guide-v-short"></div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Static content for crawlers — JS overwrites this on load -->
+        <article id="project-static-content">
+          <div class="project-header">
+            <div class="d-flex align-items-baseline justify-content-between">
+              <div class="project-title-group mb-3">
+                <h1 class="tab-heading project-title" id="project-name">${projectName}</h1>
+              </div>
+              <a class="project-back" href="../../index.html?tab=${backTab}" id="project-back-link">
+                <div class="project-back-inner">
+                  <div class="project-back-arrow-large">←</div>
+                  <span class="project-back-label">${lang === 'es' ? 'volver' : 'back'}</span>
+                </div>
+              </a>
+            </div>
+            ${industry ? `<div id="project-meta" class="project-meta mb-3">${title ? title.charAt(0).toUpperCase() + title.slice(1) + ' ' : ''}${industry.charAt(0).toLowerCase() + industry.slice(1)}</div>` : ''}
+            ${description ? `<p id="project-description" class="fw-light project-description">${description}</p>` : ''}
+          </div>
+
+          ${challenge || designQuestion || productDirection ? `
+          <section class="cs-case-study" aria-label="${lang === 'es' ? 'Detalles del proyecto' : 'Project details'}">
+            <div class="cs-rail-area">
+              ${challenge ? `<div class="cs-section ps-2"><h2 class="cs-heading--section">${lang === 'es' ? 'Desafío' : 'Challenge'}</h2><p class="cs-body--lead">${challenge}</p></div>` : ''}
+              ${designQuestion ? `<div class="cs-section ps-2"><p class="cs-dq-text">${designQuestion}</p></div>` : ''}
+              ${productDirection ? `<div class="cs-section ps-2"><h2 class="cs-heading--section">${lang === 'es' ? 'Dirección del producto' : 'Product Direction'}</h2><p class="cs-body--lead">${productDirection}</p></div>` : ''}
+              ${decisionsHtml ? `<div class="cs-section cs-decision-section ps-3"><h2 class="cs-heading--section">${lang === 'es' ? 'Decisiones de diseño' : 'Design Decisions'}</h2>${decisionsHtml}</div>` : ''}
+              ${outcome ? `<div class="cs-section ps-2"><h2 class="cs-heading--section">${lang === 'es' ? 'Resultado' : 'Outcome'}</h2><p class="cs-body--lead">${outcome}</p></div>` : ''}
+            </div>
+            ${snapshotHtml ? `<div class="cs-section ps-0"><h2 class="cs-heading--section">${lang === 'es' ? 'Resumen del proyecto' : 'Project Snapshot'}</h2>${snapshotHtml}</div>` : ''}
+          </section>` : ''}
+
+          ${galleryHtml ? `<div id="project-gallery" class="project-gallery" aria-label="${lang === 'es' ? 'Galería del proyecto' : 'Project gallery'}">${galleryHtml}</div>` : '<div id="project-gallery" class="project-gallery"></div>'}
+        </article>
+
+        <footer class="container text-center my-5">
+          <div class="py-5">
+            <blockquote class="fw-bold" id="footer-quote"></blockquote>
+            <div id="footer-author"></div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/cursor.js" defer></script>
+  <script>
+    function _safeSrc(src) {
+      if (typeof src !== 'string') return '';
+      const s = src.trim();
+      return (/^[a-zA-Z0-9_\\-.\\/]+$|^https?:\\/\\//.test(s)) ? s : '';
+    }
+
+    // Redirect project.html?p=ID to this static page if accessed via old URL
+    const _params = new URLSearchParams(window.location.search);
+    const _pid = _params.get('p');
+    if (_pid && _pid !== '${id}') {
+      window.location.replace('../../project.html?p=' + encodeURIComponent(_pid));
+    }
+
+    function fadeNavigate(url) {
+      document.querySelector('.content-area').classList.add('fading');
+      setTimeout(() => { window.location.href = url; }, 500);
+    }
+
+    const _footerCategories = ['brand-collection', 'featured-projects', 'product-design'];
+    const _footerCategory = _footerCategories[Math.floor(Math.random() * _footerCategories.length)];
+
+    window._onSwitchLanguage = function(lang) {
+      updateFooter(_footerCategory, true);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof switchTheme === 'function') switchTheme(localStorage.getItem('theme') || 'light');
+      if (typeof switchLanguage === 'function') switchLanguage(localStorage.getItem('language') || '${lang}');
+      if (typeof updateFooter === 'function') updateFooter(_footerCategory);
+      // Remove fading after fonts/images settle
+      setTimeout(() => {
+        document.querySelector('.content-area')?.classList.remove('fading');
+      }, 500);
+    });
+  </script>
+</body>
+</html>`;
+}
+
+// Generate pages
+let count = 0;
+for (const project of allProjects) {
+  if (!project.project) continue;
+  const id = project.project;
+
+  // English (default)
+  const dir = join(ROOT, 'project', id);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), buildStaticPage(project, 'en'), 'utf8');
+
+  // Spanish
+  const dirEs = join(ROOT, 'es', 'project', id);
+  if (!existsSync(dirEs)) mkdirSync(dirEs, { recursive: true });
+  writeFileSync(join(dirEs, 'index.html'), buildStaticPage(project, 'es'), 'utf8');
+
+  count++;
+  console.log(`✓ ${id}`);
+}
+
+console.log(`\nGeneradas ${count * 2} páginas (${count} proyectos × 2 idiomas)`);

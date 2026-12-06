@@ -5,9 +5,29 @@ Disallow: /api/
 Disallow: /.vercel/
 Disallow: /schemas/
 Disallow: /test/
-Disallow: /test/admin/
 Disallow: /design-kit/
-Disallow: /reorder-tool.html
-Disallow: /reorder-tool.js
+Disallow: /tools/
 
-Sitemap: https://estudiod.site/sitemap.xml
+# AI crawlers — explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://www.estudiod.site/sitemap.xml
