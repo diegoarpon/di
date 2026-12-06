@@ -13,6 +13,7 @@ const ROOT = join(__dirname, '..', 'public_html');
 
 const fp = JSON.parse(readFileSync(join(ROOT, 'data/featured-projects.json'), 'utf8'));
 const pd = JSON.parse(readFileSync(join(ROOT, 'data/product-design.json'), 'utf8'));
+const bc = JSON.parse(readFileSync(join(ROOT, 'data/brand-collection.json'), 'utf8'));
 
 const allProjects = [
   ...fp.featuredProjects.map(p => ({ ...p, _section: 'featuredProjects' })),
@@ -106,7 +107,9 @@ function buildStaticPage(project, lang) {
   const decisionsHtml = buildDecisionsHtml(project, lang);
   const snapshotHtml = buildSnapshotHtml(project, lang);
 
-  const pageTitle = `${projectName}${title ? ' — ' + title : ''} · estudio.d`;
+  const pageTitle = (title && title.toLowerCase() !== projectName.toLowerCase())
+    ? `${projectName} — ${title} · estudio.d`
+    : `${projectName} · estudio.d`;
 
   // Schema.org CreativeWork
   const schema = {
@@ -342,7 +345,117 @@ for (const project of allProjects) {
   writeFileSync(join(dirEs, 'index.html'), buildStaticPage(project, 'es'), 'utf8');
 
   count++;
-  console.log(`✓ ${id}`);
+  console.log(`\u2713 ${id}`);
 }
 
-console.log(`\nGeneradas ${count * 2} páginas (${count} proyectos × 2 idiomas)`);
+console.log(`\nGeneradas ${count * 2} p\u00e1ginas (${count} proyectos \u00d7 2 idiomas)`);
+
+// ── Inject crawlable project links into index.html ────────────────────────
+// Reads the three JSON sources, extracts tiles with a `project` field,
+// and writes a <noscript> block inside each tab's grid container.
+// Uses specific markers so only generated content is replaced on rebuild,
+// leaving any other <noscript> blocks untouched.
+
+const NOSCRIPT_START = '<!-- @generated:project-links:start -->';
+const NOSCRIPT_END   = '<!-- @generated:project-links:end -->';
+
+function buildNoscriptLinks(tiles, pathPrefix) {
+  const links = tiles
+    .filter(t => t.project && t.enabled !== false)
+    .map(t => {
+      const name = t.projectName || t.label?.name || t.alt || t.project;
+      const rawTitle = (typeof t.title === 'object' ? (t.title.en || t.title.es) : t.title) || '';
+      // Only append title if it adds information (not a repeat of the name)
+      const title = rawTitle && rawTitle.toLowerCase() !== name.toLowerCase() ? rawTitle : '';
+      const label = title ? `${name} \u2014 ${title}` : name;
+      return `        <li><a href="${pathPrefix}${t.project}/">${label}</a></li>`;
+    });
+  if (!links.length) return '';
+  return `    ${NOSCRIPT_START}\n    <noscript>\n      <ul>\n${links.join('\n')}\n      </ul>\n    </noscript>\n    ${NOSCRIPT_END}`;
+}
+
+// Validate: every project ID used in links must have a static page on disk
+function validateStaticPages(tiles, label) {
+  let ok = true;
+  for (const t of tiles.filter(t => t.project && t.enabled !== false)) {
+    const enPath = join(ROOT, 'project', t.project, 'index.html');
+    const esPath = join(ROOT, 'es', 'project', t.project, 'index.html');
+    if (!existsSync(enPath)) {
+      console.error(`\u2717 [${label}] Missing EN page: project/${t.project}/index.html`);
+      ok = false;
+    }
+    if (!existsSync(esPath)) {
+      console.error(`\u2717 [${label}] Missing ES page: es/project/${t.project}/index.html`);
+      ok = false;
+    }
+  }
+  if (ok) console.log(`\u2713 [${label}] All static pages verified`);
+  return ok;
+}
+
+// Collect tiles with project from each section
+const bcTiles = (bc.tiles || []).filter(t => t.project && t.enabled !== false);
+const fpTiles = (fp.featuredProjects || []).filter(t => t.project && t.enabled !== false);
+const pdTiles = (pd.productDesign || []).filter(t => t.project && t.enabled !== false);
+
+// Validate before injecting
+const valid = [
+  validateStaticPages(bcTiles, 'brand-collection'),
+  validateStaticPages(fpTiles, 'featured-projects'),
+  validateStaticPages(pdTiles, 'product-design'),
+].every(Boolean);
+
+if (!valid) {
+  console.error('\u2717 Validation failed — run npm run build again after fixing missing pages');
+  process.exit(1);
+}
+
+const noscriptBc = buildNoscriptLinks(bcTiles, 'project/');
+const noscriptFp = buildNoscriptLinks(fpTiles, 'project/');
+const noscriptPd = buildNoscriptLinks(pdTiles, 'project/');
+
+// Inject into index.html — replace only between specific markers
+let indexHtml = readFileSync(join(ROOT, 'index.html'), 'utf8');
+
+// Remove only previously generated blocks (between markers)
+const markerRe = new RegExp(
+  `\\s*${NOSCRIPT_START.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${NOSCRIPT_END.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`,
+  'g'
+);
+indexHtml = indexHtml.replace(markerRe, '');
+
+// Also remove any unmarked <noscript> blocks immediately after grid divs
+// (legacy blocks from before markers were introduced)
+const gridIds = ['brand-collection-grid', 'featured-projects-grid', 'product-design-grid'];
+for (const gridId of gridIds) {
+  indexHtml = indexHtml.replace(
+    new RegExp(`(<div id="${gridId}"[^>]*><\/div>)\\s*<noscript>[\\s\\S]*?<\/noscript>`, 'g'),
+    '$1'
+  );
+}
+
+// Remove old sr-only-nav blocks if any remain
+indexHtml = indexHtml.replace(/\s*<nav[^>]*class="sr-only-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
+
+// Inject after each grid container
+if (noscriptBc) {
+  indexHtml = indexHtml.replace(
+    /(<div id="brand-collection-grid"[^>]*><\/div>)/,
+    `$1\n${noscriptBc}`
+  );
+}
+if (noscriptFp) {
+  indexHtml = indexHtml.replace(
+    /(<div id="featured-projects-grid"[^>]*><\/div>)/,
+    `$1\n${noscriptFp}`
+  );
+}
+if (noscriptPd) {
+  indexHtml = indexHtml.replace(
+    /(<div id="product-design-grid"[^>]*><\/div>)/,
+    `$1\n${noscriptPd}`
+  );
+}
+
+writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
+console.log('\u2713 index.html updated with crawlable project links');
