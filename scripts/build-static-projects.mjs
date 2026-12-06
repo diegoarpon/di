@@ -365,7 +365,6 @@ function buildNoscriptLinks(tiles, pathPrefix) {
     .map(t => {
       const name = t.projectName || t.label?.name || t.alt || t.project;
       const rawTitle = (typeof t.title === 'object' ? (t.title.en || t.title.es) : t.title) || '';
-      // Only append title if it adds information (not a repeat of the name)
       const title = rawTitle && rawTitle.toLowerCase() !== name.toLowerCase() ? rawTitle : '';
       const label = title ? `${name} \u2014 ${title}` : name;
       return `        <li><a href="${pathPrefix}${t.project}/">${label}</a></li>`;
@@ -374,23 +373,84 @@ function buildNoscriptLinks(tiles, pathPrefix) {
   return `    ${NOSCRIPT_START}\n    <noscript>\n      <ul>\n${links.join('\n')}\n      </ul>\n    </noscript>\n    ${NOSCRIPT_END}`;
 }
 
-// Validate: every project ID used in links must have a static page on disk
+// Returns the href value of a <link rel="canonical"> regardless of attribute order.
+// Handles: spaces around =, single or double quotes, any attribute order.
+function extractCanonical(html) {
+  const linkRe = /<link\b([^>]*)>/gi;
+  let m;
+  while ((m = linkRe.exec(html)) !== null) {
+    const attrs = m[1];
+    if (!/\brel\s*=\s*(["'])canonical\1/i.test(attrs)) continue;
+    // Capture href with the same quote type that opened it
+    const hrefM = attrs.match(/\bhref\s*=\s*(["'])([^"']+)\1/i);
+    if (hrefM) return hrefM[2];
+  }
+  return null;
+}
+
+// Validate: every project ID has a static page with the correct canonical URL and lang
 function validateStaticPages(tiles, label) {
   let ok = true;
   for (const t of tiles.filter(t => t.project && t.enabled !== false)) {
-    const enPath = join(ROOT, 'project', t.project, 'index.html');
-    const esPath = join(ROOT, 'es', 'project', t.project, 'index.html');
+    const id = t.project;
+
+    // EN page
+    const enPath = join(ROOT, 'project', id, 'index.html');
     if (!existsSync(enPath)) {
-      console.error(`\u2717 [${label}] Missing EN page: project/${t.project}/index.html`);
+      console.error(`\u2717 [${label}] Missing EN page: project/${id}/index.html`);
       ok = false;
+    } else {
+      const html = readFileSync(enPath, 'utf8');
+      const expectedCanonical = `https://www.estudiod.site/project/${id}/`;
+      const foundCanonical = extractCanonical(html);
+      if (foundCanonical !== expectedCanonical) {
+        console.error(`\u2717 [${label}] EN canonical mismatch for ${id}: got "${foundCanonical}" expected "${expectedCanonical}"`);
+        ok = false;
+      }
+      if (!/<html\b[^>]*\blang\s*=\s*["']en["']/i.test(html)) {
+        console.error(`\u2717 [${label}] EN page for ${id} missing lang="en" on <html>`);
+        ok = false;
+      }
     }
+
+    // ES page
+    const esPath = join(ROOT, 'es', 'project', id, 'index.html');
     if (!existsSync(esPath)) {
-      console.error(`\u2717 [${label}] Missing ES page: es/project/${t.project}/index.html`);
+      console.error(`\u2717 [${label}] Missing ES page: es/project/${id}/index.html`);
       ok = false;
+    } else {
+      const html = readFileSync(esPath, 'utf8');
+      const expectedCanonical = `https://www.estudiod.site/es/project/${id}/`;
+      const foundCanonical = extractCanonical(html);
+      if (foundCanonical !== expectedCanonical) {
+        console.error(`\u2717 [${label}] ES canonical mismatch for ${id}: got "${foundCanonical}" expected "${expectedCanonical}"`);
+        ok = false;
+      }
+      if (!/<html\b[^>]*\blang\s*=\s*["']es["']/i.test(html)) {
+        console.error(`\u2717 [${label}] ES page for ${id} missing lang="es" on <html>`);
+        ok = false;
+      }
     }
   }
-  if (ok) console.log(`\u2713 [${label}] All static pages verified`);
+  if (ok) console.log(`\u2713 [${label}] All static pages verified (canonical + lang)`);
   return ok;
+}
+
+// Check for duplicate project IDs within the same category (accidental)
+// Cross-category duplicates (e.g. BC and FP sharing an ID) are intentional by design
+function validateNoDuplicatesWithin(tiles, label) {
+  const seen = new Set();
+  const dupes = [];
+  for (const t of tiles.filter(t => t.project && t.enabled !== false)) {
+    if (seen.has(t.project)) dupes.push(t.project);
+    else seen.add(t.project);
+  }
+  if (dupes.length) {
+    console.error(`\u2717 [${label}] Accidental duplicate IDs within same category: ${dupes.join(', ')}`);
+    return false;
+  }
+  console.log(`\u2713 [${label}] No duplicate IDs within category`);
+  return true;
 }
 
 // Collect tiles with project from each section
@@ -398,15 +458,26 @@ const bcTiles = (bc.tiles || []).filter(t => t.project && t.enabled !== false);
 const fpTiles = (fp.featuredProjects || []).filter(t => t.project && t.enabled !== false);
 const pdTiles = (pd.productDesign || []).filter(t => t.project && t.enabled !== false);
 
+// Report intentional cross-category overlaps (informational, not an error)
+const bcIds = new Set(bcTiles.map(t => t.project));
+const fpIds = new Set(fpTiles.map(t => t.project));
+const crossOverlap = [...bcIds].filter(id => fpIds.has(id));
+if (crossOverlap.length) {
+  console.log(`\u2139 Cross-category overlap BC\u2229FP (intentional): ${crossOverlap.join(', ')}`);
+}
+
 // Validate before injecting
 const valid = [
+  validateNoDuplicatesWithin(bcTiles, 'brand-collection'),
+  validateNoDuplicatesWithin(fpTiles, 'featured-projects'),
+  validateNoDuplicatesWithin(pdTiles, 'product-design'),
   validateStaticPages(bcTiles, 'brand-collection'),
   validateStaticPages(fpTiles, 'featured-projects'),
   validateStaticPages(pdTiles, 'product-design'),
 ].every(Boolean);
 
 if (!valid) {
-  console.error('\u2717 Validation failed — run npm run build again after fixing missing pages');
+  console.error('\u2717 Validation failed — fix errors above before deploying');
   process.exit(1);
 }
 
@@ -414,47 +485,80 @@ const noscriptBc = buildNoscriptLinks(bcTiles, 'project/');
 const noscriptFp = buildNoscriptLinks(fpTiles, 'project/');
 const noscriptPd = buildNoscriptLinks(pdTiles, 'project/');
 
-// Inject into index.html — replace only between specific markers
+// Inject into index.html — only touch content between @generated markers
 let indexHtml = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
+// Validate marker integrity: walk the HTML linearly and verify strict start→end alternation.
+// Catches: orphan markers, inversions, nesting (start before previous end closed), extra markers.
+(function validateMarkers(html) {
+  // Build a flat list of marker positions in document order
+  const tokens = [];
+  let pos = 0;
+  while (pos < html.length) {
+    const si = html.indexOf(NOSCRIPT_START, pos);
+    const ei = html.indexOf(NOSCRIPT_END, pos);
+    if (si === -1 && ei === -1) break;
+    if (si !== -1 && (ei === -1 || si < ei)) {
+      tokens.push({ type: 'start', idx: si });
+      pos = si + NOSCRIPT_START.length;
+    } else {
+      tokens.push({ type: 'end', idx: ei });
+      pos = ei + NOSCRIPT_END.length;
+    }
+  }
+  // Verify strict alternation: start end start end …
+  let expectStart = true;
+  for (const tok of tokens) {
+    if (expectStart && tok.type !== 'start') {
+      console.error(`\u2717 Marker integrity error: unexpected end marker at position ${tok.idx} (expected start)`);
+      process.exit(1);
+    }
+    if (!expectStart && tok.type !== 'end') {
+      console.error(`\u2717 Marker integrity error: nested start marker at position ${tok.idx} (previous block not closed)`);
+      process.exit(1);
+    }
+    expectStart = !expectStart;
+  }
+  if (!expectStart) {
+    // Last token was a start with no matching end
+    console.error('\u2717 Marker integrity error: unclosed start marker (missing end)');
+    process.exit(1);
+  }
+})(indexHtml);
+
 // Remove only previously generated blocks (between markers)
-const markerRe = new RegExp(
-  `\\s*${NOSCRIPT_START.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${NOSCRIPT_END.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`,
-  'g'
-);
+const escapedStart = NOSCRIPT_START.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapedEnd   = NOSCRIPT_END.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const markerRe = new RegExp(`\\s*${escapedStart}[\\s\\S]*?${escapedEnd}`, 'g');
 indexHtml = indexHtml.replace(markerRe, '');
 
-// Also remove any unmarked <noscript> blocks immediately after grid divs
-// (legacy blocks from before markers were introduced)
-const gridIds = ['brand-collection-grid', 'featured-projects-grid', 'product-design-grid'];
-for (const gridId of gridIds) {
-  indexHtml = indexHtml.replace(
-    new RegExp(`(<div id="${gridId}"[^>]*><\/div>)\\s*<noscript>[\\s\\S]*?<\/noscript>`, 'g'),
-    '$1'
-  );
+// Inject after each grid container and verify the replacement was made
+const injections = [
+  { id: 'brand-collection-grid',   block: noscriptBc },
+  { id: 'featured-projects-grid',  block: noscriptFp },
+  { id: 'product-design-grid',     block: noscriptPd },
+];
+
+let injectOk = true;
+for (const { id, block } of injections) {
+  if (!block) continue;
+  const pattern = new RegExp(`(<div id="${id}"[^>]*><\/div>)`);
+  if (!pattern.test(indexHtml)) {
+    console.error(`\u2717 Grid container #${id} not found in index.html — injection skipped`);
+    injectOk = false;
+    continue;
+  }
+  const before = indexHtml;
+  indexHtml = indexHtml.replace(pattern, `$1\n${block}`);
+  if (indexHtml === before) {
+    console.error(`\u2717 Injection into #${id} produced no change — check the pattern`);
+    injectOk = false;
+  }
 }
 
-// Remove old sr-only-nav blocks if any remain
-indexHtml = indexHtml.replace(/\s*<nav[^>]*class="sr-only-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
-
-// Inject after each grid container
-if (noscriptBc) {
-  indexHtml = indexHtml.replace(
-    /(<div id="brand-collection-grid"[^>]*><\/div>)/,
-    `$1\n${noscriptBc}`
-  );
-}
-if (noscriptFp) {
-  indexHtml = indexHtml.replace(
-    /(<div id="featured-projects-grid"[^>]*><\/div>)/,
-    `$1\n${noscriptFp}`
-  );
-}
-if (noscriptPd) {
-  indexHtml = indexHtml.replace(
-    /(<div id="product-design-grid"[^>]*><\/div>)/,
-    `$1\n${noscriptPd}`
-  );
+if (!injectOk) {
+  console.error('\u2717 One or more injections failed — index.html not written');
+  process.exit(1);
 }
 
 writeFileSync(join(ROOT, 'index.html'), indexHtml, 'utf8');
