@@ -96,12 +96,11 @@ function buildStaticPage(project, lang) {
   const designQuestion = stripHtml(get(project, 'designQuestion', lang));
   const ogImage = `https://www.estudiod.site/img/og/${id}.jpg`;
 
-  const pageUrl = `https://www.estudiod.site/project/${id}/`;
+  const enUrl = `https://www.estudiod.site/project/${id}/`;
+  const esUrl = `https://www.estudiod.site/es/project/${id}/`;
+  const pageUrl = lang === 'es' ? esUrl : enUrl;
   const htmlLang = lang === 'es' ? 'es' : 'en';
-  const altLang = lang === 'es' ? 'en' : 'es';
-  const altUrl = lang === 'es'
-    ? `https://www.estudiod.site/project/${id}/`
-    : `https://www.estudiod.site/es/project/${id}/`;
+  const altHref = lang === 'es' ? enUrl : esUrl;
 
   const galleryHtml = buildGalleryHtml(project, lang);
   const decisionsHtml = buildDecisionsHtml(project, lang);
@@ -119,7 +118,7 @@ function buildStaticPage(project, lang) {
     "creator": {
       "@type": "Person",
       "name": "Diego Fabbri Arpon",
-      "url": "https://estudiod.site"
+      "url": "https://www.estudiod.site"
     },
     ...(project.bgImage || project.heroImage ? { "image": ogImage } : {}),
     ...(industry ? { "about": industry } : {}),
@@ -150,9 +149,9 @@ function buildStaticPage(project, lang) {
   <meta property="twitter:image" content="${ogImage}" />
 
   <link rel="canonical" href="${pageUrl}" />
-  <link rel="alternate" hreflang="${htmlLang}" href="${pageUrl}" />
-  <link rel="alternate" hreflang="${altLang}" href="${altUrl}" />
-  <link rel="alternate" hreflang="x-default" href="https://www.estudiod.site/project/${id}/" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="es" href="${esUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
   <link rel="icon" type="image/svg+xml" href="../../img/square.svg" />
   <meta name="theme-color" content="#FF7518" id="theme-color" />
 

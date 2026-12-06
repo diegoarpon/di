@@ -1,10 +1,7 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "public_html",
   "redirects": [
-    {
-      "source": "https://estudiod.site/(.*)",
-      "destination": "https://www.estudiod.site/$1",
-      "permanent": true
-    },
     {
       "source": "/project.html",
       "has": [{ "type": "query", "key": "p", "value": "eg" }],
@@ -95,7 +92,7 @@
     {
       "source": "/fonts/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        { "key": "Cache-Control", "value": "public, max-age=31536000" }
       ]
     },
     {

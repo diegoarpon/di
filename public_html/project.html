@@ -23,13 +23,13 @@
   <meta property="og:site_name" content="estudio.d" />
   <meta property="og:title" content="estudio.d | Branding, Visual Identity & Web Design" id="og-title" />
   <meta property="og:description" content="estudio.d | Branding, Visual Identity & Web Design" id="og-description" />
-  <meta property="og:image" content="https://estudiod.site/img/square.webp" id="og-image" />
+  <meta property="og:image" content="https://www.estudiod.site/img/og-image.jpg" id="og-image" />
 
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://www.estudiod.site/" id="twitter-url" />
   <meta property="twitter:title" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-title" />
   <meta property="twitter:description" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-description" />
-  <meta property="twitter:image" content="https://estudiod.site/img/square.webp" id="twitter-image" />
+  <meta property="twitter:image" content="https://www.estudiod.site/img/og-image.jpg" id="twitter-image" />
   <link rel="icon" type="image/svg+xml" href="img/square.svg" />
   <link rel="canonical" href="https://www.estudiod.site/" id="canonical" />
   <link rel="alternate" hreflang="en" href="https://www.estudiod.site/" id="hreflang-en" />
@@ -244,7 +244,7 @@
     // Actualizar canonical con la URL del proyecto actual
     const canonicalLink = document.getElementById('canonical');
     if (canonicalLink && projectId) {
-      canonicalLink.href = `https://estudiod.site/project.html?p=${encodeURIComponent(projectId)}`;
+      canonicalLink.href = `https://www.estudiod.site/project/${encodeURIComponent(projectId)}/`;
     }
 
     // Evitar scroll mientras el contenido está fading (fade-in/out de proyectos)
@@ -561,7 +561,16 @@
         // Rendered once project data is available (project is only in scope inside loadProject).
         if (section === "productDesign") {
           window.renderFormStreamCaseStudy = function (p) {
-            const _s = typeof sanitizeHTML === 'function' ? sanitizeHTML : (x => x);
+            // Safe HTML escape fallback if sanitizeHTML is not yet available
+            function _s(str) {
+              if (typeof sanitizeHTML === 'function') return sanitizeHTML(str);
+              return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+            }
             document.querySelectorAll('.case-study').forEach(cs => cs.remove());
             const get = (key, fallback, obj = p) => {
               const v = obj[key];
