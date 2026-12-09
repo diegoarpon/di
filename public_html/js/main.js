@@ -287,6 +287,8 @@ function addCol4Panels() {
         more.className = 'brand-hover-project-arrow';
         more.href = tile.dataset.projectLink;
         more.textContent = currentLang === 'es' ? 'más' : 'more';
+        const _panelName = tile.dataset.name || displayName || '';
+        if (_panelName) more.setAttribute('aria-label', currentLang === 'es' ? `Ver más sobre ${_panelName}` : `More about ${_panelName}`);
         more.style.cssText = 'font-size: var(--fs-meta-label); text-transform: uppercase; color: var(--main-color); font-weight: 500;';
         more.addEventListener('click', (e) => {
           e.stopPropagation();
