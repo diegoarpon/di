@@ -239,7 +239,7 @@
     }
 
     const params = new URLSearchParams(window.location.search);
-    const projectId = params.get("p");
+    const projectId = params.get("p") || window.__staticProjectId || null;
 
     // Actualizar canonical con la URL del proyecto actual
     const canonicalLink = document.getElementById('canonical');

@@ -42,20 +42,56 @@ function buildMetaDescription(project, lang) {
   return `${name}${subtitle ? ' — ' + subtitle : ''} · estudio.d`.slice(0, 155);
 }
 
+const colSpanMap = { 1: 3, 2: 6, 3: 4, 4: 12 };
+
 function buildGalleryHtml(project, lang) {
   if (!project.gallery || !project.gallery.length) return '';
-  const items = project.gallery.map(item => {
+  const guides = '<div class="guide-h-double-100" aria-hidden="true"></div><div class="guide-v-double-100" aria-hidden="true"></div>';
+  let col3Count = 0;
+  const parts = [];
+
+  project.gallery.forEach((item, idx, arr) => {
+    const span = colSpanMap[item.cols] || 3;
+    const figClass = `project-gallery-item gallery-span-${span}`;
+
     if (item.type === 'text') {
-      const text = stripHtml(get(item, 'text', lang));
-      return text ? `<p>${text}</p>` : '';
-    }
-    if (item.src && !/\.(mp4|webm|ogg|mov)$/i.test(item.src)) {
+      const text = get(item, 'text', lang);
+      const bgStyle = item.bg ? ` style="background:${item.bg};z-index:11"` : ' style="z-index:11"';
+      const logoHtml = item.logo
+        ? `<img src="/${item.logo}" class="project-masonry-text-logo" alt="" loading="lazy"${item.logoSize ? ` style="max-height:${item.logoSize}px"` : ''} />`
+        : '';
+      const textHtml = text
+        ? `<div class="project-masonry-color-text"${item.textSize ? ` style="font-size:${item.textSize}"` : ''}>${text}</div>`
+        : '';
+      parts.push(`<figure class="${figClass} gallery-item-text"${bgStyle}>${guides}${logoHtml}${textHtml}</figure>`);
+    } else if (item.src && !/\.(mp4|webm|ogg|mov)$/i.test(item.src)) {
       const caption = get(item, 'caption', lang);
-      return `<figure><img src="../../${item.src}" alt="${caption || ''}" loading="lazy" />${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+      const autoAlt = item.src.split('/').pop().replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+      const alt = item.alt || caption || autoAlt;
+      const loading = idx < 2 ? 'eager' : 'lazy';
+      const captionHtml = caption ? `<figcaption>${caption}</figcaption>` : '';
+      parts.push(`<figure class="${figClass}">${guides}<img src="/${item.src}" alt="${alt}" loading="${loading}" decoding="async" />${captionHtml}</figure>`);
+    } else if (item.src && /\.(mp4|webm|ogg|mov)$/i.test(item.src)) {
+      const loop = item.loop !== false;
+      parts.push(`<figure class="${figClass}">${guides}<video src="/${item.src}" autoplay muted playsinline webkit-playsinline ${loop ? 'loop ' : ''}preload="metadata" class="gallery-video"></video></figure>`);
+    } else {
+      return;
     }
-    return '';
-  }).filter(Boolean).join('\n');
-  return items;
+
+    if (span === 4) {
+      col3Count++;
+    } else {
+      col3Count = 0;
+    }
+    const nextItem = arr[idx + 1];
+    const nextSpan = nextItem ? (colSpanMap[nextItem.cols] || 3) : null;
+    if (col3Count % 2 !== 0 && nextSpan !== 4) {
+      parts.push('<div class="gallery-tablet-spacer"></div>');
+      col3Count = 0;
+    }
+  });
+
+  return parts.join('\n');
 }
 
 function buildDecisionsHtml(project, lang) {
@@ -155,20 +191,20 @@ function buildStaticPage(project, lang) {
   <link rel="alternate" hreflang="en" href="${enUrl}" />
   <link rel="alternate" hreflang="es" href="${esUrl}" />
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
-  <link rel="icon" type="image/svg+xml" href="../../img/square.svg" />
+  <link rel="icon" type="image/svg+xml" href="/img/square.svg" />
   <meta name="theme-color" content="#FF7518" id="theme-color" />
 
   <script>(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}var l=localStorage.getItem('language');if(l)document.documentElement.lang=l;})();</script>
 
   <style>
-    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
-    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-    @font-face{font-family:"FG Futurist";src:url("../../fonts/WOFF2/FG_FuturistTRIAL-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:"FG Futurist";src:url("/fonts/WOFF2/FG_FuturistTRIAL-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+    @font-face{font-family:"FG Futurist";src:url("/fonts/WOFF2/FG_FuturistTRIAL-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:"FG Futurist";src:url("/fonts/WOFF2/FG_FuturistTRIAL-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
   </style>
   <style>@media (hover:hover) and (pointer:fine){*,*::before,*::after{cursor:none!important}}</style>
 
-  <link href="../../css/styles.css" rel="stylesheet" />
-  <script src="../../js/translations.js" defer></script>
+  <link href="/css/styles.css" rel="stylesheet" />
+  <script src="/js/translations.js" defer></script>
 
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
@@ -186,26 +222,26 @@ function buildStaticPage(project, lang) {
     <div class="row">
       <div class="col-auto sidebar-container" id="sidebar">
         <div class="d-flex flex-column h-100 pt-5 pb-5">
-          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('../../index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('/index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
             <div class="guide-h-short"></div>
             <div class="row">
               <div class="col-auto position-relative">
-                <img src="../../img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-sidebar" />
+                <img src="/img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-sidebar" />
                 <div class="guide-v-short"></div>
               </div>
             </div>
           </button>
           <div class="mt-4 mb-2">
             <div class="d-flex flex-column gap-2">
-              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button" onclick="fadeNavigate('../../index.html?tab=brand-collection')" data-i18n="brandCollection" data-tab="brand-collection">brand collection</button>
-              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'featured-projects' ? ' active' : ''}" onclick="fadeNavigate('../../index.html?tab=featured-projects')" data-i18n="featuredProjects" data-tab="featured-projects">featured projects</button>
-              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'product-design' ? ' active' : ''}" onclick="fadeNavigate('../../index.html?tab=product-design')" data-i18n="productDesign" data-tab="product-design">product design</button>
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button" onclick="fadeNavigate('/index.html?tab=brand-collection')" data-i18n="brandCollection" data-tab="brand-collection">brand collection</button>
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'featured-projects' ? ' active' : ''}" onclick="fadeNavigate('/index.html?tab=featured-projects')" data-i18n="featuredProjects" data-tab="featured-projects">featured projects</button>
+              <button class="btn btn-link text-start p-0 fw-normal sidebar-nav-btn nav-button${backTab === 'product-design' ? ' active' : ''}" onclick="fadeNavigate('/index.html?tab=product-design')" data-i18n="productDesign" data-tab="product-design">product design</button>
             </div>
           </div>
           <div class="mt-auto">
             <div class="mb-3">
               <div class="d-flex flex-column gap-2">
-                <a href="../../cv/cv_diego_fabbri_arpon_en_2026.pdf" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal" id="cv-link">cv</a>
+                <a href="/cv/cv_diego_fabbri_arpon_en_2026.pdf" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal" id="cv-link">cv</a>
                 <a href="https://wa.me/+5491134604766" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal">whatsapp</a>
                 <a href="https://www.linkedin.com/in/diegofabbriarpon/" target="_blank" rel="noopener noreferrer" class="contact-link fw-normal">linkedin</a>
               </div>
@@ -215,8 +251,8 @@ function buildStaticPage(project, lang) {
                 <button class="lang-selector fw-normal" onclick="switchLanguage('en')" id="lang-en">en</button>
                 <button class="lang-selector fw-normal" onclick="switchLanguage('es')" id="lang-es">es</button>
                 <span class="lang-theme-divider"></span>
-                <button class="theme-selector fw-normal" onclick="switchTheme('light')" id="theme-light"><img src="../../img/circle-regular-full.svg" alt="light" class="theme-icon"></button>
-                <button class="theme-selector fw-normal" onclick="switchTheme('dark')" id="theme-dark"><img src="../../img/circle-solid-full.svg" alt="dark" class="theme-icon"></button>
+                <button class="theme-selector fw-normal" onclick="switchTheme('light')" id="theme-light"><img src="/img/circle-regular-full.svg" alt="light" class="theme-icon"></button>
+                <button class="theme-selector fw-normal" onclick="switchTheme('dark')" id="theme-dark"><img src="/img/circle-solid-full.svg" alt="dark" class="theme-icon"></button>
               </div>
               <div class="mt-4 version-label" id="version-label"></div>
             </div>
@@ -232,11 +268,11 @@ function buildStaticPage(project, lang) {
         </div>
 
         <div class="d-block mobile-logo pt-5 px-0">
-          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('../../index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
+          <button class="position-relative logo cursor-pointer" onclick="fadeNavigate('/index.html')" tabindex="0" aria-label="${lang === 'es' ? 'Volver al inicio' : 'Back to home'}">
             <div class="guide-h-double-100"></div>
             <div class="row">
               <div class="col-auto position-relative">
-                <img src="../../img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-mobile" />
+                <img src="/img/logo-estudio-d-alt.svg" alt="estudio d." fetchpriority="high" loading="eager" id="logo-mobile" />
                 <div class="guide-v-short"></div>
               </div>
             </div>
@@ -250,7 +286,7 @@ function buildStaticPage(project, lang) {
               <div class="project-title-group mb-3">
                 <h1 class="tab-heading project-title" id="project-name">${projectName}</h1>
               </div>
-              <a class="project-back" href="../../index.html?tab=${backTab}" id="project-back-link">
+              <a class="project-back" href="/index.html?tab=${backTab}" id="project-back-link">
                 <div class="project-back-inner">
                   <div class="project-back-arrow-large">←</div>
                   <span class="project-back-label">${lang === 'es' ? 'volver' : 'back'}</span>
@@ -286,9 +322,11 @@ function buildStaticPage(project, lang) {
     </div>
   </div>
 
-  <script src="../../js/main.js" defer></script>
-  <script src="../../js/cursor.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/cursor.js" defer></script>
   <script>
+    window.__staticProjectId = '${id}';
+
     function _safeSrc(src) {
       if (typeof src !== 'string') return '';
       const s = src.trim();
@@ -299,7 +337,7 @@ function buildStaticPage(project, lang) {
     const _params = new URLSearchParams(window.location.search);
     const _pid = _params.get('p');
     if (_pid && _pid !== '${id}') {
-      window.location.replace('../../project.html?p=' + encodeURIComponent(_pid));
+      window.location.replace('/project.html?p=' + encodeURIComponent(_pid));
     }
 
     function fadeNavigate(url) {

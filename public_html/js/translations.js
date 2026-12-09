@@ -131,7 +131,7 @@ const _footerQuotes = {
 
 window.generalTextsPromise = (async () => {
   try {
-    const response = await fetch("data/general.json");
+    const response = await fetch("/data/general.json");
     if (!response.ok) return;
     const data = await response.json();
     const texts = data.texts || {};
@@ -154,7 +154,12 @@ window.generalTextsPromise = (async () => {
       }
     }
 
-    window.__generalResources = data.resources || {};
+    const _imgKeys = new Set(['logo', 'logoDark', 'favicon']);
+    window.__generalResources = Object.fromEntries(
+      Object.entries(data.resources || {}).map(([k, v]) =>
+        [k, _imgKeys.has(k) && typeof v === 'string' && v && !v.startsWith('/') && !v.startsWith('http') ? '/' + v : v]
+      )
+    );
     window.__footerQuotes = data.texts.footerQuotes || null;
   } catch(e) {
     console.warn('No se pudo cargar general.json:', e);

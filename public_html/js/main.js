@@ -149,15 +149,15 @@ window.switchTheme = function (theme) {
     if (res?.logo) {
       img.src = isDark && res.logoDark ? res.logoDark : res.logo;
     } else {
-      img.src = isDark ? 'img/logo-estudio-d-dark-alt.svg' : 'img/logo-estudio-d-alt.svg';
+      img.src = isDark ? '/img/logo-estudio-d-dark-alt.svg' : '/img/logo-estudio-d-alt.svg';
     }
   });
 
   const lightImg = document.querySelector('#theme-light img');
   const darkImg = document.querySelector('#theme-dark img');
   if (lightImg && darkImg) {
-    lightImg.src = isDark ? 'img/circle-solid-full.svg' : 'img/circle-regular-full.svg';
-    darkImg.src = isDark ? 'img/circle-regular-full.svg' : 'img/circle-solid-full.svg';
+    lightImg.src = isDark ? '/img/circle-solid-full.svg' : '/img/circle-regular-full.svg';
+    darkImg.src = isDark ? '/img/circle-regular-full.svg' : '/img/circle-solid-full.svg';
   }
 
   setTimeout(() => html.classList.remove('theme-transitioning'), 300);
