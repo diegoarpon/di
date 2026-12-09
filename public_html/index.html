@@ -124,7 +124,16 @@
           "email": "hola@estudiod.site",
           "founder": { "@id": "https://estudiod.site/#diego" },
           "areaServed": "Worldwide",
-          "serviceType": ["Brand Collection", "Featured Projects", "Visual Identity", "Web Design", "Product Design"],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services",
+            "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Visual Identity"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web Design"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Product Design"}}
+            ]
+          },
           "priceRange": "$$",
           "sameAs": ["https://www.linkedin.com/in/diegofabbriarpon/"]
         }
