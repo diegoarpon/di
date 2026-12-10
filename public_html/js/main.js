@@ -195,6 +195,11 @@ window.switchLanguage = function (lang) {
   if (btn) btn.classList.add("active");
 
   document.documentElement.lang = lang;
+
+  // Traducir aria-label de elementos sin data-i18n
+  const tablist = document.querySelector('[role="tablist"]');
+  if (tablist) tablist.setAttribute('aria-label', t('sections'));
+
   updateVersionLabel();
 };
 
@@ -722,7 +727,6 @@ function renderProductDesignGrid(items) {
           tile.classList.add("cursor-pointer");
           const labelData = item.label;
           const name = labelData?.name || item.projectName || item.title?.[currentLang] || item.title?.es || '';
-          if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
           tile.addEventListener('click', (e) => {
             // Don't navigate if clicking on a link inside
             if (e.target.closest('a')) return;

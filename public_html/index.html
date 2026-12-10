@@ -144,14 +144,15 @@
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">Saltar al contenido</a>
     <!-- Overlay -->
     <div class="overlay" id="menu-overlay"></div>
 
     <!-- Mobile Menu Toggle -->
     <div class="d-block mobile-menu-toggle-container">
-        <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú" aria-expanded="false"
+        <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-expanded="false"
             aria-controls="sidebar">
+            <span class="visually-hidden" data-i18n="menuToggle">Abrir menú</span>
             <span></span><span class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span><span
                 class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span>
         </button>
@@ -161,8 +162,8 @@
             <div class="col-auto sidebar-container" id="sidebar">
                 <div class="d-flex flex-column h-100 pt-5 pb-5">
                     <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
-                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
+                        <span class="visually-hidden" data-i18n="goHomeIndex">Ir a Brand Collection</span>
                         <div class="guide-h-short"></div>
                         <div class="row">
                             <div class="col-auto position-relative">
@@ -249,8 +250,8 @@
                 <!-- Mobile Logo -->
                 <div class="d-block mobile-logo pt-5 px-0">
                     <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
-                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
+                        <span class="visually-hidden" data-i18n="goHomeIndex">Ir a Brand Collection</span>
                         <div class="guide-h-double-100"></div>
                         <div class="row">
                             <div class="col-auto position-relative">
