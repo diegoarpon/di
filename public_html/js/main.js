@@ -199,6 +199,11 @@ window.switchLanguage = function (lang) {
   if (btn) btn.classList.add("active");
 
   document.documentElement.lang = lang;
+
+  // Traducir aria-label de elementos sin data-i18n
+  const tablist = document.querySelector('[role="tablist"]');
+  if (tablist) tablist.setAttribute('aria-label', t('sections'));
+
   updateVersionLabel();
 };
 
@@ -290,7 +295,13 @@ function addCol4Panels() {
         const more = document.createElement('a');
         more.className = 'brand-hover-project-arrow';
         more.href = tile.dataset.projectLink;
-        more.textContent = currentLang === 'es' ? 'más' : 'more';
+        const _panelName = tile.dataset.name || displayName || '';
+        const _visibleText = currentLang === 'es' ? 'más' : 'more';
+        if (_panelName) {
+          more.innerHTML = `<span aria-hidden="true">${_visibleText}</span><span class="visually-hidden">${currentLang === 'es' ? `Ver más sobre ${_panelName}` : `More about ${_panelName}`}</span>`;
+        } else {
+          more.textContent = _visibleText;
+        }
         more.style.cssText = 'font-size: var(--fs-meta-label); text-transform: uppercase; color: var(--main-color); font-weight: 500;';
         more.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -542,33 +553,53 @@ function createBrandTile(tileConfig) {
   }
   if (tileConfig.bgVideo) {
     tile.classList.add("tile-has-video");
-    const video = document.createElement("video");
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute("webkit-playsinline", "");
     const src = _safeSrc(tileConfig.bgVideo);
-    video.src = src;
-    // metadata en vez de none: el navegador descarga el encabezado (pocos KB) de
-    // inmediato y el video se puede mostrar sin esperar a descargar todo el archivo.
-    video.preload = "metadata";
-    video.className = "tile-bg-video";
-    tile.appendChild(video);
-    _videoObserver.observe(video);
+    const isGif = src.toLowerCase().endsWith(".gif");
 
-    const tryPlay = () => video.play().catch(() => {});
-    video.addEventListener("canplay", tryPlay, { once: true });
-    // Reintento tras 1 s por si el primer play() falló (iOS sin gesto previo).
-    setTimeout(tryPlay, 1000);
-    // Muestra el video tan pronto como tiene los metadatos, no solo cuando
-    // empieza a reproducirse. Así no queda un tile en blanco para siempre.
-    video.addEventListener(
-      "loadedmetadata",
-      () => {
-        video.style.opacity = "1";
-      },
-      { once: true }
-    );
+    if (isGif) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.className = "tile-bg-video";
+      img.style.position = "absolute";
+      img.style.inset = "0";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = ".75rem";
+      img.style.zIndex = "0";
+      img.style.pointerEvents = "none";
+      img.style.opacity = "0";
+      tile.appendChild(img);
+      img.addEventListener("load", () => img.classList.add("video-loaded"), { once: true });
+      img.addEventListener("error", () => img.classList.add("video-loaded"), { once: true });
+    } else {
+      const video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("webkit-playsinline", "");
+      video.src = src;
+      // metadata en vez de none: el navegador descarga el encabezado (pocos KB) de
+      // inmediato y el video se puede mostrar sin esperar a descargar todo el archivo.
+      video.preload = "metadata";
+      video.className = "tile-bg-video";
+      tile.appendChild(video);
+      _videoObserver.observe(video);
+
+      const tryPlay = () => video.play().catch(() => {});
+      video.addEventListener("canplay", tryPlay, { once: true });
+      // Reintento tras 1 s por si el primer play() falló (iOS sin gesto previo).
+      setTimeout(tryPlay, 1000);
+      // Muestra el video tan pronto como tiene los metadatos, no solo cuando
+      // empieza a reproducirse. Así no queda un tile en blanco para siempre.
+      video.addEventListener(
+        "loadedmetadata",
+        () => {
+          video.style.opacity = "1";
+        },
+        { once: true }
+      );
+    }
   }
   if (tileConfig.overlay) {
     tile.classList.add('tile-overlay');
@@ -701,7 +732,6 @@ function renderProductDesignGrid(items) {
           tile.classList.add("cursor-pointer");
           const labelData = item.label;
           const name = labelData?.name || item.projectName || item.title?.[currentLang] || item.title?.es || '';
-          if (name) tile.setAttribute('aria-label', `Ver proyecto: ${name}`);
           tile.addEventListener('click', (e) => {
             // Don't navigate if clicking on a link inside
             if (e.target.closest('a')) return;
@@ -724,7 +754,8 @@ function renderProductDesignGrid(items) {
         const metaText = [subtitle, item.tool].filter(Boolean).join(" / ");
         const logos = item.src ? [{ src: item.src, loading: "lazy", alt: item.src, logoSize: item.logoSize }] : [];
         const bottomLogos = item.secondaryLogo ? [{ src: item.secondaryLogo, className: "mb-3", loading: "lazy", alt: "", logoSize: item.secondaryLogoSize }] : null;
-        tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, true));
+        const showFigmaIcon = item.project !== 'portfolio-editor';
+        tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, showFigmaIcon));
         if (item.year) {
           const yearEl = document.createElement("span");
           yearEl.className = "pd-tile-year";

@@ -32,7 +32,12 @@
           "industry": "App for organizing and expanding gastronomic projects",
           "workType": "Branding"
         }
-      }
+      },
+      "subtitle": {
+        "es": "",
+        "en": ""
+      },
+      "bgColor": "#ffffff"
     },
     {
       "order": 2,
@@ -59,13 +64,17 @@
         "invertLogo": true,
         "logoSize": 80,
         "es": {
-          "industry": "Gastronomy / Bakery",
+          "industry": "Gastronomía / Panadería",
           "workType": "Rebranding"
         },
         "en": {
-          "industry": "Gastronomía / Panadería",
+          "industry": "Gastronomy / Bakery",
           "workType": "Rebranding"
         }
+      },
+      "subtitle": {
+        "es": "",
+        "en": ""
       }
     },
     {
@@ -591,7 +600,11 @@
           "workType": "Rebranding"
         }
       },
-      "bgColor": "#ffffff"
+      "bgColor": "#ffffff",
+      "subtitle": {
+        "es": "",
+        "en": ""
+      }
     },
     {
       "order": 18,
@@ -1338,7 +1351,7 @@
       "bgPosition": "center",
       "bgVideo": "img/brands/backgrounds/zoom.mp4",
       "workType": "Branding",
-      "year": "0000",
+      "year": "2004",
       "project": "",
       "projectLink": "",
       "label": {
@@ -1354,6 +1367,10 @@
           "industry": "Design Studio",
           "workType": "Branding"
         }
+      },
+      "subtitle": {
+        "es": "",
+        "en": ""
       }
     }
   ],

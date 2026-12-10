@@ -92,7 +92,8 @@ git push origin test
 git checkout dev && git merge test && git push origin dev && git checkout test
 
 # push a main — SOLO cuando se recibe "CODE RED push main"
-git checkout main && git merge test && git push origin main && git checkout test
+# ANTES de mergear a main: crear rama backup con la fecha actual
+git checkout main && git checkout -b main-backup-$(date +%Y%m%d) && git push origin main-backup-$(date +%Y%m%d) && git checkout main && git merge test && git push origin main && git checkout test
 ```
 
 ---

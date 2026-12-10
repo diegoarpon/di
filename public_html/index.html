@@ -98,6 +98,7 @@
             }
         }
     </style>
+    <link rel="preload" href="css/styles.css" as="style" />
     <link href="css/styles.css" rel="stylesheet" />
     <script src="js/translations.js?v=7.5" defer></script>
     <script type="application/ld+json">
@@ -127,7 +128,17 @@
           "email": "hola@estudiod.site",
           "founder": { "@id": "https://www.estudiod.site/#diego" },
           "areaServed": "Worldwide",
-          "serviceType": ["Brand Identity", "Visual Identity", "Creative Direction", "Web Design", "Product Design", "Art Direction"],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Services",
+            "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Visual Identity"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web Design"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Product Design"}}
+            ]
+          },
+          "priceRange": "$$",
           "sameAs": ["https://www.linkedin.com/in/diegofabbriarpon/"]
         }
       ]
@@ -136,14 +147,15 @@
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link" data-i18n-skip>Saltar al contenido</a>
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">Saltar al contenido</a>
     <!-- Overlay -->
     <div class="overlay" id="menu-overlay"></div>
 
     <!-- Mobile Menu Toggle -->
     <div class="d-block mobile-menu-toggle-container">
-        <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú" aria-expanded="false"
+        <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-expanded="false"
             aria-controls="sidebar">
+            <span class="visually-hidden" data-i18n="menuToggle">Abrir menú</span>
             <span></span><span class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span><span
                 class="dot-hide"></span><span></span><span class="dot-hide"></span><span></span>
         </button>
@@ -153,8 +165,8 @@
             <div class="col-auto sidebar-container" id="sidebar">
                 <div class="d-flex flex-column h-100 pt-5 pb-5">
                     <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
-                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
+                        <span class="visually-hidden" data-i18n="goHomeIndex">Ir a Brand Collection</span>
                         <div class="guide-h-short"></div>
                         <div class="row">
                             <div class="col-auto position-relative">
@@ -221,6 +233,18 @@
                                         class="theme-icon"></button>
                             </div>
                             <div class="mt-4 version-label" id="version-label"></div>
+                            <script>
+                              (function(){
+                                const el = document.getElementById('version-label');
+                                if (!el) return;
+                                const d = new Date();
+                                const monthsEs = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+                                const monthsEn = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+                                const lang = localStorage.getItem("language") || (navigator.language || 'es').slice(0, 2);
+                                const months = lang === "en" ? monthsEn : monthsEs;
+                                el.textContent = `v7.4 — ${months[d.getMonth()]} ${d.getFullYear()}`;
+                              })();
+                            </script>
                         </div>
                     </div>
                 </div>
@@ -229,8 +253,8 @@
                 <!-- Mobile Logo -->
                 <div class="d-block mobile-logo pt-5 px-0">
                     <button class="position-relative logo cursor-pointer" onclick="goHome()" tabindex="0"
-                        aria-label="Ir a Brand Collection"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">
+                        <span class="visually-hidden" data-i18n="goHomeIndex">Ir a Brand Collection</span>
                         <div class="guide-h-double-100"></div>
                         <div class="row">
                             <div class="col-auto position-relative">

@@ -43,6 +43,13 @@ const translations = {
       "Designing products focused on shaping complex ideas into <strong>intuitive and refined digital experiences</strong>.",
 
     back: "back",
+
+    // Accessibility labels
+    menuToggle: "Open menu",
+    skipLink: "Skip to content",
+    sections: "Sections",
+    goHomeIndex: "Go to Brand Collection",
+    goHomeProject: "Back to home",
   },
   es: {
     // Navigation
@@ -68,6 +75,13 @@ const translations = {
       "Diseño de producto enfocado en transformar ideas complejas en <strong>experiencias digitales intuitivas y funcionales</strong>.",
 
     back: "volver",
+
+    // Accessibility labels
+    menuToggle: "Abrir menú",
+    skipLink: "Saltar al contenido",
+    sections: "Secciones",
+    goHomeIndex: "Ir a Brand Collection",
+    goHomeProject: "Volver al inicio",
   },
 };
 
