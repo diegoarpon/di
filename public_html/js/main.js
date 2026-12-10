@@ -543,56 +543,33 @@ function createBrandTile(tileConfig) {
   }
   if (tileConfig.bgVideo) {
     tile.classList.add("tile-has-video");
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("webkit-playsinline", "");
     const src = _safeSrc(tileConfig.bgVideo);
-    const isGif = src.toLowerCase().endsWith(".gif");
+    video.src = src;
+    // metadata en vez de none: el navegador descarga el encabezado (pocos KB) de
+    // inmediato y el video se puede mostrar sin esperar a descargar todo el archivo.
+    video.preload = "metadata";
+    video.className = "tile-bg-video";
+    tile.appendChild(video);
+    _videoObserver.observe(video);
 
-    if (isGif) {
-      const img = document.createElement("img");
-      img.src = src;
-      img.className = "tile-bg-video tile-bg-gif";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.style.display = "block";
-      img.style.width = "100%";
-      img.style.height = "100%";
-      img.style.objectFit = "cover";
-      img.style.opacity = "0";
-      tile.appendChild(img);
-      img.addEventListener("load", () => {
-        img.style.transition = "opacity 0.4s ease-in-out";
-        img.style.opacity = "1";
-      }, { once: true });
-      img.addEventListener("error", () => {
-        img.style.opacity = "1";
-      }, { once: true });
-    } else {
-      const video = document.createElement("video");
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute("webkit-playsinline", "");
-      video.src = src;
-      // metadata en vez de none: el navegador descarga el encabezado (pocos KB) de
-      // inmediato y el video se puede mostrar sin esperar a descargar todo el archivo.
-      video.preload = "metadata";
-      video.className = "tile-bg-video";
-      tile.appendChild(video);
-      _videoObserver.observe(video);
-
-      const tryPlay = () => video.play().catch(() => {});
-      video.addEventListener("canplay", tryPlay, { once: true });
-      // Reintento tras 1 s por si el primer play() falló (iOS sin gesto previo).
-      setTimeout(tryPlay, 1000);
-      // Muestra el video tan pronto como tiene los metadatos, no solo cuando
-      // empieza a reproducirse. Así no queda un tile en blanco para siempre.
-      video.addEventListener(
-        "loadedmetadata",
-        () => {
-          video.style.opacity = "1";
-        },
-        { once: true }
-      );
-    }
+    const tryPlay = () => video.play().catch(() => {});
+    video.addEventListener("canplay", tryPlay, { once: true });
+    // Reintento tras 1 s por si el primer play() falló (iOS sin gesto previo).
+    setTimeout(tryPlay, 1000);
+    // Muestra el video tan pronto como tiene los metadatos, no solo cuando
+    // empieza a reproducirse. Así no queda un tile en blanco para siempre.
+    video.addEventListener(
+      "loadedmetadata",
+      () => {
+        video.style.opacity = "1";
+      },
+      { once: true }
+    );
   }
   if (tileConfig.overlay) {
     tile.classList.add('tile-overlay');
