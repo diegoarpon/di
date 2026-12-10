@@ -168,6 +168,18 @@
                     src="img/circle-solid-full.svg" alt="dark" class="theme-icon"></button>
               </div>
               <div class="mt-4 version-label" id="version-label"></div>
+              <script>
+                (function(){
+                  const el = document.getElementById('version-label');
+                  if (!el) return;
+                  const d = new Date();
+                  const monthsEs = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+                  const monthsEn = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+                  const lang = localStorage.getItem("language") || (navigator.language || 'es').slice(0, 2);
+                  const months = lang === "en" ? monthsEn : monthsEs;
+                  el.textContent = `v7.4 — ${months[d.getMonth()]} ${d.getFullYear()}`;
+                })();
+              </script>
             </div>
           </div>
         </div>

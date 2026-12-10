@@ -1945,6 +1945,7 @@ footer>div {
 .version-label {
   font-size: var(--fs-caption);
   opacity: 0.45;
+  min-height: 1.25rem;
 }
 
 /* =============================================

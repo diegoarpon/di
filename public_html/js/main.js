@@ -725,7 +725,8 @@ function renderProductDesignGrid(items) {
         const metaText = [subtitle, item.tool].filter(Boolean).join(" / ");
         const logos = item.src ? [{ src: item.src, loading: "lazy", alt: item.src, logoSize: item.logoSize }] : [];
         const bottomLogos = item.secondaryLogo ? [{ src: item.secondaryLogo, className: "mb-3", loading: "lazy", alt: "", logoSize: item.secondaryLogoSize }] : null;
-        tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, true));
+        const showFigmaIcon = item.project !== 'portfolio-editor';
+        tile.appendChild(createDevInner(logos, title, metaText, "→", bottomLogos, showFigmaIcon));
         if (item.year) {
           const yearEl = document.createElement("span");
           yearEl.className = "pd-tile-year";

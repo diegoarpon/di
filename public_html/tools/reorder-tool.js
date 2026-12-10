@@ -2632,7 +2632,7 @@ function buildGalleryEditor(item) {
       // Preview (full width, larger) - declare BEFORE event listener
       const preview = document.createElement('div');
       preview.className = 'gallery-item__preview';
-      preview.innerHTML = gItem.src ? `<img src="${gItem.src}" alt="">` : 'Sin imagen';
+      preview.innerHTML = gItem.src ? `<img src="${assetPath(gItem.src)}" alt="">` : 'Sin imagen';
 
       // Src selector (full width)
       const srcSelect = document.createElement('select');
@@ -2641,7 +2641,7 @@ function buildGalleryEditor(item) {
       srcSelect.value = gItem.src || '';
       srcSelect.addEventListener('change', (e) => {
         gItem.src = e.target.value || '';
-        preview.innerHTML = gItem.src ? `<img src="${gItem.src}" alt="">` : 'Sin imagen';
+        preview.innerHTML = gItem.src ? `<img src="${assetPath(gItem.src)}" alt="">` : 'Sin imagen';
         markDirty();
       });
       fields.appendChild(createField('Imagen (src)', srcSelect));
