@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.estudiod.site" }],
+      "destination": "https://estudiod.site/:path*",
+      "permanent": true
+    },
+    {
       "source": "/project.html",
       "has": [{ "type": "query", "key": "p", "value": "eg" }],
       "destination": "/project/eg/",
