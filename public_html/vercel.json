@@ -63,57 +63,57 @@
     },
     {
       "source": "/es/project/eg/",
-      "destination": "/es/project.html?p=eg",
+      "destination": "/project.html?p=eg",
       "permanent": true
     },
     {
       "source": "/es/project/meta/",
-      "destination": "/es/project.html?p=meta",
+      "destination": "/project.html?p=meta",
       "permanent": true
     },
     {
       "source": "/es/project/nestseekers/",
-      "destination": "/es/project.html?p=nestseekers",
+      "destination": "/project.html?p=nestseekers",
       "permanent": true
     },
     {
       "source": "/es/project/insolito/",
-      "destination": "/es/project.html?p=insolito",
+      "destination": "/project.html?p=insolito",
       "permanent": true
     },
     {
       "source": "/es/project/virtualmind/",
-      "destination": "/es/project.html?p=virtualmind",
+      "destination": "/project.html?p=virtualmind",
       "permanent": true
     },
     {
       "source": "/es/project/lapanaderi/",
-      "destination": "/es/project.html?p=lapanaderi",
+      "destination": "/project.html?p=lapanaderi",
       "permanent": true
     },
     {
       "source": "/es/project/formstream/",
-      "destination": "/es/project.html?p=formstream",
+      "destination": "/project.html?p=formstream",
       "permanent": true
     },
     {
       "source": "/es/project/quikforms-manager/",
-      "destination": "/es/project.html?p=quikforms-manager",
+      "destination": "/project.html?p=quikforms-manager",
       "permanent": true
     },
     {
       "source": "/es/project/portfolio-editor/",
-      "destination": "/es/project.html?p=portfolio-editor",
+      "destination": "/project.html?p=portfolio-editor",
       "permanent": true
     },
     {
       "source": "/es/project/trio-rewards/",
-      "destination": "/es/project.html?p=trio-rewards",
+      "destination": "/project.html?p=trio-rewards",
       "permanent": true
     },
     {
       "source": "/es/project/quikforms-app/",
-      "destination": "/es/project.html?p=quikforms-app",
+      "destination": "/project.html?p=quikforms-app",
       "permanent": true
     }
   ],
