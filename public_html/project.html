@@ -19,22 +19,22 @@
   <meta name="author" content="Diego Fabbri Arpon" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://www.estudiod.site/" id="og-url" />
+  <meta property="og:url" content="https://estudiod.site/" id="og-url" />
   <meta property="og:site_name" content="estudio.d" />
   <meta property="og:title" content="estudio.d | Branding, Visual Identity & Web Design" id="og-title" />
   <meta property="og:description" content="estudio.d | Branding, Visual Identity & Web Design" id="og-description" />
-  <meta property="og:image" content="https://www.estudiod.site/img/og-image.jpg" id="og-image" />
+  <meta property="og:image" content="https://estudiod.site/img/og-image.jpg" id="og-image" />
 
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://www.estudiod.site/" id="twitter-url" />
+  <meta property="twitter:url" content="https://estudiod.site/" id="twitter-url" />
   <meta property="twitter:title" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-title" />
   <meta property="twitter:description" content="estudio.d | Branding, Visual Identity & Web Design" id="twitter-description" />
-  <meta property="twitter:image" content="https://www.estudiod.site/img/og-image.jpg" id="twitter-image" />
+  <meta property="twitter:image" content="https://estudiod.site/img/og-image.jpg" id="twitter-image" />
   <link rel="icon" type="image/svg+xml" href="img/square.svg" />
-  <link rel="canonical" href="https://www.estudiod.site/" id="canonical" />
-  <link rel="alternate" hreflang="en" href="https://www.estudiod.site/" id="hreflang-en" />
-  <link rel="alternate" hreflang="es" href="https://www.estudiod.site/es/" id="hreflang-es" />
-  <link rel="alternate" hreflang="x-default" href="https://www.estudiod.site/" id="hreflang-default" />
+  <link rel="canonical" href="https://estudiod.site/" id="canonical" />
+  <link rel="alternate" hreflang="en" href="https://estudiod.site/" id="hreflang-en" />
+  <link rel="alternate" hreflang="es" href="https://estudiod.site/es/" id="hreflang-es" />
+  <link rel="alternate" hreflang="x-default" href="https://estudiod.site/" id="hreflang-default" />
   <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-Light.woff2" as="font" type="font/woff2" crossorigin
     fetchpriority="high" />
   <link rel="preload" href="fonts/WOFF2/FG_FuturistTRIAL-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -260,7 +260,7 @@
     // Actualizar canonical con la URL del proyecto actual
     const canonicalLink = document.getElementById('canonical');
     if (canonicalLink && projectId) {
-      canonicalLink.href = `https://www.estudiod.site/project/${encodeURIComponent(projectId)}/`;
+      canonicalLink.href = `https://estudiod.site/project/${encodeURIComponent(projectId)}/`;
     }
 
     // Evitar scroll mientras el contenido está fading (fade-in/out de proyectos)
@@ -396,8 +396,8 @@
           clientLogo.style.display = "none";
         }
 
-        const pageUrl = `https://www.estudiod.site/project/${projectId}/`;
-        const ogImage = `https://www.estudiod.site/img/og/${projectId}.jpg`;
+        const pageUrl = `https://estudiod.site/project/${projectId}/`;
+        const ogImage = `https://estudiod.site/img/og/${projectId}.jpg`;
         document.getElementById("canonical").href = pageUrl;
         document.getElementById("og-url").content = pageUrl;
         document.getElementById("og-title").content = `${projectName} — estudio.d`;
@@ -410,7 +410,7 @@
         const hreflangEs = document.getElementById('hreflang-es');
         const hreflangDef = document.getElementById('hreflang-default');
         if (hreflangEn) hreflangEn.href = pageUrl;
-        if (hreflangEs) hreflangEs.href = `https://www.estudiod.site/es/project/${projectId}/`;
+        if (hreflangEs) hreflangEs.href = `https://estudiod.site/es/project/${projectId}/`;
         if (hreflangDef) hreflangDef.href = pageUrl;
         document.documentElement.lang = currentLang;
 
@@ -446,9 +446,9 @@
           "@type": "CreativeWork",
           "name": projectName,
           "description": description || label?.industry || "",
-          "url": `https://www.estudiod.site/project/${projectId}/`,
-          "image": project.bgImage ? `https://www.estudiod.site/${project.bgImage}` : undefined,
-          "creator": { "@type": "Person", "name": "Diego Fabbri Arpon", "url": "https://www.estudiod.site" }
+          "url": `https://estudiod.site/project/${projectId}/`,
+          "image": project.bgImage ? `https://estudiod.site/${project.bgImage}` : undefined,
+          "creator": { "@type": "Person", "name": "Diego Fabbri Arpon", "url": "https://estudiod.site" }
         });
         document.head.appendChild(ld);
 
