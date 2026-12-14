@@ -1,0 +1,178 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.estudiod.site" }],
+      "destination": "https://estudiod.site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/project/eg/",
+      "destination": "/project.html?p=eg",
+      "permanent": true
+    },
+    {
+      "source": "/project/meta/",
+      "destination": "/project.html?p=meta",
+      "permanent": true
+    },
+    {
+      "source": "/project/nestseekers/",
+      "destination": "/project.html?p=nestseekers",
+      "permanent": true
+    },
+    {
+      "source": "/project/insolito/",
+      "destination": "/project.html?p=insolito",
+      "permanent": true
+    },
+    {
+      "source": "/project/virtualmind/",
+      "destination": "/project.html?p=virtualmind",
+      "permanent": true
+    },
+    {
+      "source": "/project/lapanaderi/",
+      "destination": "/project.html?p=lapanaderi",
+      "permanent": true
+    },
+    {
+      "source": "/project/formstream/",
+      "destination": "/project.html?p=formstream",
+      "permanent": true
+    },
+    {
+      "source": "/project/quikforms-manager/",
+      "destination": "/project.html?p=quikforms-manager",
+      "permanent": true
+    },
+    {
+      "source": "/project/portfolio-editor/",
+      "destination": "/project.html?p=portfolio-editor",
+      "permanent": true
+    },
+    {
+      "source": "/project/trio-rewards/",
+      "destination": "/project.html?p=trio-rewards",
+      "permanent": true
+    },
+    {
+      "source": "/project/quikforms-app/",
+      "destination": "/project.html?p=quikforms-app",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/eg/",
+      "destination": "/es/project.html?p=eg",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/meta/",
+      "destination": "/es/project.html?p=meta",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/nestseekers/",
+      "destination": "/es/project.html?p=nestseekers",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/insolito/",
+      "destination": "/es/project.html?p=insolito",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/virtualmind/",
+      "destination": "/es/project.html?p=virtualmind",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/lapanaderi/",
+      "destination": "/es/project.html?p=lapanaderi",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/formstream/",
+      "destination": "/es/project.html?p=formstream",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/quikforms-manager/",
+      "destination": "/es/project.html?p=quikforms-manager",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/portfolio-editor/",
+      "destination": "/es/project.html?p=portfolio-editor",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/trio-rewards/",
+      "destination": "/es/project.html?p=trio-rewards",
+      "permanent": true
+    },
+    {
+      "source": "/es/project/quikforms-app/",
+      "destination": "/es/project.html?p=quikforms-app",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/brands/backgrounds/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" },
+        { "key": "Accept-Ranges", "value": "bytes" }
+      ]
+    },
+    {
+      "source": "/img/og/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/img/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/fonts/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000" }
+      ]
+    },
+    {
+      "source": "/css/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/js/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/data/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=600" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://vercel.live; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: https: blob:; font-src 'self' https://unpkg.com; connect-src 'self' https://api.github.com https://www.google-analytics.com https://www.googletagmanager.com https://vitals.vercel-insights.com; frame-src 'self'; media-src 'self'; worker-src 'none'; base-uri 'self'; form-action 'self' https://github.com"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}
